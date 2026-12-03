@@ -1,0 +1,1869 @@
+<!--
+================================================================================
+  📂 מבנה התיקיות ל-GitHub Pages (GitHub Repository Structure)
+================================================================================
+
+  your-repo-name/
+  ├── index.html                 <-- הקובץ הזה (פורטל הלימודים הראשי)
+  │
+  ├── history/                   <-- היסטוריה – המהפכה האמריקאית (המבחן הקרוב)
+  │   └── index.html
+  │
+  ├── science/                   <-- מדעים – אטומים ויונים (ארכיון)
+  │   └── index.html
+  │
+  ├── arabic/                    <-- ערבית (ארכיון)
+  │   └── index.html
+  │
+  └── hebrew/                    <-- עברית (בקרוב – פתח תיקייה כשתתחיל לבנות)
+      └── index.html
+
+================================================================================
+  ⚡ עדכונים מהירים בקובץ הזה (בתוך מערך PROJECTS למטה):
+  • לעבור מ-Beta ל-v1.0: שנה את stage ל-"v1.0" ומחק/רוקן את stageNote.
+  • כשמבחן מסתיים: שנה את status מ-"active" ל-"archive" — הפרויקט יעבור
+    אוטומטית למדור הארכיון והפרויקט הפעיל הבא יתפוס את כרטיס הזרקור למעלה.
+  • להפעיל את עברית: העלה את hebrew/index.html, שנה status ל-"active",
+    עדכן url ל-"./hebrew/index.html" והוסף examDate.
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light" data-layout="pc">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>פורטל הלימודים שלי | Study Hub</title>
+
+  <!-- Google Font: Heebo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("studyhub_theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+    })();
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. Design Tokens (Light & Dark Themes)
+       ========================================================================= */
+    :root {
+      --font-sans: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      /* Light Palette */
+      --bg-page: #f6f7fb;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f1f4f9;
+      --bg-glass: rgba(255, 255, 255, 0.76);
+      --bg-glass-strong: rgba(255, 255, 255, 0.88);
+      --glow-1: rgba(217, 119, 6, 0.14);
+      --glow-2: rgba(79, 70, 229, 0.12);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --accent-text: #4338ca;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 14px -4px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 32px -10px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 26px 60px -16px rgba(15, 23, 42, 0.18);
+
+      --radius-sm: 11px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 28px;
+      --radius-full: 999px;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #080c15;
+      --bg-surface: #111827;
+      --bg-surface-2: #182235;
+      --bg-glass: rgba(17, 24, 39, 0.76);
+      --bg-glass-strong: rgba(17, 24, 39, 0.88);
+      --glow-1: rgba(245, 158, 11, 0.18);
+      --glow-2: rgba(99, 102, 241, 0.2);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --border-subtle: rgba(148, 163, 184, 0.13);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --accent-text: #a5b4fc;
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 18px 38px -12px rgba(0, 0, 0, 0.62);
+      --shadow-lg: 0 28px 65px -16px rgba(0, 0, 0, 0.75);
+    }
+
+    /* =========================================================================
+       2. View Transitions Circular Ripple + CSS Fallback
+       ========================================================================= */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(root) { z-index: 1; }
+    ::view-transition-new(root) { z-index: 9999; }
+
+    html.theme-fallback,
+    html.theme-fallback *,
+    html.theme-fallback *::before,
+    html.theme-fallback *::after {
+      transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        color 0.25s ease,
+        box-shadow 0.35s ease !important;
+    }
+
+    /* =========================================================================
+       3. Reset & Base
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Atmospheric ambient glows */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .ambient-bg::before,
+    .ambient-bg::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+    }
+
+    .ambient-bg::before {
+      width: 560px;
+      height: 560px;
+      top: -220px;
+      inset-inline-start: -140px;
+      background: var(--glow-1);
+    }
+
+    .ambient-bg::after {
+      width: 500px;
+      height: 500px;
+      top: -160px;
+      inset-inline-end: -130px;
+      background: var(--glow-2);
+    }
+
+    /* =========================================================================
+       4. Responsive Shell (PC vs Phone Modes)
+       ========================================================================= */
+    .app-shell {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+      transition: max-width 0.35s var(--ease-out), padding 0.35s var(--ease-out);
+    }
+
+    html[data-layout="phone"] .app-shell {
+      max-width: 450px;
+      padding: 14px 14px 52px;
+    }
+
+    @media (min-width: 620px) {
+      html[data-layout="phone"] body {
+        padding-block: 18px;
+      }
+
+      html[data-layout="phone"] .app-shell {
+        background: var(--bg-page);
+        border: 1px solid var(--border-strong);
+        border-radius: 32px;
+        box-shadow: var(--shadow-lg);
+        min-height: calc(100vh - 36px);
+      }
+    }
+
+    /* =========================================================================
+       5. Sleek Top Navigation Bar
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm), var(--inner-highlight);
+    }
+
+    html[data-layout="phone"] .topbar {
+      top: 8px;
+      padding: 9px 10px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #fff;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    html[data-layout="phone"] .topbar-controls {
+      width: 100%;
+      justify-content: space-between;
+      padding-top: 7px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .device-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .device-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: var(--radius-full);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .device-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .device-btn:hover { color: var(--text-primary); }
+
+    .device-btn[aria-pressed="true"] {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-xs);
+    }
+
+    html[data-layout="phone"] .device-btn {
+      padding: 6px 9px;
+      font-size: 0.76rem;
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      transform: scale(1.05);
+    }
+
+    .theme-btn:active { transform: scale(0.94); }
+    .theme-btn svg { width: 19px; height: 19px; }
+
+    .theme-btn .icon-sun { display: none; }
+    .theme-btn .icon-moon { display: block; }
+    html[data-theme="dark"] .theme-btn .icon-sun { display: block; color: #fbbf24; }
+    html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+
+    /* =========================================================================
+       6. Initial Page Entrance Animation (Played Once Only)
+       ========================================================================= */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .enter-once {
+      animation: fadeSlideUp 0.5s var(--ease-out) both;
+    }
+
+    /* =========================================================================
+       7. Featured "Next Exam" Spotlight Hero Card
+       ========================================================================= */
+    .spotlight-section {
+      margin-bottom: 26px;
+    }
+
+    html[data-layout="phone"] .spotlight-section {
+      margin-bottom: 18px;
+    }
+
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      padding: 28px 30px;
+      background:
+        radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--spot-from) 24%, transparent), transparent 58%),
+        radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--spot-to) 20%, transparent), transparent 60%),
+        var(--bg-surface);
+      border: 1px solid color-mix(in srgb, var(--spot-from) 32%, var(--border-subtle));
+      box-shadow: var(--shadow-md), var(--inner-highlight);
+    }
+
+    html[data-theme="dark"] .spotlight-card {
+      background:
+        radial-gradient(110% 130% at 0% 0%, color-mix(in srgb, var(--spot-from) 28%, transparent), transparent 55%),
+        radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--spot-to) 22%, transparent), transparent 58%),
+        var(--bg-surface);
+    }
+
+    html[data-layout="phone"] .spotlight-card {
+      padding: 20px 18px;
+      border-radius: var(--radius-lg);
+    }
+
+    /* Decorative subtle top sheen line */
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--spot-from), var(--spot-to));
+    }
+
+    .spotlight-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.25fr auto;
+      gap: 24px 28px;
+      align-items: center;
+    }
+
+    html[data-layout="phone"] .spotlight-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .spotlight-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: color-mix(in srgb, var(--spot-from) 16%, var(--bg-surface));
+      color: var(--spot-from);
+      border: 1px solid color-mix(in srgb, var(--spot-from) 34%, transparent);
+    }
+
+    html[data-theme="dark"] .live-pill {
+      color: #fbbf24;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 0 currentColor;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); }
+      70% { box-shadow: 0 0 0 7px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--bg-glass-strong);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      direction: rtl;
+    }
+
+    .spotlight-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .spotlight-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--spot-from), var(--spot-to));
+      box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--spot-from) 50%, transparent);
+    }
+
+    html[data-layout="phone"] .spotlight-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      font-size: 1.5rem;
+    }
+
+    .spotlight-subject {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--spot-from);
+      margin-bottom: 2px;
+    }
+
+    html[data-theme="dark"] .spotlight-subject {
+      color: #fbbf24;
+    }
+
+    .spotlight-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    html[data-layout="phone"] .spotlight-title {
+      font-size: 1.48rem;
+    }
+
+    .spotlight-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 540px;
+      margin-bottom: 14px;
+    }
+
+    html[data-layout="phone"] .spotlight-desc {
+      font-size: 0.89rem;
+    }
+
+    .stage-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .stage-note strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .spotlight-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-spotlight {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 48px;
+      padding-inline: 24px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--spot-from), var(--spot-to));
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--spot-from) 55%, transparent);
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-spotlight:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 28px -6px color-mix(in srgb, var(--spot-from) 65%, transparent);
+    }
+
+    .btn-spotlight:active {
+      transform: scale(0.98);
+    }
+
+    html[data-layout="phone"] .btn-spotlight {
+      width: 100%;
+    }
+
+    /* Countdown Panel */
+    .countdown-box {
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm), var(--inner-highlight);
+      min-width: 290px;
+    }
+
+    html[data-layout="phone"] .countdown-box {
+      min-width: 0;
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-md);
+    }
+
+    .countdown-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.79rem;
+    }
+
+    .countdown-label {
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .countdown-date {
+      font-weight: 700;
+      color: var(--text-primary);
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .countdown-units {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 11px 6px 9px;
+      text-align: center;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .time-num {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    html[data-layout="phone"] .time-num {
+      font-size: 1.35rem;
+    }
+
+    .time-unit {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .countdown-done {
+      text-align: center;
+      padding: 14px 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--spot-from);
+    }
+
+    /* =========================================================================
+       8. Compact Search & Filter Bar
+       ========================================================================= */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      margin-bottom: 26px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+    }
+
+    html[data-layout="phone"] .filter-bar {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 11px;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .search-icon {
+      position: absolute;
+      inset-inline-start: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding-inline: 38px 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      inset-inline-end: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+
+    .search-clear.visible { display: grid; }
+    .search-clear:hover {
+      background: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    html[data-layout="phone"] .filter-chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    html[data-layout="phone"] .filter-chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 6px 13px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .chip-count {
+      font-size: 0.71rem;
+      padding: 0 6px;
+      border-radius: var(--radius-full);
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-theme="dark"] .chip-count {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .chip[aria-pressed="true"] .chip-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+
+    /* =========================================================================
+       9. Section Headers & Compact Archive / Upcoming Grids
+       ========================================================================= */
+    .catalog-section {
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-inline: 2px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .section-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .section-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    html[data-layout="phone"] .section-caption {
+      display: none;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 18px;
+    }
+
+    html[data-layout="phone"] .cards-grid {
+      grid-template-columns: 1fr;
+      gap: 13px;
+    }
+
+    /* =========================================================================
+       10. Subject Cards (Rich Tinted Headers + Subtle Glass Depth)
+       ========================================================================= */
+    .subject-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm), var(--inner-highlight);
+      transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.24s ease;
+    }
+
+    html[data-layout="pc"] .subject-card:not(.is-soon):hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: color-mix(in srgb, var(--card-from) 38%, var(--border-strong));
+    }
+
+    /* Tinted Gradient Card Banner */
+    .card-banner {
+      position: relative;
+      padding: 18px 18px 15px;
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--card-from) 19%, var(--bg-surface)),
+        color-mix(in srgb, var(--card-to) 11%, var(--bg-surface))
+      );
+      border-bottom: 1px solid color-mix(in srgb, var(--card-from) 16%, var(--border-subtle));
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    html[data-theme="dark"] .card-banner {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--card-from) 24%, var(--bg-surface)),
+        color-mix(in srgb, var(--card-to) 14%, var(--bg-surface))
+      );
+    }
+
+    .card-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--card-from), var(--card-to));
+      box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--card-from) 55%, transparent);
+    }
+
+    .card-subject {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--card-from);
+      margin-bottom: 1px;
+    }
+
+    html[data-theme="dark"] .card-subject {
+      color: color-mix(in srgb, var(--card-from) 68%, #ffffff);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.24;
+      color: var(--text-primary);
+    }
+
+    .card-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--bg-glass-strong);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .card-body {
+      padding: 15px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+    }
+
+    .card-desc {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .card-date {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .btn-launch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding-inline: 16px;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--card-from) 13%, var(--bg-surface-2));
+      border: 1px solid color-mix(in srgb, var(--card-from) 28%, transparent);
+      color: var(--card-from);
+      font-size: 0.85rem;
+      font-weight: 800;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    html[data-theme="dark"] .btn-launch {
+      color: color-mix(in srgb, var(--card-from) 65%, #ffffff);
+    }
+
+    .btn-launch:hover {
+      background: linear-gradient(135deg, var(--card-from), var(--card-to));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-launch:active { transform: scale(0.97); }
+
+    html[data-layout="phone"] .card-footer {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    html[data-layout="phone"] .btn-launch {
+      height: 44px;
+      width: 100%;
+    }
+
+    /* Subtle Upcoming ("soon") Card Styling */
+    .subject-card.is-soon {
+      background: color-mix(in srgb, var(--bg-surface) 62%, transparent);
+      border: 1px dashed var(--border-strong);
+      box-shadow: none;
+    }
+
+    .subject-card.is-soon .card-banner {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--card-from) 8%, transparent),
+        transparent
+      );
+      border-bottom: 1px dashed var(--border-subtle);
+      padding: 15px 18px 13px;
+    }
+
+    .subject-card.is-soon .card-icon {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      box-shadow: none;
+      filter: saturate(0.75);
+    }
+
+    .subject-card.is-soon .card-subject,
+    .subject-card.is-soon .card-title {
+      color: var(--text-secondary);
+    }
+
+    .subject-card.is-soon .card-desc {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .soon-status-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       11. Empty State & Footer
+       ========================================================================= */
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+    }
+
+    .empty-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state h3 {
+      font-size: 1.06rem;
+      margin-bottom: 5px;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .btn-reset {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding-inline: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .site-footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    html[data-layout="phone"] .site-footer {
+      flex-direction: column;
+      text-align: center;
+      gap: 5px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">⚡</div>
+        <div class="brand-copy">
+          <span class="brand-title" id="siteTitle">פורטל הלימודים שלי</span>
+          <span class="brand-sub" id="siteSubtitle">אתרי סיכום ותרגול למבחנים</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <!-- Auto / PC / Phone Switcher -->
+        <div class="device-switcher" role="group" aria-label="מצב תצוגה">
+          <button type="button" class="device-btn" data-device="auto" aria-pressed="true" title="זיהוי אוטומטי">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+            <span>אוטומטי</span>
+          </button>
+          <button type="button" class="device-btn" data-device="pc" aria-pressed="false" title="תצוגת מחשב">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+            <span>מחשב</span>
+          </button>
+          <button type="button" class="device-btn" data-device="phone" aria-pressed="false" title="תצוגת נייד">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <path d="M12 18h.01"/>
+            </svg>
+            <span>נייד</span>
+          </button>
+        </div>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="החלף מצב בהיר וכהה" title="מצב בהיר / כהה">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. Featured Next Exam Spotlight -->
+    <section class="spotlight-section enter-once" id="spotlightSection" aria-label="המבחן הקרוב"></section>
+
+    <!-- 2. Search & Subject Filters -->
+    <section class="filter-bar enter-once" style="animation-delay: 70ms;" aria-label="חיפוש וסינון">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="חפש מקצוע או נושא... (אטומים, ערבית, מהפכה)"
+          autocomplete="off"
+        />
+        <button type="button" id="searchClear" class="search-clear" aria-label="נקה חיפוש">✕</button>
+      </div>
+      <div class="filter-chips" id="subjectFilters" role="group" aria-label="סינון לפי מקצוע"></div>
+    </section>
+
+    <!-- 3. Archive Section (Completed Exams) -->
+    <section class="catalog-section enter-once" id="archiveSection" style="animation-delay: 120ms;" aria-label="ארכיון מבחנים">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title">ארכיון לימודים</h2>
+          <span class="section-count" id="archiveCount">0</span>
+        </div>
+        <span class="section-caption">מבחנים שכבר עברו – זמינים תמיד לחזרה</span>
+      </div>
+      <div class="cards-grid" id="archiveGrid"></div>
+    </section>
+
+    <!-- 4. Upcoming / Coming Soon Section -->
+    <section class="catalog-section enter-once" id="soonSection" style="animation-delay: 160ms;" aria-label="פרויקטים בקרוב">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title">בקרוב</h2>
+          <span class="section-count" id="soonCount">0</span>
+        </div>
+        <span class="section-caption">אתרים שיעלו בהמשך השנה</span>
+      </div>
+      <div class="cards-grid" id="soonGrid"></div>
+    </section>
+
+    <!-- Empty Search Result State -->
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-icon">🔍</div>
+      <h3>לא נמצאו פרויקטים תואמים</h3>
+      <p>נסה מילת חיפוש אחרת או חזור להצגת כל המקצועות.</p>
+      <button type="button" class="btn-reset" id="resetFiltersBtn">הצג את כל הפרויקטים</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span>פורטל לימודים אישי • מתעדכן לאורך השנה</span>
+      <span id="layoutIndicator">תצוגה פעילה: אוטומטי</span>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       ⚙️ הגדרות הפורטל והפרויקטים — ערוך רק כאן!
+       ========================================================================= */
+    const SITE_CONFIG = {
+      brandTitle: "פורטל הלימודים שלי",
+      brandSubtitle: "סיכומים, תרגולים והכנה למבחנים"
+    };
+
+    /**
+     * שדות לכל פרויקט:
+     * - status: "active" (מופיע בכרטיס הזרקור בראש העמוד) | "archive" (ארכיון) | "soon" (בקרוב)
+     * - url: נתיב יחסי ל-index.html של הפרויקט (למשל "./history/index.html")
+     * - examDate: (אופציונלי, לסטטוס active) תאריך ושעת המבחן בפורמט "YYYY-MM-DDTHH:MM:00"
+     * - stage: (אופציונלי) תגית שלב כמו "Beta • שלד" — כשמוכן שנה ל-"v1.0" או רוקן ""
+     * - stageNote: (אופציונלי) הערת סטטוס קצרה מתחת לתיאור — רוקן "" כשלא צריך
+     */
+    const PROJECTS = [
+      {
+        id: "history-american-revolution",
+        title: "המהפכה האמריקאית",
+        subject: "היסטוריה",
+        icon: "🏛️",
+        accent: "#d97706",
+        accentSecondary: "#e11d48",
+        status: "active",
+        examDate: "2026-12-17T08:30:00",
+        examDateLabel: "17.12.26 • 08:30",
+        stage: "Beta • שלד",
+        stageNote: "החומר המלא מעמודים 35–48 יעלה בגרסת v1.0",
+        description: "הגורמים למהפכה, ציר זמן של האירועים המרכזיים, הכרזת העצמאות וחידון תרגול למבחן.",
+        url: "./history/index.html",
+        updatedAt: "דצמבר 2026",
+        tags: ["היסטוריה", "מבחן", "אמריקה", "מהפכה", "עצמאות", "עמודים 35-48"]
+      },
+      {
+        id: "science-atoms-ions",
+        title: "אטומים ויונים",
+        subject: "מדעים",
+        icon: "⚛️",
+        accent: "#0284c7",
+        accentSecondary: "#6366f1",
+        status: "archive",
+        description: "מבנה האטום, פרוטונים, נייטרונים ואלקטרונים, הטבלה המחזורית ויצירת יונים חיוביים ושליליים.",
+        url: "./science/index.html",
+        updatedAt: "המבחן הושלם",
+        tags: ["מדעים", "כימיה", "אטומים", "יונים", "טבלה מחזורית", "אלקטרונים"]
+      },
+      {
+        id: "arabic-study",
+        title: "אוצר מילים ודקדוק",
+        subject: "ערבית",
+        icon: "🌙",
+        accent: "#059669",
+        accentSecondary: "#0d9488",
+        status: "archive",
+        description: "כרטיסיות אוצר מילים, זיהוי אותיות וניקוד, פעלים שימושיים ומשפטים לתרגול.",
+        url: "./arabic/index.html",
+        updatedAt: "המבחן הושלם",
+        tags: ["ערבית", "אוצר מילים", "כרטיסיות", "דקדוק", "שפה"]
+      },
+      {
+        id: "hebrew-upcoming",
+        title: "אתר תרגול בעברית",
+        subject: "עברית",
+        icon: "✍️",
+        accent: "#7c3aed",
+        accentSecondary: "#a855f7",
+        status: "soon",
+        description: "לשון, הבנת הנקרא, תחביר וכללי כתיבה — ייפתח לקראת המבחן הבא בעברית.",
+        url: "",
+        updatedAt: "בתכנון",
+        tags: ["עברית", "לשון", "תחביר", "בקרוב"]
+      }
+    ];
+
+    /* =========================================================================
+       🚀 לוגיקת הפורטל
+       ========================================================================= */
+    const state = {
+      search: "",
+      subject: "all",
+      deviceMode: localStorage.getItem("studyhub_device") || "auto"
+    };
+
+    const els = {
+      siteTitle: document.getElementById("siteTitle"),
+      siteSubtitle: document.getElementById("siteSubtitle"),
+      spotlightSection: document.getElementById("spotlightSection"),
+      searchInput: document.getElementById("searchInput"),
+      searchClear: document.getElementById("searchClear"),
+      subjectFilters: document.getElementById("subjectFilters"),
+      archiveSection: document.getElementById("archiveSection"),
+      archiveGrid: document.getElementById("archiveGrid"),
+      archiveCount: document.getElementById("archiveCount"),
+      soonSection: document.getElementById("soonSection"),
+      soonGrid: document.getElementById("soonGrid"),
+      soonCount: document.getElementById("soonCount"),
+      emptyState: document.getElementById("emptyState"),
+      resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+      layoutIndicator: document.getElementById("layoutIndicator"),
+      themeToggle: document.getElementById("themeToggle"),
+      deviceButtons: document.querySelectorAll(".device-btn")
+    };
+
+    // Keep persistent references to DOM elements so search NEVER re-triggers entrance animations
+    const projectCards = [];
+    const activeCountdowns = [];
+
+    function escapeHTML(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function buildSearchText(project) {
+      return [
+        project.title,
+        project.subject,
+        project.description,
+        project.stage || "",
+        project.stageNote || "",
+        ...(project.tags || [])
+      ]
+        .join(" ")
+        .toLowerCase();
+    }
+
+    /* --- 1. Theme Toggle (View Transitions Circular Ripple + Fallback) --- */
+    function applyTheme(nextTheme, event) {
+      const root = document.documentElement;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const commitTheme = () => {
+        root.setAttribute("data-theme", nextTheme);
+        localStorage.setItem("studyhub_theme", nextTheme);
+      };
+
+      if (!document.startViewTransition || reducedMotion) {
+        root.classList.add("theme-fallback");
+        commitTheme();
+        window.setTimeout(() => root.classList.remove("theme-fallback"), 380);
+        return;
+      }
+
+      let x = window.innerWidth / 2;
+      let y = 40;
+      if (event && event.clientX && event.clientY) {
+        x = event.clientX;
+        y = event.clientY;
+      } else {
+        const rect = els.themeToggle.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = document.startViewTransition(commitTheme);
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`
+            ]
+          },
+          {
+            duration: 520,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)"
+          }
+        );
+      });
+    }
+
+    els.themeToggle.addEventListener("click", (e) => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark", e);
+    });
+
+    /* --- 2. Auto / PC / Phone Switcher --- */
+    function detectAutoDevice() {
+      const isNarrow = window.innerWidth <= 768;
+      const isCoarseSmall = window.matchMedia("(pointer: coarse)").matches && window.innerWidth <= 920;
+      return isNarrow || isCoarseSmall ? "phone" : "pc";
+    }
+
+    function applyDeviceMode(mode) {
+      state.deviceMode = mode;
+      localStorage.setItem("studyhub_device", mode);
+
+      const resolved = mode === "auto" ? detectAutoDevice() : mode;
+      document.documentElement.setAttribute("data-layout", resolved);
+
+      els.deviceButtons.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.device === mode));
+      });
+
+      const modeText = {
+        auto: `אוטומטי (זוהה: ${resolved === "phone" ? "נייד" : "מחשב"})`,
+        pc: "מחשב (ידני)",
+        phone: "נייד (ידני)"
+      };
+      els.layoutIndicator.textContent = `תצוגה פעילה: ${modeText[mode]}`;
+    }
+
+    els.deviceButtons.forEach((btn) => {
+      btn.addEventListener("click", () => applyDeviceMode(btn.dataset.device));
+    });
+
+    window.addEventListener("resize", () => {
+      if (state.deviceMode === "auto") applyDeviceMode("auto");
+    });
+
+    /* --- 3. Build Spotlight Card (Mounted Once) --- */
+    function createSpotlightElement(project) {
+      const article = document.createElement("article");
+      article.className = "spotlight-card";
+      article.style.setProperty("--spot-from", project.accent || "#d97706");
+      article.style.setProperty("--spot-to", project.accentSecondary || project.accent || "#e11d48");
+
+      const stageBadgeHTML = project.stage
+        ? `<span class="stage-pill">${escapeHTML(project.stage)}</span>`
+        : "";
+
+      const stageNoteHTML = project.stageNote
+        ? `<div class="stage-note"><span>🛠️</span><span>${escapeHTML(project.stageNote)}</span></div>`
+        : "";
+
+      const countdownHTML = project.examDate
+        ? `
+          <div class="countdown-box" data-countdown-wrap>
+            <div class="countdown-head">
+              <span class="countdown-label">ספירה לאחור למבחן</span>
+              <span class="countdown-date">${escapeHTML(project.examDateLabel || "")}</span>
+            </div>
+            <div class="countdown-units" data-countdown-units>
+              <div class="time-tile">
+                <span class="time-num" data-unit="days">--</span>
+                <span class="time-unit">ימים</span>
+              </div>
+              <div class="time-tile">
+                <span class="time-num" data-unit="hours">--</span>
+                <span class="time-unit">שעות</span>
+              </div>
+              <div class="time-tile">
+                <span class="time-num" data-unit="minutes">--</span>
+                <span class="time-unit">דקות</span>
+              </div>
+              <div class="time-tile">
+                <span class="time-num" data-unit="seconds">--</span>
+                <span class="time-unit">שניות</span>
+              </div>
+            </div>
+            <div class="countdown-done" data-countdown-done hidden>המבחן התחיל! בהצלחה 💪</div>
+          </div>
+        `
+        : "";
+
+      article.innerHTML = `
+        <div class="spotlight-grid">
+          <div class="spotlight-main">
+            <div class="spotlight-badges">
+              <span class="live-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>המבחן הקרוב</span>
+              </span>
+              ${stageBadgeHTML}
+            </div>
+
+            <div class="spotlight-heading">
+              <div class="spotlight-icon" aria-hidden="true">${escapeHTML(project.icon || "📘")}</div>
+              <div>
+                <span class="spotlight-subject">${escapeHTML(project.subject)}</span>
+                <h1 class="spotlight-title">${escapeHTML(project.title)}</h1>
+              </div>
+            </div>
+
+            <p class="spotlight-desc">${escapeHTML(project.description)}</p>
+            ${stageNoteHTML}
+
+            <div class="spotlight-cta-row">
+              <a class="btn-spotlight" href="${escapeHTML(project.url)}">
+                <span>כניסה לאתר ההכנה</span>
+                <span aria-hidden="true">←</span>
+              </a>
+            </div>
+          </div>
+
+          ${countdownHTML}
+        </div>
+      `;
+
+      if (project.examDate) {
+        activeCountdowns.push({
+          targetMs: new Date(project.examDate).getTime(),
+          unitsEl: article.querySelector("[data-countdown-units]"),
+          doneEl: article.querySelector("[data-countdown-done]"),
+          daysEl: article.querySelector('[data-unit="days"]'),
+          hoursEl: article.querySelector('[data-unit="hours"]'),
+          minutesEl: article.querySelector('[data-unit="minutes"]'),
+          secondsEl: article.querySelector('[data-unit="seconds"]')
+        });
+      }
+
+      return article;
+    }
+
+    /* --- 4. Build Compact Archive / Upcoming Card (Mounted Once) --- */
+    function createSubjectCard(project) {
+      const isSoon = project.status === "soon" || !project.url;
+      const article = document.createElement("article");
+      article.className = `subject-card${isSoon ? " is-soon" : ""}`;
+      article.style.setProperty("--card-from", project.accent || "#4f46e5");
+      article.style.setProperty("--card-to", project.accentSecondary || project.accent || "#0ea5e9");
+
+      const statusText = isSoon ? "בקרוב" : "ארכיון";
+
+      const footerActionHTML = isSoon
+        ? `<span class="soon-status-note"><span>⏳</span><span>יעלה לקראת המבחן</span></span>`
+        : `<a class="btn-launch" href="${escapeHTML(project.url)}">
+             <span>פתח אתר</span>
+             <span aria-hidden="true">←</span>
+           </a>`;
+
+      article.innerHTML = `
+        <div class="card-banner">
+          <div class="card-identity">
+            <div class="card-icon" aria-hidden="true">${escapeHTML(project.icon || "📘")}</div>
+            <div>
+              <span class="card-subject">${escapeHTML(project.subject)}</span>
+              <h3 class="card-title">${escapeHTML(project.title)}</h3>
+            </div>
+          </div>
+          <span class="card-pill">${statusText}</span>
+        </div>
+
+        <div class="card-body">
+          <p class="card-desc">${escapeHTML(project.description)}</p>
+          <div class="card-footer">
+            <span class="card-date">${escapeHTML(project.updatedAt || "")}</span>
+            ${footerActionHTML}
+          </div>
+        </div>
+      `;
+
+      return article;
+    }
+
+    /* --- 5. Mount All Projects Once & Update Visibility Without Re-Animating --- */
+    function mountProjects() {
+      const spotlightFrag = document.createDocumentFragment();
+      const archiveFrag = document.createDocumentFragment();
+      const soonFrag = document.createDocumentFragment();
+
+      PROJECTS.forEach((project) => {
+        const searchText = buildSearchText(project);
+
+        if (project.status === "active") {
+          const el = createSpotlightElement(project);
+          spotlightFrag.appendChild(el);
+          projectCards.push({ project, el, group: "active", searchText });
+        } else if (project.status === "soon") {
+          const el = createSubjectCard(project);
+          soonFrag.appendChild(el);
+          projectCards.push({ project, el, group: "soon", searchText });
+        } else {
+          const el = createSubjectCard(project);
+          archiveFrag.appendChild(el);
+          projectCards.push({ project, el, group: "archive", searchText });
+        }
+      });
+
+      els.spotlightSection.appendChild(spotlightFrag);
+      els.archiveGrid.appendChild(archiveFrag);
+      els.soonGrid.appendChild(soonFrag);
+    }
+
+    function renderSubjectFilters() {
+      const counts = new Map();
+      PROJECTS.forEach((p) => counts.set(p.subject, (counts.get(p.subject) || 0) + 1));
+
+      const items = [
+        { key: "all", label: "הכל", count: PROJECTS.length },
+        ...Array.from(counts.entries()).map(([subject, count]) => ({
+          key: subject,
+          label: subject,
+          count
+        }))
+      ];
+
+      els.subjectFilters.innerHTML = items
+        .map(
+          (item) => `
+          <button
+            type="button"
+            class="chip"
+            data-subject="${escapeHTML(item.key)}"
+            aria-pressed="${state.subject === item.key}"
+          >
+            <span>${escapeHTML(item.label)}</span>
+            <span class="chip-count">${item.count}</span>
+          </button>
+        `
+        )
+        .join("");
+    }
+
+    function updateFilterVisibility() {
+      const q = state.search.trim().toLowerCase();
+      let activeVisible = 0;
+      let archiveVisible = 0;
+      let soonVisible = 0;
+
+      projectCards.forEach((entry) => {
+        const matchesSubject = state.subject === "all" || entry.project.subject === state.subject;
+        const matchesSearch = !q || entry.searchText.includes(q);
+        const visible = matchesSubject && matchesSearch;
+
+        entry.el.hidden = !visible;
+
+        if (visible) {
+          if (entry.group === "active") activeVisible++;
+          else if (entry.group === "archive") archiveVisible++;
+          else soonVisible++;
+        }
+      });
+
+      els.spotlightSection.hidden = activeVisible === 0;
+      els.archiveSection.hidden = archiveVisible === 0;
+      els.soonSection.hidden = soonVisible === 0;
+
+      els.archiveCount.textContent = String(archiveVisible);
+      els.soonCount.textContent = String(soonVisible);
+
+      const totalVisible = activeVisible + archiveVisible + soonVisible;
+      els.emptyState.hidden = totalVisible > 0;
+    }
+
+    /* --- 6. Live Countdown Ticker --- */
+    function tickCountdowns() {
+      const now = Date.now();
+      const pad = (n) => String(n).padStart(2, "0");
+
+      activeCountdowns.forEach((cd) => {
+        const diff = cd.targetMs - now;
+        if (Number.isNaN(diff) || diff <= 0) {
+          cd.unitsEl.hidden = true;
+          cd.doneEl.hidden = false;
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        cd.daysEl.textContent = String(days);
+        cd.hoursEl.textContent = pad(hours);
+        cd.minutesEl.textContent = pad(minutes);
+        cd.secondsEl.textContent = pad(seconds);
+      });
+    }
+
+    /* --- 7. Events --- */
+    els.searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      els.searchClear.classList.toggle("visible", state.search.length > 0);
+      updateFilterVisibility();
+    });
+
+    els.searchClear.addEventListener("click", () => {
+      state.search = "";
+      els.searchInput.value = "";
+      els.searchClear.classList.remove("visible");
+      els.searchInput.focus();
+      updateFilterVisibility();
+    });
+
+    els.subjectFilters.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      state.subject = chip.dataset.subject;
+      els.subjectFilters.querySelectorAll(".chip").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.subject === state.subject));
+      });
+      updateFilterVisibility();
+    });
+
+    els.resetFiltersBtn.addEventListener("click", () => {
+      state.search = "";
+      state.subject = "all";
+      els.searchInput.value = "";
+      els.searchClear.classList.remove("visible");
+      els.subjectFilters.querySelectorAll(".chip").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.subject === "all"));
+      });
+      updateFilterVisibility();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== els.searchInput) {
+        e.preventDefault();
+        els.searchInput.focus();
+      } else if (e.key === "Escape" && document.activeElement === els.searchInput && state.search) {
+        els.searchClear.click();
+      }
+    });
+
+    /* --- Boot --- */
+    document.title = `${SITE_CONFIG.brandTitle} | Study Hub`;
+    els.siteTitle.textContent = SITE_CONFIG.brandTitle;
+    els.siteSubtitle.textContent = SITE_CONFIG.brandSubtitle;
+
+    applyDeviceMode(state.deviceMode);
+    mountProjects();
+    renderSubjectFilters();
+    updateFilterVisibility();
+
+    if (activeCountdowns.length > 0) {
+      tickCountdowns();
+      window.setInterval(tickCountdowns, 1000);
+    }
+  </script>
+</body>
+</html>
