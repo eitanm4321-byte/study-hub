@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הכנה למבחן בערבית - שכבה ח'</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Built-in Offline / iPhone WhatsApp Fallback Styles */
+        *, ::before, ::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Heebo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            direction: rtl;
+        }
+        .arabic-text {
+            font-family: 'Noto Naskh Arabic', 'Geeza Pro', 'Arial', serif;
+            line-height: 1.75;
+        }
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .w-full { width: 100%; }
+        .max-w-6xl { max-width: 72rem; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-md { max-width: 28rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .min-h-screen { min-height: 100vh; }
+        .flex-1 { flex: 1 1 0%; }
+        .shrink-0 { flex-shrink: 0; }
+        .justify-center { justify-content: center; }
+        .items-start { align-items: flex-start; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .sticky { position: sticky; }
+        .fixed { position: fixed; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .inset-x-0 { left: 0; right: 0; }
+        .top-0 { top: 0; }
+        .bottom-0 { bottom: 0; }
+        .z-30 { z-index: 30; }
+        .z-40 { z-index: 40; }
+        .overflow-x-auto { overflow-x: auto; }
+        .border-collapse { border-collapse: collapse; }
+        .select-none { -webkit-user-select: none; user-select: none; }
+        .cursor-pointer { cursor: pointer; }
+        .whitespace-nowrap { white-space: nowrap; }
+
+        /* Grid & Spacing Fallbacks for iPhone WhatsApp Viewer */
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .gap-1 { gap: 0.25rem; }
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-3\.5 { gap: 0.875rem; }
+        .gap-4 { gap: 1rem; }
+        .space-y-1 > * + * { margin-top: 0.25rem; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .space-y-5 > * + * { margin-top: 1.25rem; }
+        .space-y-6 > * + * { margin-top: 1.5rem; }
+        .space-y-8 > * + * { margin-top: 2rem; }
+
+        /* Padding & Margin Fallbacks */
+        .p-1 { padding: 0.25rem; }
+        .p-1\.5 { padding: 0.375rem; }
+        .p-2 { padding: 0.5rem; }
+        .p-2\.5 { padding: 0.625rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-3\.5 { padding: 0.875rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-8 { padding-left: 2rem; padding-right: 2rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+        .pb-4 { padding-bottom: 1rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+        .mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+
+        /* Borders & Radius */
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+        .border { border: 1px solid #e2e8f0; }
+        .border-2 { border: 2px solid #e2e8f0; }
+        .border-t { border-top: 1px solid #e2e8f0; }
+        .border-b { border-bottom: 1px solid #e2e8f0; }
+        .border-slate-100 { border-color: #f1f5f9; }
+        .border-slate-200 { border-color: #e2e8f0; }
+        .border-slate-300 { border-color: #cbd5e1; }
+        .border-indigo-200 { border-color: #c7d2fe; }
+        .border-indigo-600 { border-color: #4f46e5; }
+        .border-amber-200 { border-color: #fde68a; }
+        .border-amber-300 { border-color: #fcd34d; }
+        .border-emerald-200 { border-color: #a7f3d0; }
+        .border-emerald-300 { border-color: #6ee7b7; }
+        .border-emerald-500 { border-color: #10b981; }
+        .border-rose-200 { border-color: #fecdd3; }
+        .border-rose-300 { border-color: #fda4af; }
+        .border-rose-400 { border-color: #fb7185; }
+        .border-purple-200 { border-color: #e9d5ff; }
+        .border-sky-200 { border-color: #bae6fd; }
+        .border-teal-200 { border-color: #99f6e4; }
+
+        /* Backgrounds & Gradients */
+        .bg-white { background-color: #ffffff; }
+        .bg-white\/95 { background-color: rgba(255, 255, 255, 0.95); }
+        .bg-slate-50 { background-color: #f8fafc; }
+        .bg-slate-100 { background-color: #f1f5f9; }
+        .bg-indigo-50 { background-color: #eef2ff; }
+        .bg-indigo-100 { background-color: #e0e7ff; }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-indigo-700\/60 { background-color: rgba(67, 56, 202, 0.6); }
+        .bg-indigo-800\/70 { background-color: rgba(55, 48, 163, 0.7); }
+        .bg-amber-50 { background-color: #fffbeb; }
+        .bg-amber-200 { background-color: #fde68a; }
+        .bg-amber-500 { background-color: #f59e0b; }
+        .bg-emerald-50 { background-color: #ecfdf5; }
+        .bg-emerald-50\/70 { background-color: rgba(236, 253, 245, 0.7); }
+        .bg-emerald-100 { background-color: #d1fae5; }
+        .bg-emerald-600 { background-color: #059669; }
+        .bg-rose-50 { background-color: #fff1f2; }
+        .bg-rose-100 { background-color: #ffe4e6; }
+        .bg-purple-50 { background-color: #faf5ff; }
+        .bg-purple-100 { background-color: #f3e8ff; }
+        .bg-sky-50 { background-color: #f0f9ff; }
+        .bg-teal-50 { background-color: #f0fdfa; }
+        .bg-gradient-to-l { background: linear-gradient(to left, #312e81, #3730a3, #4c1d95); }
+        .bg-gradient-to-br { background: linear-gradient(to bottom right, #eef2ff, #ffffff, #f8fafc); }
+
+        /* Text Colors & Sizes */
+        .text-white { color: #ffffff; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-600 { color: #475569; }
+        .text-slate-700 { color: #334155; }
+        .text-slate-800 { color: #1e293b; }
+        .text-slate-900 { color: #0f172a; }
+        .text-indigo-100 { color: #e0e7ff; }
+        .text-indigo-500 { color: #6366f1; }
+        .text-indigo-600 { color: #4f46e5; }
+        .text-indigo-700 { color: #4338ca; }
+        .text-indigo-800 { color: #3730a3; }
+        .text-indigo-900 { color: #312e81; }
+        .text-indigo-950 { color: #1e1b4b; }
+        .text-amber-800 { color: #92400e; }
+        .text-amber-900 { color: #78350f; }
+        .text-amber-950 { color: #451a03; }
+        .text-emerald-700 { color: #047857; }
+        .text-emerald-800 { color: #065f46; }
+        .text-emerald-900 { color: #064e3b; }
+        .text-emerald-950 { color: #022c22; }
+        .text-rose-700 { color: #be123c; }
+        .text-rose-800 { color: #9f1239; }
+        .text-rose-900 { color: #881337; }
+        .text-rose-950 { color: #4c0519; }
+        .text-purple-700 { color: #7e22ce; }
+        .text-purple-800 { color: #6b21a8; }
+        .text-purple-950 { color: #3b0764; }
+        .text-sky-700 { color: #0369a1; }
+        .text-teal-700 { color: #0f766e; }
+
+        .text-\[10px\] { font-size: 10px; }
+        .text-\[11px\] { font-size: 11px; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        .text-5xl { font-size: 3rem; line-height: 1.15; }
+        .text-6xl { font-size: 3.75rem; line-height: 1.15; }
+        .font-medium { font-weight: 500; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .leading-relaxed { line-height: 1.625; }
+
+        /* Shadows & Dimensions */
+        .shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+        .shadow-sm { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12); }
+        .shadow-2xl { box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.12); }
+        .h-64 { height: 16rem; }
+        .h-full { height: 100%; }
+        .w-4 { width: 1rem; }
+        .h-4 { height: 1rem; }
+        .w-7 { width: 1.75rem; }
+        .h-7 { height: 1.75rem; }
+        .w-12 { width: 3rem; }
+        .min-h-\[76px\] { min-height: 76px; }
+        .divide-y > * + * { border-top: 1px solid #e2e8f0; }
+
+        @media (min-width: 640px) {
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:items-center { align-items: center; }
+            .sm\:table-cell { display: table-cell !important; }
+        }
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+            .md\:flex-row { flex-direction: row; }
+            .md\:items-center { align-items: center; }
+            .md\:justify-between { justify-content: space-between; }
+        }
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .lg\:flex-row { flex-direction: row; }
+            .lg\:items-center { align-items: center; }
+        }
+
+        button { font-family: inherit; border: none; background: none; }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px) rotate(-1deg); }
+            40% { transform: translateX(8px) rotate(1deg); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-shake { animation: shakeError 0.5s ease-in-out; }
+        @keyframes popSuccess {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop { animation: popSuccess 0.35s ease-out; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; transition: transform 0.5s; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+
+        body.is-phone-device { padding-bottom: 4.75rem; -webkit-tap-highlight-color: transparent; }
+        body.is-phone-device #topNavTabs { display: none !important; }
+        body.is-phone-device #phoneBottomNav { display: grid !important; }
+        @media (max-width: 767px) {
+            body { padding-bottom: 4.75rem; -webkit-tap-highlight-color: transparent; }
+            #topNavTabs { display: none !important; }
+            #phoneBottomNav { display: grid !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-l from-indigo-900 via-indigo-800 to-violet-900 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3 md:py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-indigo-700/60 border border-indigo-400/30 px-3 py-0.5 md:py-1 rounded-full text-[11px] md:text-xs font-bold mb-0.5 md:mb-1">
+                    <span>📚 מיקוד החומר למבחן בערבית</span>
+                    <span>•</span>
+                    <span>שכבה ח'</span>
+                </div>
+                <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight">מאסטר ערבית – הכנה מלאה למבחן</h1>
+            </div>
+
+            <nav id="topNavTabs" class="flex flex-wrap gap-2">
+                <button onclick="switchTab('letters')" id="tab-btn-letters" class="tab-btn bg-white text-indigo-900 font-bold px-4 py-2.5 rounded-xl text-sm shadow-sm transition cursor-pointer">
+                    🔤 1. אותיות וצורות (16)
+                </button>
+                <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="tab-btn bg-indigo-800/70 hover:bg-indigo-700 text-white font-medium px-4 py-2.5 rounded-xl text-sm transition cursor-pointer">
+                    📖 2. אוצר מילים (58)
+                </button>
+                <button onclick="switchTab('grammar')" id="tab-btn-grammar" class="tab-btn bg-indigo-800/70 hover:bg-indigo-700 text-white font-medium px-4 py-2.5 rounded-xl text-sm transition cursor-pointer">
+                    ⚡ 3. דקדוק וכללים
+                </button>
+                <button onclick="switchTab('exam')" id="tab-btn-exam" class="tab-btn bg-indigo-800/70 hover:bg-indigo-700 text-white font-medium px-4 py-2.5 rounded-xl text-sm transition cursor-pointer">
+                    📝 4. סימולציית מבחן (12 שאלות)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto w-full px-3 sm:px-4 py-4 sm:py-6 flex-1 space-y-6 sm:space-y-8">
+
+        <!-- TAB 1 -->
+        <section id="tab-letters" class="space-y-6 sm:space-y-8">
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="inline-flex items-center gap-2 bg-amber-200 text-amber-950 text-xs font-extrabold px-2.5 py-1 rounded-full">
+                        ⚠️ חוק ברזל לשאלות 4, 10 ו-11 במבחן!
+                    </div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-amber-950">אותיות "דוד' ארז" (<span dir="rtl" class="arabic-text text-2xl px-1">د ، و ، ذ ، ا ، ر ، ز</span>)</h2>
+                    <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+                        6 האותיות האלו מתחברות <strong>רק מימין</strong> ו<strong>לעולם לא מתחברות משמאל</strong>!
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 space-y-5 sm:space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">כל האותיות במיקוד למבחן</h3>
+                    <span class="text-xs font-bold bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-xl">15 אותיות + תא מרבוטה (ة)</span>
+                </div>
+                <div id="lettersGrid" class="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-8 gap-2 sm:gap-3"></div>
+                <div id="letterDetailCard" class="bg-gradient-to-br from-indigo-50/80 via-white to-slate-50 rounded-2xl border-2 border-indigo-200 p-4 sm:p-5"></div>
+            </div>
+
+            <div id="letterQuizSection" class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 space-y-5 sm:space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-full mb-1">הכנה לשאלות 10 ו-11 במבחן</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">בוחן זיהוי אותיות ומיקומן במילה</h3>
+                    </div>
+                    <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                        <label class="flex items-center gap-2 text-xs font-bold bg-slate-100 px-3 py-2 rounded-xl cursor-pointer select-none">
+                            <input type="checkbox" id="autoAdvanceToggle" onchange="saveProgressToStorage()" class="rounded text-indigo-600 w-4 h-4">
+                            <span>⏩ מעבר אוטומטי</span>
+                        </label>
+                        <div class="bg-slate-100 text-slate-800 font-extrabold px-3.5 py-2 rounded-xl text-sm">
+                            ניקוד: <span id="letterQuizScore" class="text-indigo-700">0</span>
+                        </div>
+                        <button onclick="generateLetterQuizQuestion()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer shadow-xs">
+                            שאלה הבאה ⬅️
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-slate-700">🎯 סינון אותיות לתרגול בבוחן:</span>
+                        <div class="flex gap-2">
+                            <button id="qz-filter-ALL" onclick="setQuizLetterFilter('ALL')" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white transition cursor-pointer">כל האותיות (16)</button>
+                            <button id="qz-filter-DUD_EREZ" onclick="setQuizLetterFilter('DUD_EREZ')" class="px-3 py-1 rounded-lg text-xs font-medium bg-white text-slate-700 border border-slate-300 hover:bg-amber-50 transition cursor-pointer">רק אותיות "דוד' ארז"</button>
+                        </div>
+                    </div>
+                    <div id="quizLetterPillsContainer" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
+                </div>
+
+                <div id="letterQuizContainer" class="text-center space-y-5 py-2"></div>
+            </div>
+        </section>
+
+        <!-- TAB 2 -->
+        <section id="tab-vocab" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 space-y-3">
+                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4">
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                        <button onclick="switchVocabSubTab('table')" id="vsub-btn-table" class="vsub-btn bg-indigo-600 text-white font-bold px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">📋 כל 58 המילים</button>
+                        <button onclick="switchVocabSubTab('flashcards')" id="vsub-btn-flashcards" class="vsub-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">🗂️ כרטיסיות</button>
+                        <button onclick="switchVocabSubTab('match')" id="vsub-btn-match" class="vsub-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">🧩 משחק התאמה</button>
+                        <button onclick="switchVocabSubTab('quiz')" id="vsub-btn-quiz" class="vsub-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">⚡ בוחן מהיר</button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between md:justify-end gap-2.5 text-xs font-bold border-t md:border-t-0 pt-2 md:pt-0 border-slate-100">
+                        <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                            נלמדו: <span id="learnedCounter">0</span> / 58
+                        </span>
+                        <button onclick="toggleBackupPanel()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-3 py-1.5 rounded-xl transition cursor-pointer">🔄 גיבוי / שחזור</button>
+                    </div>
+                </div>
+
+                <div id="backupRestorePanel" class="hidden bg-slate-50 border border-indigo-200 rounded-xl p-3.5 sm:p-4 space-y-3 text-xs">
+                    <div class="flex items-center justify-between">
+                        <div class="font-extrabold text-indigo-950 text-sm">💾 גיבוי והעברת התקדמות מדויקת (מחליף את הסימון הנוכחי)</div>
+                        <button onclick="toggleBackupPanel()" class="text-slate-400 hover:text-slate-700 font-bold px-2 py-1 cursor-pointer">✕</button>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">
+                        העתיקו את הקוד כדי לשמור את המילים שסימנתם, או הדביקו קוד ולחצו <strong>"טען קוד"</strong> כדי שהאתר יסמן <strong>אך ורק</strong> את המילים שבקוד (ניתן גם להזין <code class="bg-white px-1.5 py-0.5 rounded border">AR8-</code> ריק כדי לאפס הכל).
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="progressBackupCodeInput" placeholder="הדביקו כאן קוד גיבוי (למשל AR8-1,2,5)..." class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white font-mono">
+                        <button onclick="copyProgressBackupCode()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3.5 py-2 rounded-xl cursor-pointer transition">📋 העתק קוד נוכחי</button>
+                        <button onclick="restoreProgressFromCode()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 rounded-xl cursor-pointer transition">📥 טען קוד (החלף הכל)</button>
+                        <button onclick="clearAllLearnedWords()" class="bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold px-3 py-2 rounded-xl cursor-pointer transition">🗑️ אפס הכל</button>
+                    </div>
+                    <div class="pt-1 border-t border-slate-200">
+                        <div class="font-bold text-slate-700 mb-1.5">⚡ סימון/ביטול מהיר לפי מספר מילה (1–58):</div>
+                        <div id="quickNumberGrid" class="flex flex-wrap gap-1"></div>
+                    </div>
+                    <div id="backupStatusMsg" class="hidden text-xs font-bold text-emerald-700"></div>
+                </div>
+            </div>
+
+            <!-- Sub-view: Table / Cards -->
+            <div id="vocab-sub-table" class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">כל 58 המילים מהמיקוד</h3>
+                        <p class="text-xs text-slate-500">לחצו על "סמן כנלמד" על כל מילה שאתם כבר יודעים – הבחירה נשמרת אוטומטית!</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                            <button id="viewModeCardsBtn" onclick="setVocabDisplayMode('cards')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition cursor-pointer">🃏 כרטיסיות</button>
+                            <button id="viewModeTableBtn" onclick="setVocabDisplayMode('table')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">📋 טבלה</button>
+                        </div>
+                        <input type="text" id="vocabSearchInput" oninput="renderVocabTable()" placeholder="חיפוש בערבית / עברית / תעתיק..." class="border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                        <select id="vocabCategorySelect" onchange="renderVocabTable()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
+                            <option value="ALL">כל הקטגוריות (58)</option>
+                            <option value="UNLEARNED">רק מילים שעוד לא למדתי</option>
+                            <option value="LEARNED">רק מילים שכבר למדתי</option>
+                            <option value="verbs">פעלים</option>
+                            <option value="places">מקומות ולאומים</option>
+                            <option value="people">אנשים ומשפחה</option>
+                            <option value="pronouns">כינויי גוף ורמז</option>
+                            <option value="questions">מילות שאלה ומיליות</option>
+                            <option value="nouns_adj">שמות עצם ותארים</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="vocabCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
+                <div id="vocabTableWrapper" class="hidden overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm font-extrabold border-b border-slate-200">
+                                <th class="py-3 px-3 sm:px-4 w-12">#</th>
+                                <th class="py-3 px-3 sm:px-4">מילה בערבית</th>
+                                <th class="py-3 px-3 sm:px-4">תעתיק</th>
+                                <th class="py-3 px-3 sm:px-4">פירוש בעברית</th>
+                                <th class="py-3 px-3 sm:px-4 hidden sm:table-cell">קטגוריה וטיפ</th>
+                                <th class="py-3 px-3 sm:px-4 text-center">סטטוס</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vocabTableBody" class="divide-y divide-slate-200 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-view: Flashcards -->
+            <div id="vocab-sub-flashcards" class="hidden bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 space-y-6">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                    <h3 class="text-lg font-extrabold text-slate-900">כרטיסיות מתהפכות</h3>
+                    <label class="flex items-center gap-2 text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 px-3.5 py-2 rounded-xl cursor-pointer">
+                        <input type="checkbox" id="flashcardOnlyUnlearned" onchange="resetFlashcardDeck()" class="rounded text-amber-600">
+                        <span>הצג רק מילים שלא נלמדו</span>
+                    </label>
+                </div>
+                <div class="max-w-md mx-auto space-y-5">
+                    <div class="text-center text-xs font-bold text-slate-500" id="flashcardCounterText"></div>
+                    <div onclick="flipCurrentCard()" class="perspective-1000 cursor-pointer select-none h-64">
+                        <div id="flashcardInner" class="transform-style-3d relative w-full h-full">
+                            <div class="backface-hidden absolute inset-0 bg-indigo-50 border-2 border-indigo-200 rounded-2xl shadow-md flex flex-col items-center justify-center p-6">
+                                <span id="fcFrontId" class="text-xs font-bold text-indigo-500 mb-2"></span>
+                                <div id="fcFrontAr" dir="rtl" class="arabic-text text-6xl font-bold text-indigo-950 my-2"></div>
+                            </div>
+                            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-emerald-50 border-2 border-emerald-300 rounded-2xl shadow-md flex flex-col items-center justify-center p-6 text-center">
+                                <div id="fcBackHe" class="text-3xl font-extrabold text-emerald-950 mb-1"></div>
+                                <div id="fcBackTr" class="text-sm font-bold text-emerald-700 mb-3"></div>
+                                <div id="fcBackTip" class="text-xs bg-white border border-emerald-200 text-slate-700 px-3 py-2 rounded-xl"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <button onclick="prevFlashcard()" class="bg-slate-100 font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer">➡️ הקודם</button>
+                        <button onclick="toggleCurrentFlashcardLearned()" id="fcLearnedBtn" class="bg-emerald-100 text-emerald-900 font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer">✅ סמן כנלמד</button>
+                        <button onclick="nextFlashcard()" class="bg-indigo-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer">הבא ⬅️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-view: Matching -->
+            <div id="vocab-sub-match" class="hidden bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 space-y-5">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                    <h3 class="text-lg font-extrabold text-slate-900">משחק התאמה</h3>
+                    <button onclick="initMatchingGame()" class="bg-indigo-600 text-white font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">לוח חדש 🔄</button>
+                </div>
+                <div id="matchingGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            </div>
+
+            <!-- Sub-view: Speed Quiz -->
+            <div id="vocab-sub-quiz" class="hidden bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+                    <h3 class="text-lg font-bold text-slate-900">בוחן אוצר מילים מהיר</h3>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <label class="flex items-center gap-2 text-xs font-bold bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl cursor-pointer">
+                            <input type="checkbox" id="vocabQuizOnlyUnlearned" onchange="onVocabQuizFilterChange()" class="rounded text-amber-600">
+                            <span>רק מילים שלא נלמדו</span>
+                        </label>
+                        <label class="flex items-center gap-2 text-xs font-bold bg-slate-100 px-3 py-2 rounded-xl cursor-pointer">
+                            <input type="checkbox" id="vocabQuizShowTranslit" checked onchange="toggleVocabQuizTranslit()" class="rounded text-indigo-600">
+                            <span>👁️ הצג תעתיק</span>
+                        </label>
+                        <label class="flex items-center gap-2 text-xs font-bold bg-slate-100 px-3 py-2 rounded-xl cursor-pointer">
+                            <input type="checkbox" id="vocabAutoAdvanceToggle" onchange="saveProgressToStorage()" class="rounded text-indigo-600">
+                            <span>⏩ מעבר אוטומטי</span>
+                        </label>
+                        <button onclick="generateVocabQuiz()" class="bg-indigo-600 text-white text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">שאלה הבאה ⬅️</button>
+                    </div>
+                </div>
+                <div id="vocabQuizContainer" class="max-w-xl mx-auto text-center space-y-6 py-2"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3 -->
+        <section id="tab-grammar" class="hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 space-y-4">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-full">נושא 1 במיקוד (שאלות 2, 3, 6 במבחן)</span>
+                    <h3 class="text-lg font-extrabold text-slate-900">כינויי שייכות/קניין: שלךָ, שלךְ, שלכם, שלכן</h3>
+                    <div class="grid grid-cols-2 gap-2.5 text-sm">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><strong>שלךָ (יחיד):</strong> <span dir="rtl" class="arabic-text text-xl font-bold text-indigo-700">ـكَ</span> (בֵּיתְךָ = <span dir="rtl" class="arabic-text font-bold">بَيْتُكَ</span>)</div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><strong>שלךְ (יחידה):</strong> <span dir="rtl" class="arabic-text text-xl font-bold text-indigo-700">ـكِ</span> (בֵּיתֵךְ = <span dir="rtl" class="arabic-text font-bold">بَيْتُكِ</span>)</div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><strong>שלכם (רבים):</strong> <span dir="rtl" class="arabic-text text-xl font-bold text-indigo-700">ـكُمْ</span> (בֵּיתְכֶם = <span dir="rtl" class="arabic-text font-bold">بَيْتُكُمْ</span>)</div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><strong>שלכן (רבות):</strong> <span dir="rtl" class="arabic-text text-xl font-bold text-indigo-700">ـكُنَّ</span> (בֵּיתְכֶן = <span dir="rtl" class="arabic-text font-bold">بَيْتُكُنَّ</span>)</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950 leading-relaxed">
+                        ⚠️ <strong>חוק תא מרבוטה עם כינוי שייכות:</strong> כאשר מילה מסתיימת בתא מרבוטה (<span dir="rtl" class="arabic-text font-bold">ة / ـة</span>) ומוסיפים לה כינוי שייכות, התא מרבוטה <strong>נפתחת לתא רגילה (<span dir="rtl" class="arabic-text font-bold">تـ</span>)</strong> כדי להתחבר! למשל: <span dir="rtl" class="arabic-text font-bold">مَدِينَة ← مَدِينَتُكُمْ</span> (העיר שלכם).
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 space-y-4">
+                    <span class="inline-block bg-purple-100 text-purple-800 text-xs font-bold px-2.5 py-1 rounded-full">נושא 4 במיקוד (שאלה 4 במבחן)</span>
+                    <h3 class="text-lg font-extrabold text-slate-900">סימן הנקבה – תא מרבוטה (<span dir="rtl" class="arabic-text">ة / ـة</span>)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600">כדי להפוך שם עצם או תואר ממין זכר לנקבה, מוסיפים בסוף המילה <strong>פתחה + תא מרבוטה</strong>:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-3 space-y-1">
+                            <div class="font-extrabold text-purple-950">אחרי אות מתחברת ← <span dir="rtl" class="arabic-text text-lg">ـة</span></div>
+                            <div>• <span dir="rtl" class="arabic-text font-bold">مَلِك ← مَلِكَة</span></div>
+                            <div>• <span dir="rtl" class="arabic-text font-bold">لُبْنَانِيّ ← لُبْنَانِيَّة</span></div>
+                        </div>
+                        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 space-y-1">
+                            <div class="font-extrabold text-amber-950">אחרי אות "דוד' ארז" ← <span dir="rtl" class="arabic-text text-lg">ة</span></div>
+                            <div>• <span dir="rtl" class="arabic-text font-bold">تِلْمِيذ ← تِلْمِيذَة</span></div>
+                            <div>• <span dir="rtl" class="arabic-text font-bold">مُدِير ← مُدِيرَة</span></div>
+                            <div>• <span dir="rtl" class="arabic-text font-bold">كَبِير ← كَبِيرَة</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 space-y-3">
+                    <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">נושאים 2–3 במיקוד (שאלות 1, 2, 3 במבחן)</span>
+                    <h3 class="text-lg font-extrabold text-slate-900">כינויי רמז (<span dir="rtl" class="arabic-text">هَذَا / هَذِهِ</span>) וה' הידיעה (<span dir="rtl" class="arabic-text">ال</span>)</h3>
+                    <ul class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
+                        <li>• <strong>ללא <span dir="rtl" class="arabic-text font-bold">ال</span>:</strong> משפט שמני ("זה...") ← <span dir="rtl" class="arabic-text font-bold">هَذَا بَيْت كَبِير</span> = <strong>זה בית גדול</strong>.</li>
+                        <li>• <strong>עם <span dir="rtl" class="arabic-text font-bold">ال</span>:</strong> צירוף רמז ("ה... הזה") ← <span dir="rtl" class="arabic-text font-bold">هَذَا الْبَيْت كَبِير</span> = <strong>הבית הזה גדול</strong>.</li>
+                        <li>• <strong>לפני מילה עם שייכות:</strong> אין להוסיף <span dir="rtl" class="arabic-text font-bold">ال</span>! ← <span dir="rtl" class="arabic-text font-bold">هَذِهِ مَدِينَتُكُمْ</span> = <strong>זאת העיר שלכם</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 space-y-3">
+                    <span class="inline-block bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-1 rounded-full">נושא 5 במיקוד (שאלה 5 במבחן)</span>
+                    <h3 class="text-lg font-extrabold text-slate-900">ריבוי שבור וכלל רש"מ (רבים שאינם מציינים בני אדם)</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        שמות עצם ברבים שאינם בני אדם (כגון <span dir="rtl" class="arabic-text font-bold">بُيُوت</span> בתים, <span dir="rtl" class="arabic-text font-bold">كُتُب</span> ספרים, <span dir="rtl" class="arabic-text font-bold">أَبْوَاب</span> דלתות) מתנהגים בדקדוק כמו <strong>נקבה יחידה</strong>! לכן נשתמש ב-<span dir="rtl" class="arabic-text font-bold">هَذِهِ</span> ובתואר עם <span dir="rtl" class="arabic-text font-bold">ة</span>: <span dir="rtl" class="arabic-text font-bold">هَذِهِ بُيُوت كَبِيرَة</span> (אלה בתים גדולים).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4 -->
+        <section id="tab-exam" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">סימולציית מבחן מלאה (12 שאלות)</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="inline-flex bg-slate-100 p-1 rounded-xl border">
+                        <button id="examModeEndBtn" onclick="setExamGradingMode('end')" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">📝 ציון בסיום</button>
+                        <button id="examModeInstantBtn" onclick="setExamGradingMode('instant')" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-600 cursor-pointer">⚡ בדיקה מיידית</button>
+                    </div>
+                    <button onclick="generateNewExam()" class="bg-indigo-600 text-white font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">מבחן חדש 🔄</button>
+                </div>
+            </div>
+            <div id="examScoreBanner" class="hidden bg-emerald-600 text-white rounded-2xl p-5 shadow-lg"></div>
+            <div id="examQuestionsContainer" class="space-y-4"></div>
+            <div class="bg-white rounded-2xl shadow-md border p-4 text-center">
+                <button id="submitExamBtn" onclick="submitFullExam()" class="bg-emerald-600 text-white font-extrabold px-8 py-3.5 rounded-xl text-base cursor-pointer">הגש מבחן ובדוק ציון 📝</button>
+            </div>
+        </section>
+
+    </main>
+
+    <nav id="phoneBottomNav" class="hidden fixed bottom-0 inset-x-0 bg-white/95 border-t border-slate-200 shadow-2xl z-40 grid-cols-4 p-1.5 gap-1">
+        <button onclick="switchTab('letters')" id="mnav-btn-letters" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-[11px] cursor-pointer">🔤 אותיות</button>
+        <button onclick="switchTab('vocab')" id="mnav-btn-vocab" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 text-[11px] cursor-pointer">📖 מילים</button>
+        <button onclick="switchTab('grammar')" id="mnav-btn-grammar" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 text-[11px] cursor-pointer">⚡ דקדוק</button>
+        <button onclick="switchTab('exam')" id="mnav-btn-exam" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 text-[11px] cursor-pointer">📝 מבחן</button>
+    </nav>
+
+    <script>
+        const STORAGE_KEY = 'arabic_master_grade8_progress_v2';
+        let learnedWordIds = new Set();
+        let letterQuizScore = 0;
+        let currentLetterQuizIndex = 0;
+        let selectedQuizLetters = new Set();
+        let dudErezFilterOnly = false;
+        let autoAdvanceTimer = null;
+        let currentDisplayedLetterQ = null;
+
+        const lettersData = [
+            { letter: 'ا', name: 'אליף', sound: 'א / תנועת A ארוכה', isDudErez: true, forms: { iso: 'ا', ini: 'ا', med: 'ـا', fin: 'ـا' }, examples: 'أَنَا (אני), بَاب (דלת), دَار (דירה)', tip: 'אות דוד\' ארז! לא מתחברת משמאל. עם המזה (أ / إ) משמשת כעיצור א\'.' },
+            { letter: 'د', name: 'דאל', sound: 'ד (D)', isDudErez: true, forms: { iso: 'د', ini: 'د', med: 'ـد', fin: 'ـد' }, examples: 'دَار (דירה), مُدِير (מנהל), بَلَد (עיר)', tip: 'אות דוד\' ארז! ללא נקודה מעליה.' },
+            { letter: 'ذ', name: 'ד\'אל', sound: 'ד\' רפה (כמו th ב-this)', isDudErez: true, forms: { iso: 'ذ', ini: 'ذ', med: 'ـذ', fin: 'ـذ' }, examples: 'هَذَا (זה), تِلْمِيذ (תלמיד), ذَهَبَتْ (הלכה)', tip: 'אות דוד\' ארז! אחות של דאל (د) עם נקודה למעלה.' },
+            { letter: 'ر', name: 'רא', sound: 'ר (R)', isDudErez: true, forms: { iso: 'ر', ini: 'ر', med: 'ـر', fin: 'ـر' }, examples: 'كَبِير (גדול), مُدِير (מנהל), هَرَبَ (ברח)', tip: 'אות דוד\' ארז! יורדת מתחת לשורה ללא נקודה.' },
+            { letter: 'ز', name: 'זא', sound: 'ז (Z)', isDudErez: true, forms: { iso: 'ز', ini: 'ز', med: 'ـز', fin: 'ـز' }, examples: 'مُمْتَاز (מצוין), مَرْكَز (מרכז), نَزَلَ (ירד)', tip: 'אות דוד\' ארז! זהה ל-רא (ر) אך עם נקודה מעליה.' },
+            { letter: 'و', name: 'ואו', sound: 'ו (W) / תנועת U או O', isDudErez: true, forms: { iso: 'و', ini: 'و', med: 'ـو', fin: 'ـو' }, examples: 'أَوْلَاد (ילדים), دَوْلَة (מדינה), مَوْهُوب (מחונן)', tip: 'אות דוד\' ארז! האות שאחריה תמיד תופיע בצורה תחילית/נפרדת.' },
+            { letter: 'ب', name: 'בא', sound: 'בּ (B)', isDudErez: false, forms: { iso: 'ب', ini: 'بـ', med: 'ـبـ', fin: 'ـب' }, examples: 'بَيْت (בית), كَلْب (כלב), كَتَبَ (כתב)', tip: 'מתחברת משני הצדדים – נקודה אחת למטה.' },
+            { letter: 'ت', name: 'תא', sound: 'ת (T)', isDudErez: false, forms: { iso: 'ت', ini: 'تـ', med: 'ـتـ', fin: 'ـت' }, examples: 'تِلْمِيذ (תלמיד), بُيُوت (בתים), كُتُب (ספרים)', tip: 'מתחברת משני הצדדים – 2 נקודות למעלה.' },
+            { letter: 'ث', name: 'ת\'א', sound: 'ת\' רפה (כמו th ב-think)', isDudErez: false, forms: { iso: 'ث', ini: 'ثـ', med: 'ـثـ', fin: 'ـث' }, examples: 'كَثِير (הרבה)', tip: 'מתחברת משני הצדדים – 3 נקודות למעלה.' },
+            { letter: 'ن', name: 'נון', sound: 'נ (N)', isDudErez: false, forms: { iso: 'ن', ini: 'نـ', med: 'ـنـ', fin: 'ـن' }, examples: 'نَزَلَ (ירד), بِنْت (בת), مِنْ (מ...)', tip: 'מתחברת משני הצדדים – נקודה אחת למעלה.' },
+            { letter: 'ي', name: 'יא', sound: 'י (Y) / תנועת I או E', isDudErez: false, forms: { iso: 'ي', ini: 'يـ', med: 'ـيـ', fin: 'ـي' }, examples: 'بَيْت (בית), كَبِير (גדול), مَدِينَة (עיר)', tip: 'מתחברת משני הצדדים – 2 נקודות למטה.' },
+            { letter: 'ه', name: 'הא', sound: 'ה (H)', isDudErez: false, forms: { iso: 'ه', ini: 'هـ', med: 'ـهـ', fin: 'ـه' }, examples: 'أَهْل (משפחה), هَرَبَ (ברח), مَوْهُوب (מחונן)', tip: 'שימו לב לצורות השונות! במילה أَهْل ובמילה مَوْهُوب היא בצורה תחילית (هـ) כי לפניה אות דוד\' ארז!' },
+            { letter: 'م', name: 'מים', sound: 'מ (M)', isDudErez: false, forms: { iso: 'م', ini: 'مـ', med: 'ـمـ', fin: 'ـم' }, examples: 'مُدِير (מנהל), مُمْتَاز (מצוין), أُمّ (אם)', tip: 'מתחברת משני הצדדים – עיגול קטן.' },
+            { letter: 'ل', name: 'לאם', sound: 'ל (L)', isDudErez: false, forms: { iso: 'ل', ini: 'لـ', med: 'ـلـ', fin: 'ـل' }, examples: 'كَلْب (כלב), أَهْل (משפחה), لُبْنَانِيّ (לבנוני)', tip: 'מתחברת משני הצדדים! אל תתבלבלו עם אליף (ا) שאינה מתחברת משמאל.' },
+            { letter: 'ك', name: 'כאף', sound: 'כּ (K)', isDudErez: false, forms: { iso: 'ك', ini: 'كـ', med: 'ـكـ', fin: 'ـك' }, examples: 'كَبِير (גדול), مَرْكَز (מרכז), בַּנְכּ (بَنْك)', tip: 'בתחילת ובאמצע מילה נראית כמו זווית (كـ / ـكـ), ובסוף מילה (ـك / ك) יש בתוכה סימן קטן.' },
+            { letter: 'ة', name: 'תא מרבוטה', sound: 'ה (בסוף מילה) / ת (בשייכות)', isDudErez: false, forms: { iso: 'ة', ini: '-', med: '-', fin: 'ـة' }, examples: 'مَدِينَة (עיר), مُدِيرَة (מנהלת), كَلِمَة (מילה)', tip: 'מופיעה רק בסוף מילה כסימן נקבה! עם כינוי שייכות נפתחת ל-תא רגילה (مَدِينَتُكُمْ).' }
+        ];
+
+        const vocabData = [
+            { id: 1, ar: 'بَدَأَ', tr: 'בַּדַאַ', he: 'התחיל', cat: 'verbs', tip: 'פועל בעבר' },
+            { id: 2, ar: 'كَانَ', tr: 'כַּאנַ', he: 'היה', cat: 'verbs', tip: 'פועל' },
+            { id: 3, ar: 'كَلْب', tr: 'כַּלְבּ', he: 'כלב', cat: 'nouns_adj', tip: 'בעל חיים' },
+            { id: 4, ar: 'هَرَبَ', tr: 'הַרַבַּ', he: 'ברח', cat: 'verbs', tip: 'פועל' },
+            { id: 5, ar: 'بُيُوت', tr: 'בֻּיוּת', he: 'בתים', cat: 'nouns_adj', tip: 'ריבוי' },
+            { id: 6, ar: 'بَيْرُوت', tr: 'בֵּירוּת', he: 'בירות', cat: 'places', tip: 'עיר' },
+            { id: 7, ar: 'أَبْوَاب', tr: 'אַבְּוַאבּ', he: 'דלתות', cat: 'nouns_adj', tip: 'ריבוי' },
+            { id: 8, ar: 'كُتُب', tr: 'כֻּתֻבּ', he: 'ספרים', cat: 'nouns_adj', tip: 'ריבוי' },
+            { id: 9, ar: 'بَلَد', tr: 'בַּלַד', he: 'עיר', cat: 'places', tip: 'מקום' },
+            { id: 10, ar: 'تَلّ أَبِيب', tr: 'תַל אַבִּיבּ', he: 'תל אביב', cat: 'places', tip: 'עיר' },
+            { id: 11, ar: 'نَهَارِيَا', tr: 'נַהַארִיַא', he: 'נהריה', cat: 'places', tip: 'עיר' },
+            { id: 12, ar: 'أُورُوبَّا', tr: 'אוּרוּבַּא', he: 'אירופה', cat: 'places', tip: 'יבשת' },
+            { id: 13, ar: 'دُرْزِيّ', tr: 'דֻרְזִי', he: 'דרוזי', cat: 'people', tip: 'לאום' },
+            { id: 14, ar: 'أَهْل', tr: 'אַהְל', he: 'משפחה', cat: 'people', tip: 'שאלה 11' },
+            { id: 15, ar: 'دَار', tr: 'דַאר', he: 'דירה', cat: 'places', tip: 'מקום' },
+            { id: 16, ar: 'أُمّ', tr: 'אֻם', he: 'אם', cat: 'people', tip: 'משפחה' },
+            { id: 17, ar: 'كَتَبَ', tr: 'כַּתַבַּ', he: 'כתב', cat: 'verbs', tip: 'פועל' },
+            { id: 18, ar: 'نَزَلَ', tr: 'נַזַלַ', he: 'ירד', cat: 'verbs', tip: 'פועל' },
+            { id: 19, ar: 'أَكَلَ', tr: 'אַכַּלַ', he: 'אכל', cat: 'verbs', tip: 'פועל' },
+            { id: 20, ar: 'لِـ / لَـ', tr: 'לִـ / לַـ', he: 'ל...', cat: 'questions', tip: 'מילית' },
+            { id: 21, ar: 'هَلْ', tr: 'הַל', he: 'האם', cat: 'questions', tip: 'שאלה' },
+            { id: 22, ar: 'مَاذَا', tr: 'מַאדַ\'א', he: 'מה', cat: 'questions', tip: 'שאלה' },
+            { id: 23, ar: 'لِمَاذَا', tr: 'לִמַאדַ\'א', he: 'למה', cat: 'questions', tip: 'שאלה' },
+            { id: 24, ar: 'تُرْكِيّ', tr: 'תֻרְכִּי', he: 'תורכי', cat: 'places', tip: 'לאום' },
+            { id: 25, ar: 'أَمْرِيكِيّ', tr: 'אַמְרִיכִּי', he: 'אמריקאי', cat: 'places', tip: 'לאום' },
+            { id: 26, ar: 'اِبْن', tr: 'אִבְּן', he: 'בן', cat: 'people', tip: 'משפחה' },
+            { id: 27, ar: 'لُبْنَانِيّ', tr: 'לֻבְּנַאנִי', he: 'לבנוני', cat: 'places', tip: 'לאום' },
+            { id: 28, ar: 'كَثِير', tr: 'כַּתִ\'יר', he: 'הרבה', cat: 'nouns_adj', tip: 'תואר' },
+            { id: 29, ar: 'مُمْتَاز', tr: 'מֻמְתַאז', he: 'מצוין', cat: 'nouns_adj', tip: 'תואר' },
+            { id: 30, ar: 'كَلِمَة', tr: 'כַּלִמַה', he: 'מילה', cat: 'nouns_adj', tip: 'שם' },
+            { id: 31, ar: 'كَبِير', tr: 'כַּבִּיר', he: 'גדול', cat: 'nouns_adj', tip: 'תואר' },
+            { id: 32, ar: 'هَلْ', tr: 'הַל', he: 'האם', cat: 'questions', tip: 'שאלה' },
+            { id: 33, ar: 'أَيْنَ', tr: 'אַיְנַ', he: 'איפה', cat: 'questions', tip: 'שאלה' },
+            { id: 34, ar: 'هُمْ', tr: 'הֻם', he: 'הם', cat: 'pronouns', tip: 'כינוי' },
+            { id: 35, ar: 'أَنْتُمْ', tr: 'אַנְתֻם', he: 'אתם', cat: 'pronouns', tip: 'כינוי' },
+            { id: 36, ar: 'أَنَا', tr: 'אַנַא', he: 'אני', cat: 'pronouns', tip: 'כינוי' },
+            { id: 37, ar: 'مُدِير', tr: 'מֻדִיר', he: 'מנהל', cat: 'people', tip: 'תפקיד' },
+            { id: 38, ar: 'تِلْمِيذ', tr: 'תִלְמִיד\'', he: 'תלמיד', cat: 'people', tip: 'תפקיד' },
+            { id: 39, ar: 'أَنْتُنَّ', tr: 'אַנְתֻנַּ', he: 'אתן', cat: 'pronouns', tip: 'כינוי' },
+            { id: 40, ar: 'بَنَات', tr: 'בַּנַאת', he: 'בנות', cat: 'people', tip: 'ריבוי' },
+            { id: 41, ar: 'مِنْ', tr: 'מִן', he: 'מ...', cat: 'questions', tip: 'מילית' },
+            { id: 42, ar: 'مِنْ أَيْنَ', tr: 'מִן אַיְנַ', he: 'מאיפה', cat: 'questions', tip: 'שאלה' },
+            { id: 43, ar: 'أَنْتَ', tr: 'אַנְתַ', he: 'אתה', cat: 'pronouns', tip: 'כינוי' },
+            { id: 44, ar: 'هَذَا', tr: 'הַאדַ\'א', he: 'זה', cat: 'pronouns', tip: 'רמז' },
+            { id: 45, ar: 'هَذِهِ', tr: 'הַאדִ\'הִי', he: 'זאת', cat: 'pronouns', tip: 'רמז' },
+            { id: 46, ar: 'ذَهَبَتْ', tr: 'דַ\'הַבַּתְ', he: 'הלכה', cat: 'verbs', tip: 'פועל' },
+            { id: 47, ar: 'يَا', tr: 'יַא', he: 'הוי', cat: 'questions', tip: 'פנייה' },
+            { id: 48, ar: 'أَوْلَاد', tr: 'אַוְלַאד', he: 'ילדים', cat: 'people', tip: 'ריבוי' },
+            { id: 49, ar: 'بِنْت', tr: 'בִּנְת', he: 'בת', cat: 'people', tip: 'משפחה' },
+            { id: 50, ar: 'دَار', tr: 'דַאר', he: 'דירה', cat: 'places', tip: 'מקום' },
+            { id: 51, ar: 'بَيْت', tr: 'בֵּית', he: 'בית', cat: 'places', tip: 'מקום' },
+            { id: 52, ar: 'بَنْك', tr: 'בַּנְכּ', he: 'בנק', cat: 'places', tip: 'מקום' },
+            { id: 53, ar: 'دُكَّان', tr: 'דֻכַּאן', he: 'חנות', cat: 'places', tip: 'מקום' },
+            { id: 54, ar: 'دُكْتُور', tr: 'דֻכְּתוּר', he: 'דוקטור', cat: 'people', tip: 'תפקיד' },
+            { id: 55, ar: 'مَرْكَز', tr: 'מַרְכַּז', he: 'מרכז', cat: 'places', tip: 'מקום' },
+            { id: 56, ar: 'مَدِينَة', tr: 'מַדִינַה', he: 'עיר', cat: 'places', tip: 'מקום' },
+            { id: 57, ar: 'دَوْلَة', tr: 'דַוְלַה', he: 'מדינה', cat: 'places', tip: 'מקום' },
+            { id: 58, ar: 'مَوْهُوب', tr: 'מַוְהוּבּ', he: 'מחונן', cat: 'nouns_adj', tip: 'תואר' }
+        ];
+
+        function arChip(formText) {
+            return `<span dir="rtl" class="arabic-text inline-block bg-slate-100 text-indigo-950 px-2.5 py-0.5 rounded-lg border border-slate-300 mx-1 text-2xl font-bold">${formText}</span>`;
+        }
+
+        function prepareShuffledQuestion(rawQuestion) {
+            const hasPositionReference = rawQuestion.options.some(opt => opt.includes('1 ו-2') || opt.includes('תשובות 1'));
+            const isTrueFalsePair = rawQuestion.options.length === 2 && rawQuestion.options[0].trim() === 'נכון' && rawQuestion.options[1].trim() === 'לא נכון';
+            if (isTrueFalsePair) return { ...rawQuestion, options: [...rawQuestion.options], correct: rawQuestion.correct };
+            if (hasPositionReference && rawQuestion.options.length === 4 && rawQuestion.correct === 3) {
+                const swapFirstTwo = Math.random() < 0.5;
+                const newOpts = [
+                    swapFirstTwo ? rawQuestion.options[1] : rawQuestion.options[0],
+                    swapFirstTwo ? rawQuestion.options[0] : rawQuestion.options[1],
+                    rawQuestion.options[2], rawQuestion.options[3]
+                ];
+                return { ...rawQuestion, options: newOpts, correct: 3 };
+            }
+            const indexed = rawQuestion.options.map((opt, idx) => ({ opt, isCorrect: idx === rawQuestion.correct }));
+            for (let i = indexed.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+            }
+            return { ...rawQuestion, options: indexed.map(item => item.opt), correct: indexed.findIndex(item => item.isCorrect) };
+        }
+
+        let selectedLetterIndex = 0;
+        function renderLettersGrid() {
+            const grid = document.getElementById('lettersGrid');
+            grid.innerHTML = lettersData.map((item, idx) => `
+                <button onclick="selectLetter(${idx})" class="p-2.5 rounded-2xl border-2 transition flex flex-col items-center justify-center cursor-pointer ${idx === selectedLetterIndex ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-slate-50 hover:bg-indigo-50/60 border-slate-200'}">
+                    <span dir="rtl" class="arabic-text text-3xl font-bold">${item.letter}</span>
+                    <span class="text-xs font-extrabold mt-1">${item.name}</span>
+                    <span class="text-[10px] ${idx === selectedLetterIndex ? 'text-indigo-100' : 'text-slate-500'}">${item.sound.split('/')[0].trim()}</span>
+                </button>
+            `).join('');
+            renderLetterDetail();
+        }
+
+        function selectLetter(idx) { selectedLetterIndex = idx; renderLettersGrid(); }
+        function renderLetterDetail() {
+            const item = lettersData[selectedLetterIndex];
+            document.getElementById('letterDetailCard').innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-4">
+                        <div dir="rtl" class="arabic-text text-5xl font-bold bg-white border-2 border-indigo-200 px-5 py-3 rounded-2xl text-indigo-950 shadow-xs">${item.letter}</div>
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h4 class="text-xl font-extrabold text-slate-900">האות ${item.name}</h4>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900">🔊 צליל: ${item.sound}</span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${item.isDudErez ? 'bg-amber-200 text-amber-950' : 'bg-emerald-100 text-emerald-800'}">${item.isDudErez ? '⚠️ אות "דוד\' ארז" (לא מתחברת משמאל)' : '✓ אות מתחברת משני הצדדים'}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700"><strong>דוגמאות מהמיקוד:</strong> <span dir="rtl" class="arabic-text text-lg font-bold text-indigo-900">${item.examples}</span></p>
+                            <p class="text-xs text-indigo-950 bg-indigo-100/70 border border-indigo-200 rounded-xl px-3 py-1.5">💡 <strong>טיפ למבחן:</strong> ${item.tip}</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 text-center shrink-0">
+                        <div class="bg-white border rounded-xl p-2"><div class="text-[11px] text-slate-500 font-bold">נפרדת</div><div dir="rtl" class="arabic-text text-2xl font-bold text-indigo-950">${item.forms.iso}</div></div>
+                        <div class="bg-white border rounded-xl p-2"><div class="text-[11px] text-slate-500 font-bold">תחילית</div><div dir="rtl" class="arabic-text text-2xl font-bold text-indigo-950">${item.forms.ini}</div></div>
+                        <div class="bg-white border rounded-xl p-2"><div class="text-[11px] text-slate-500 font-bold">אמצעית</div><div dir="rtl" class="arabic-text text-2xl font-bold text-indigo-950">${item.forms.med}</div></div>
+                        <div class="bg-white border rounded-xl p-2"><div class="text-[11px] text-slate-500 font-bold">סופית</div><div dir="rtl" class="arabic-text text-2xl font-bold text-indigo-950">${item.forms.fin}</div></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        const letterQuizPool = [
+            {
+                letters: ['ه'], isDudErez: true,
+                q: 'במילה <span dir="rtl" class="arabic-text text-3xl font-bold text-indigo-700">أَهْل</span> (משפחה), באיזו צורה מופיעה האות הא (ه)?',
+                options: ['תחילית ' + arChip('هـ'), 'אמצעית ' + arChip('ـهـ'), 'סופית ' + arChip('ـه'), 'נפרדת ' + arChip('ه')],
+                correct: 0,
+                exp: 'האות א\' היא מאותיות דוד\' ארז ואינה מתחברת משמאל, לכן ה\' כתובה בצורה תחילית!'
+            },
+            {
+                letters: ['ه'], isDudErez: false,
+                q: 'במילה <span dir="rtl" class="arabic-text text-3xl font-bold text-indigo-700">مَوْهُوب</span> (מחונן), באיזו צורה מופיעה האות הא (ه)?',
+                options: ['תחילית ' + arChip('هـ') + ' (אחרי ואו של דוד\' ארז)', 'אמצעית ' + arChip('ـهـ'), 'סופית ' + arChip('ـه'), 'נפרדת ' + arChip('ه')],
+                correct: 0,
+                exp: 'לפני האות ה\' מופיעה האות ו\' (דוד\' ארז), ולכן ה\' מתחילה רצף חיבור חדש בצורה תחילית.'
+            },
+            {
+                letters: ['ل'], isDudErez: false,
+                q: 'במילה <span dir="rtl" class="arabic-text text-3xl font-bold text-indigo-700">كَلْب</span> (כלב), באיזו צורה מופיעה האות לאם (ل)?',
+                options: ['אמצעית ' + arChip('ـلـ'), 'תחילית ' + arChip('لـ'), 'סופית ' + arChip('ـل'), 'נפרדת ' + arChip('ل')],
+                correct: 0,
+                exp: 'האות כ\' מתחברת משני הצדדים ולכן ל\' מחוברת גם מימין וגם משמאל (אמצעית).'
+            },
+            {
+                letters: ['ل'], isDudErez: true,
+                q: 'במילה <span dir="rtl" class="arabic-text text-3xl font-bold text-indigo-700">أَهْل</span> (משפחה), באיזו צורה מופיעה האות לאם (ل)?',
+                options: ['סופית מחוברת ' + arChip('ـل'), 'סופית נפרדת ' + arChip('ل'), 'תחילית ' + arChip('لـ'), 'אמצעית ' + arChip('ـلـ')],
+                correct: 0,
+                exp: 'האות ה\' שלפניה מתחברת משמאל, ולכן ל\' בסוף המילה מקבלת צורה סופית מחוברת.'
+            },
+            {
+                letters: ['ك'], isDudErez: false,
+                q: 'במילה <span dir="rtl" class="arabic-text text-3xl font-bold text-indigo-700">مَرْكَز</span> (מרכז), באיזו צורה מופיעה האות כאף (ك)?',
+                options: ['תחילית ' + arChip('كـ') + ' (כי לפניה יש ר\' של דוד\' ארז)', 'אמצעית ' + arChip('ـكـ'), 'סופית ' + arChip('ـك'), 'נפרדת ' + arChip('ك')],
+                correct: 0,
+                exp: 'אחרי האות ר\' (דוד\' ארז) אין חיבור, ולכן כ\' כתובה בצורה תחילית גם באמצע המילה!'
+            },
+            {
+                letters: ['م', 'ز'], isDudErez: true,
+                q: 'איזו מילה מתחילה באות מים (م) ומסתיימת באות זא (ز)?',
+                options: ['مُمْتَاز', 'مَرْكَز', 'مُدِير', 'תשובות 1 ו-2 נכונות!'],
+                correct: 3,
+                exp: 'גם مُمْتَاز (מצוין) וגם مَرْكَز (מרכז) מתחילות ב-م ומסתיימות ב-ز.'
+            },
+            {
+                letters: ['ة', 'ذ', 'ر'], isDudErez: true,
+                q: 'באיזו מהמילים הבאות תא מרבוטה כתובה בצורה <strong>נפרדת</strong> ' + arChip('ة') + '?',
+                options: ['مُدِيرَة (מנהלת)', 'مَدِينَة (עיר)', 'كَلِمَة (מילה)', 'دَوْلَة (מדינה)'],
+                correct: 0,
+                exp: 'במילה مُدِيرَة יש לפני התא מרבוטה אות ר\' (דוד\' ארז), ולכן ה-ة נפרדת.'
+            },
+            {
+                letters: ['ا', 'د', 'ذ', 'ر', 'ز', 'و'], isDudErez: true,
+                q: 'באיזו מילה <strong>כל האותיות</strong> נכתבות ללא חיבור זו לזו?',
+                options: ['دَار (דירה)', 'بَيْت (בית)', 'كَلْب (כלב)', 'بِنْت (בת)'],
+                correct: 0,
+                exp: 'במילה دَار כל האותיות (ד, א, ר) שייכות לאותיות דוד\' ארז ולכן אף אות אינה מתחברת לבאה אחריה.'
+            },
+            {
+                letters: ['ب', 'ت', 'ث', 'ن', 'ي'], isDudErez: false,
+                q: 'במילה <span dir="rtl" class="arabic-text text-3xl font-bold text-indigo-700">تِلْمِيذ</span> (תלמיד), אילו שתי אותיות דומות בצורתן ומופיעות במילה?',
+                options: ['תא (ت) ו-יא (ي)', 'בא (ب) ו-נון (ن)', 'ת\'א (ث) ו-בא (ب)', 'כאף (ك) ו-לאם (ل)'],
+                correct: 0,
+                exp: 'המילה מתחילה ב-ت (2 נקודות למעלה) ויש בה ي (2 נקודות למטה).'
+            }
+        ];
+
+        function renderQuizLetterPills() {
+            const container = document.getElementById('quizLetterPillsContainer');
+            const allBtn = document.getElementById('qz-filter-ALL');
+            const dudBtn = document.getElementById('qz-filter-DUD_EREZ');
+            if (allBtn && dudBtn) {
+                const isAll = selectedQuizLetters.size === 0 && !dudErezFilterOnly;
+                allBtn.className = `px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${isAll ? 'bg-indigo-600 text-white' : 'bg-white text-slate-700 border border-slate-300'}`;
+                dudBtn.className = `px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${dudErezFilterOnly ? 'bg-amber-500 text-white' : 'bg-white text-slate-700 border border-slate-300'}`;
+            }
+            container.innerHTML = lettersData.map(item => {
+                const active = selectedQuizLetters.has(item.letter);
+                return `<button onclick="toggleQuizLetter('${item.letter}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition cursor-pointer ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-indigo-50'}">${active ? '✓ ' : ''}<span dir="rtl" class="arabic-text">${item.letter}</span> ${item.name}</button>`;
+            }).join('');
+        }
+
+        function toggleQuizLetter(letter) {
+            dudErezFilterOnly = false;
+            if (selectedQuizLetters.has(letter)) selectedQuizLetters.delete(letter);
+            else selectedQuizLetters.add(letter);
+            renderQuizLetterPills();
+            generateLetterQuizQuestion();
+        }
+
+        function setQuizLetterFilter(mode) {
+            selectedQuizLetters.clear();
+            dudErezFilterOnly = (mode === 'DUD_EREZ');
+            renderQuizLetterPills();
+            generateLetterQuizQuestion();
+        }
+
+        function generateLetterQuizQuestion() {
+            if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+            let filtered = letterQuizPool;
+            if (dudErezFilterOnly) {
+                filtered = letterQuizPool.filter(q => q.isDudErez);
+            } else if (selectedQuizLetters.size > 0) {
+                filtered = letterQuizPool.filter(q => q.letters.some(l => selectedQuizLetters.has(l)));
+            }
+            if (filtered.length === 0) filtered = letterQuizPool;
+            const rawQ = filtered[currentLetterQuizIndex % filtered.length];
+            currentLetterQuizIndex++;
+            currentDisplayedLetterQ = prepareShuffledQuestion(rawQ);
+            document.getElementById('letterQuizContainer').innerHTML = `
+                <p class="text-base sm:text-lg font-bold text-slate-800">${currentDisplayedLetterQ.q}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
+                    ${currentDisplayedLetterQ.options.map((opt, i) => `<button onclick="checkLetterQuizAnswer(${i})" class="lqz-btn bg-slate-50 hover:bg-indigo-50 border-2 border-slate-200 p-3.5 rounded-xl font-bold text-right transition cursor-pointer">${i+1}. ${opt}</button>`).join('')}
+                </div>
+                <div id="letterQuizFeedback" class="hidden max-w-xl mx-auto p-4 rounded-xl text-sm font-medium"></div>
+            `;
+        }
+
+        function checkLetterQuizAnswer(idx) {
+            const isCorrect = idx === currentDisplayedLetterQ.correct;
+            if (isCorrect) letterQuizScore += 10;
+            document.getElementById('letterQuizScore').textContent = letterQuizScore;
+            const buttons = document.querySelectorAll('.lqz-btn');
+            buttons.forEach((b, bi) => {
+                b.disabled = true;
+                if (bi === currentDisplayedLetterQ.correct) b.className = 'lqz-btn bg-emerald-100 border-2 border-emerald-500 text-emerald-950 p-3.5 rounded-xl font-bold text-right';
+                else if (bi === idx) b.className = 'lqz-btn bg-rose-100 border-2 border-rose-400 text-rose-900 p-3.5 rounded-xl font-bold text-right';
+            });
+            const fb = document.getElementById('letterQuizFeedback');
+            fb.classList.remove('hidden');
+            fb.className = isCorrect ? 'max-w-xl mx-auto p-4 rounded-xl bg-emerald-50 text-emerald-950 border border-emerald-300 flex flex-col sm:flex-row items-center justify-between gap-3' : 'max-w-xl mx-auto p-4 rounded-xl bg-rose-50 text-rose-950 border border-rose-300 flex flex-col sm:flex-row items-center justify-between gap-3';
+            fb.innerHTML = `<div class="text-right"><strong>${isCorrect ? '✅ כל הכבוד! תשובה נכונה.' : '❌ לא מדויק.'}</strong> ${currentDisplayedLetterQ.exp}</div><button onclick="generateLetterQuizQuestion()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2 rounded-xl text-xs whitespace-nowrap cursor-pointer">שאלה הבאה ⬅️</button>`;
+            if (isCorrect && document.getElementById('autoAdvanceToggle')?.checked) {
+                autoAdvanceTimer = setTimeout(() => generateLetterQuizQuestion(), 1700);
+            }
+        }
+
+        function saveProgressToStorage() {
+            try {
+                const payload = {
+                    learned: Array.from(learnedWordIds).sort((a, b) => a - b),
+                    showTranslit: document.getElementById('vocabQuizShowTranslit')?.checked ?? true,
+                    autoAdvance: document.getElementById('autoAdvanceToggle')?.checked ?? false,
+                    vocabAutoAdvance: document.getElementById('vocabAutoAdvanceToggle')?.checked ?? false,
+                    vocabDisplayMode: vocabDisplayMode
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch(e) {}
+            const codeInput = document.getElementById('progressBackupCodeInput');
+            if (codeInput) {
+                codeInput.value = 'AR8-' + Array.from(learnedWordIds).sort((a, b) => a - b).join(',');
+            }
+            renderQuickNumberGrid();
+        }
+
+        function loadProgressFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    if (Array.isArray(data.learned)) {
+                        learnedWordIds = new Set(
+                            data.learned
+                                .map(n => parseInt(n, 10))
+                                .filter(n => !isNaN(n) && n >= 1 && n <= 58)
+                        );
+                    }
+                    if (typeof data.showTranslit === 'boolean' && document.getElementById('vocabQuizShowTranslit')) {
+                        document.getElementById('vocabQuizShowTranslit').checked = data.showTranslit;
+                    }
+                    if (typeof data.autoAdvance === 'boolean' && document.getElementById('autoAdvanceToggle')) {
+                        document.getElementById('autoAdvanceToggle').checked = data.autoAdvance;
+                    }
+                    if (typeof data.vocabAutoAdvance === 'boolean' && document.getElementById('vocabAutoAdvanceToggle')) {
+                        document.getElementById('vocabAutoAdvanceToggle').checked = data.vocabAutoAdvance;
+                    }
+                    if (data.vocabDisplayMode === 'table' || data.vocabDisplayMode === 'cards') {
+                        vocabDisplayMode = data.vocabDisplayMode;
+                    }
+                }
+            } catch(e) {}
+        }
+
+        function updateAllLearnedUI() {
+            document.getElementById('learnedCounter').textContent = learnedWordIds.size;
+            renderVocabTable();
+            renderQuickNumberGrid();
+            vocabQuizQueue = []; // reset deck so filters reflect exact current set
+        }
+
+        function toggleWordLearned(id) {
+            if (learnedWordIds.has(id)) learnedWordIds.delete(id);
+            else learnedWordIds.add(id);
+            saveProgressToStorage();
+            updateAllLearnedUI();
+        }
+
+        let vocabDisplayMode = 'cards';
+        function setVocabDisplayMode(mode) {
+            vocabDisplayMode = mode;
+            saveProgressToStorage();
+            renderVocabTable();
+        }
+
+        const categoryLabels = {
+            verbs: { name: 'פועל', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
+            places: { name: 'מקום / לאום', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
+            people: { name: 'אנשים / משפחה', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+            pronouns: { name: 'כינוי גוף / רמז', cls: 'bg-purple-50 text-purple-700 border-purple-200' },
+            questions: { name: 'מילת שאלה / מילית', cls: 'bg-teal-50 text-teal-700 border-teal-200' },
+            nouns_adj: { name: 'שם עצם / תואר', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' }
+        };
+
+        function renderVocabTable() {
+            const grid = document.getElementById('vocabCardsGrid');
+            const tableWrapper = document.getElementById('vocabTableWrapper');
+            const tableBody = document.getElementById('vocabTableBody');
+            if (!grid) return;
+
+            const cardsBtn = document.getElementById('viewModeCardsBtn');
+            const tableBtn = document.getElementById('viewModeTableBtn');
+            if (cardsBtn && tableBtn) {
+                cardsBtn.className = vocabDisplayMode === 'cards'
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition cursor-pointer'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                tableBtn.className = vocabDisplayMode === 'table'
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition cursor-pointer'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            }
+
+            grid.classList.toggle('hidden', vocabDisplayMode !== 'cards');
+            if (tableWrapper) tableWrapper.classList.toggle('hidden', vocabDisplayMode !== 'table');
+
+            const query = (document.getElementById('vocabSearchInput')?.value || '').trim().toLowerCase();
+            const cat = document.getElementById('vocabCategorySelect')?.value || 'ALL';
+
+            const filtered = vocabData.filter(item => {
+                if (cat === 'UNLEARNED' && learnedWordIds.has(item.id)) return false;
+                if (cat === 'LEARNED' && !learnedWordIds.has(item.id)) return false;
+                if (cat !== 'ALL' && cat !== 'UNLEARNED' && cat !== 'LEARNED' && item.cat !== cat) return false;
+                if (query) {
+                    return item.ar.includes(query) || item.he.toLowerCase().includes(query) || item.tr.toLowerCase().includes(query) || String(item.id) === query;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 font-bold">לא נמצאו מילים התואמות לסינון שבחרתם.</div>`;
+                if (tableBody) tableBody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-500 font-bold">לא נמצאו מילים התואמות לסינון שבחרתם.</td></tr>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const learned = learnedWordIds.has(item.id);
+                const catInfo = categoryLabels[item.cat] || { name: 'מילה', cls: 'bg-slate-100 text-slate-700 border-slate-200' };
+                return `
+                    <div class="rounded-2xl border-2 p-4 flex flex-col justify-between gap-3 transition shadow-xs ${learned ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-slate-200 hover:border-indigo-300'}">
+                        <div class="flex justify-between items-center gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-extrabold text-slate-400">#${item.id}</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${catInfo.cls}">${catInfo.name}</span>
+                            </div>
+                            <button onclick="toggleWordLearned(${item.id})" class="px-3 py-1 rounded-xl text-xs font-extrabold transition cursor-pointer ${learned ? 'bg-emerald-600 text-white' : 'bg-slate-100 hover:bg-indigo-50 text-slate-700'}">${learned ? '✓ נלמד' : 'סמן כנלמד'}</button>
+                        </div>
+                        <div class="text-center py-2">
+                            <div dir="rtl" class="arabic-text text-4xl font-bold text-indigo-950">${item.ar}</div>
+                            <div class="text-xs font-bold text-indigo-600 mt-1">תעתיק: ${item.tr}</div>
+                            <div class="text-lg font-extrabold text-slate-900 mt-1">${item.he}</div>
+                        </div>
+                        <div class="text-[11px] text-slate-500 bg-slate-50 border border-slate-100 rounded-xl px-2.5 py-1.5 text-center">
+                            💡 ${item.tip}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (tableBody) {
+                tableBody.innerHTML = filtered.map(item => {
+                    const learned = learnedWordIds.has(item.id);
+                    const catInfo = categoryLabels[item.cat] || { name: 'מילה', cls: 'bg-slate-100 text-slate-700 border-slate-200' };
+                    return `
+                        <tr class="transition ${learned ? 'bg-emerald-50/60' : 'bg-white hover:bg-slate-50'}">
+                            <td class="py-3 px-3 sm:px-4 font-extrabold text-slate-400 text-xs">#${item.id}</td>
+                            <td class="py-3 px-3 sm:px-4"><span dir="rtl" class="arabic-text text-2xl sm:text-3xl font-bold text-indigo-950">${item.ar}</span></td>
+                            <td class="py-3 px-3 sm:px-4 font-bold text-indigo-700 text-xs sm:text-sm">${item.tr}</td>
+                            <td class="py-3 px-3 sm:px-4 font-extrabold text-slate-900 text-sm sm:text-base">${item.he}</td>
+                            <td class="py-3 px-3 sm:px-4 hidden sm:table-cell">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${catInfo.cls}">${catInfo.name}</span>
+                                <span class="text-xs text-slate-500 mr-1.5">• ${item.tip}</span>
+                            </td>
+                            <td class="py-3 px-3 sm:px-4 text-center">
+                                <button onclick="toggleWordLearned(${item.id})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${learned ? 'bg-emerald-600 text-white' : 'bg-slate-100 hover:bg-indigo-50 text-slate-700'}">
+                                    ${learned ? '✓ נלמד' : 'סמן כנלמד'}
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        function renderQuickNumberGrid() {
+            const container = document.getElementById('quickNumberGrid');
+            if (!container) return;
+            container.innerHTML = vocabData.map(item => {
+                const active = learnedWordIds.has(item.id);
+                return `<button onclick="toggleWordLearned(${item.id})" title="${item.he}" class="w-7 h-7 rounded-lg text-[11px] font-extrabold border transition cursor-pointer ${active ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">${item.id}</button>`;
+            }).join('');
+        }
+
+        function toggleBackupPanel() {
+            const panel = document.getElementById('backupRestorePanel');
+            panel.classList.toggle('hidden');
+            document.getElementById('progressBackupCodeInput').value = 'AR8-' + Array.from(learnedWordIds).sort((a, b) => a - b).join(',');
+            renderQuickNumberGrid();
+        }
+
+        function copyProgressBackupCode() {
+            const code = 'AR8-' + Array.from(learnedWordIds).sort((a, b) => a - b).join(',');
+            const input = document.getElementById('progressBackupCodeInput');
+            input.value = code;
+            input.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            navigator.clipboard?.writeText(code);
+            const msg = document.getElementById('backupStatusMsg');
+            msg.classList.remove('hidden');
+            msg.textContent = `✅ הקוד הועתק (${learnedWordIds.size} מילים)!`;
+        }
+
+        function restoreProgressFromCode() {
+            const rawVal = document.getElementById('progressBackupCodeInput').value.trim();
+            // Strictly replace the existing set with ONLY the IDs present in the code
+            const cleaned = rawVal.replace(/^AR8-?/i, '').trim();
+            const newSet = new Set();
+
+            if (cleaned.length > 0) {
+                cleaned.split(/[\s,]+/).forEach(token => {
+                    const num = parseInt(token.trim(), 10);
+                    if (!isNaN(num) && num >= 1 && num <= 58) {
+                        newSet.add(num);
+                    }
+                });
+            }
+
+            // Overwrite learnedWordIds completely with newSet (does NOT merge with previous words)
+            learnedWordIds = newSet;
+            saveProgressToStorage();
+            updateAllLearnedUI();
+
+            const msg = document.getElementById('backupStatusMsg');
+            msg.classList.remove('hidden');
+            msg.textContent = `📥 הקוד נטען! כעת מסומנות בדיוק ${learnedWordIds.size} המילים שבקוד בלבד.`;
+        }
+
+        function clearAllLearnedWords() {
+            learnedWordIds = new Set();
+            saveProgressToStorage();
+            updateAllLearnedUI();
+            const msg = document.getElementById('backupStatusMsg');
+            msg.classList.remove('hidden');
+            msg.textContent = '🗑️ כל הסימונים אופסו ל-0 מילים.';
+        }
+
+        let flashcardIndex = 0;
+        let isCardFlipped = false;
+        function getActiveFlashcardList() {
+            const onlyUnlearned = document.getElementById('flashcardOnlyUnlearned')?.checked;
+            if (onlyUnlearned) {
+                const unlearned = vocabData.filter(v => !learnedWordIds.has(v.id));
+                return unlearned.length > 0 ? unlearned : vocabData;
+            }
+            return vocabData;
+        }
+        function resetFlashcardDeck() {
+            flashcardIndex = 0;
+            isCardFlipped = false;
+            renderCurrentFlashcard();
+        }
+        function renderCurrentFlashcard() {
+            const list = getActiveFlashcardList();
+            const item = list[flashcardIndex % list.length];
+            const inner = document.getElementById('flashcardInner');
+            if (inner) inner.style.transform = isCardFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
+            document.getElementById('flashcardCounterText').textContent = `כרטיסייה ${(flashcardIndex % list.length) + 1} מתוך ${list.length}`;
+            document.getElementById('fcFrontId').textContent = `מילה #${item.id}`;
+            document.getElementById('fcFrontAr').textContent = item.ar;
+            document.getElementById('fcBackHe').textContent = item.he;
+            document.getElementById('fcBackTr').textContent = item.tr;
+            document.getElementById('fcBackTip').textContent = item.tip;
+            const btn = document.getElementById('fcLearnedBtn');
+            if (btn) {
+                const isLearned = learnedWordIds.has(item.id);
+                btn.textContent = isLearned ? '✓ מסומן כנלמד (לחצו לביטול)' : '✅ סמן כנלמד';
+                btn.className = isLearned ? 'bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer' : 'bg-emerald-100 text-emerald-900 font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer';
+            }
+        }
+        function flipCurrentCard() { isCardFlipped = !isCardFlipped; renderCurrentFlashcard(); }
+        function nextFlashcard() { flashcardIndex++; isCardFlipped = false; renderCurrentFlashcard(); }
+        function prevFlashcard() { const list = getActiveFlashcardList(); flashcardIndex = (flashcardIndex - 1 + list.length) % list.length; isCardFlipped = false; renderCurrentFlashcard(); }
+        function toggleCurrentFlashcardLearned() {
+            const list = getActiveFlashcardList();
+            const item = list[flashcardIndex % list.length];
+            toggleWordLearned(item.id);
+            renderCurrentFlashcard();
+        }
+
+        let selectedMatchCard = null;
+        let matchedPairsCount = 0;
+        function initMatchingGame() {
+            selectedMatchCard = null;
+            matchedPairsCount = 0;
+            const pool = [...vocabData].sort(() => Math.random() - 0.5).slice(0, 6);
+            const cards = [];
+            pool.forEach(w => {
+                cards.push({ pairId: w.id, text: w.ar, ar: true });
+                cards.push({ pairId: w.id, text: w.he, ar: false });
+            });
+            cards.sort(() => Math.random() - 0.5);
+            document.getElementById('matchingGrid').innerHTML = cards.map((c, i) => `
+                <button id="mcard-${i}" data-pair="${c.pairId}" onclick="handleMatchCardClick(${i}, ${c.pairId})" class="p-4 bg-slate-50 hover:bg-indigo-50 border-2 border-slate-200 rounded-2xl font-bold transition cursor-pointer min-h-[76px] flex items-center justify-center">
+                    <span ${c.ar ? 'dir="rtl" class="arabic-text text-2xl text-indigo-950"' : 'class="text-base text-slate-800"'}>${c.text}</span>
+                </button>
+            `).join('');
+        }
+
+        function handleMatchCardClick(index, pairId) {
+            const btn = document.getElementById(`mcard-${index}`);
+            if (!btn || btn.disabled) return;
+            if (!selectedMatchCard) {
+                selectedMatchCard = { index, pairId, btn };
+                btn.className = 'p-4 bg-indigo-600 text-white border-2 border-indigo-700 rounded-2xl font-bold transition cursor-pointer min-h-[76px] flex items-center justify-center';
+                return;
+            }
+            if (selectedMatchCard.index === index) return;
+            const prev = selectedMatchCard;
+            selectedMatchCard = null;
+            if (prev.pairId === pairId) {
+                prev.btn.disabled = true;
+                btn.disabled = true;
+                prev.btn.className = 'p-4 bg-emerald-100 border-2 border-emerald-500 text-emerald-900 rounded-2xl font-bold min-h-[76px] flex items-center justify-center animate-pop';
+                btn.className = 'p-4 bg-emerald-100 border-2 border-emerald-500 text-emerald-900 rounded-2xl font-bold min-h-[76px] flex items-center justify-center animate-pop';
+            } else {
+                prev.btn.classList.add('animate-shake', 'bg-rose-100', 'border-rose-400');
+                btn.classList.add('animate-shake', 'bg-rose-100', 'border-rose-400');
+                setTimeout(() => {
+                    prev.btn.className = 'p-4 bg-slate-50 hover:bg-indigo-50 border-2 border-slate-200 rounded-2xl font-bold transition cursor-pointer min-h-[76px] flex items-center justify-center';
+                    btn.className = 'p-4 bg-slate-50 hover:bg-indigo-50 border-2 border-slate-200 rounded-2xl font-bold transition cursor-pointer min-h-[76px] flex items-center justify-center';
+                }, 550);
+            }
+        }
+
+        let vocabQuizQueue = [];
+        let lastAskedVocabAr = null;
+        let currentVocabAnswer = null;
+        let currentVocabOptions = [];
+        let vocabAutoTimer = null;
+
+        function onVocabQuizFilterChange() {
+            vocabQuizQueue = [];
+            generateVocabQuiz();
+        }
+
+        function toggleVocabQuizTranslit() {
+            saveProgressToStorage();
+            const el = document.getElementById('vocabQuizTranslitText');
+            const show = document.getElementById('vocabQuizShowTranslit')?.checked;
+            if (el) el.classList.toggle('hidden', !show);
+        }
+
+        function getNextWordFromVocabDeck() {
+            const onlyUnlearned = document.getElementById('vocabQuizOnlyUnlearned')?.checked;
+            let activePool = onlyUnlearned ? vocabData.filter(v => !learnedWordIds.has(v.id)) : [...vocabData];
+            if (activePool.length === 0) activePool = [...vocabData];
+
+            vocabQuizQueue = vocabQuizQueue.filter(item => activePool.some(a => a.id === item.id));
+            if (vocabQuizQueue.length === 0) {
+                vocabQuizQueue = [...activePool];
+                for (let i = vocabQuizQueue.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [vocabQuizQueue[i], vocabQuizQueue[j]] = [vocabQuizQueue[j], vocabQuizQueue[i]];
+                }
+                if (vocabQuizQueue.length > 1 && vocabQuizQueue[0].ar === lastAskedVocabAr) {
+                    const swapIdx = vocabQuizQueue.findIndex(w => w.ar !== lastAskedVocabAr);
+                    if (swapIdx > 0) {
+                        [vocabQuizQueue[0], vocabQuizQueue[swapIdx]] = [vocabQuizQueue[swapIdx], vocabQuizQueue[0]];
+                    }
+                }
+            }
+            const nextWord = vocabQuizQueue.shift();
+            lastAskedVocabAr = nextWord.ar;
+            return nextWord;
+        }
+
+        function generateVocabQuiz() {
+            if (vocabAutoTimer) { clearTimeout(vocabAutoTimer); vocabAutoTimer = null; }
+            const correct = getNextWordFromVocabDeck();
+            currentVocabAnswer = correct;
+            const distractors = vocabData
+                .filter(v => v.id !== correct.id && v.he !== correct.he)
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 3);
+            currentVocabOptions = [correct, ...distractors].sort(() => Math.random() - 0.5);
+            const showTr = document.getElementById('vocabQuizShowTranslit')?.checked ?? true;
+            const isLearned = learnedWordIds.has(correct.id);
+
+            document.getElementById('vocabQuizContainer').innerHTML = `
+                <div class="flex items-center justify-between max-w-md mx-auto text-xs font-bold text-slate-500">
+                    <span>מילה #${correct.id}</span>
+                    <button onclick="toggleWordLearned(${correct.id}); generateVocabQuiz();" class="px-3 py-1 rounded-lg border cursor-pointer ${isLearned ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-slate-100 text-slate-700 border-slate-200'}">
+                        ${isLearned ? '✓ מסומנת כנלמדת' : '✅ סמן מילה זו כנלמדת'}
+                    </button>
+                </div>
+                <div dir="rtl" class="arabic-text text-5xl sm:text-6xl font-bold text-indigo-950 my-2">${correct.ar}</div>
+                <div id="vocabQuizTranslitText" class="${showTr ? '' : 'hidden'} text-sm text-indigo-600 font-bold">תעתיק: ${correct.tr}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md mx-auto mt-4">
+                    ${currentVocabOptions.map((o, i) => `<button onclick="checkVocabQuiz(${i})" class="vqz-btn p-3.5 bg-slate-50 hover:bg-indigo-50 border-2 border-slate-200 rounded-xl font-bold text-right cursor-pointer transition">${i+1}. ${o.he}</button>`).join('')}
+                </div>
+                <div id="vocabQuizFeedback" class="hidden max-w-md mx-auto p-3.5 rounded-xl text-sm font-bold"></div>
+            `;
+        }
+
+        function checkVocabQuiz(selectedIdx) {
+            const chosen = currentVocabOptions[selectedIdx];
+            const isCorrect = chosen.he === currentVocabAnswer.he;
+            const buttons = document.querySelectorAll('.vqz-btn');
+            buttons.forEach((b, i) => {
+                b.disabled = true;
+                if (currentVocabOptions[i].he === currentVocabAnswer.he) {
+                    b.className = 'vqz-btn p-3.5 bg-emerald-100 border-2 border-emerald-500 text-emerald-950 rounded-xl font-bold text-right';
+                } else if (i === selectedIdx) {
+                    b.className = 'vqz-btn p-3.5 bg-rose-100 border-2 border-rose-400 text-rose-900 rounded-xl font-bold text-right';
+                }
+            });
+            const fb = document.getElementById('vocabQuizFeedback');
+            fb.classList.remove('hidden');
+            fb.className = isCorrect
+                ? 'max-w-md mx-auto p-3.5 rounded-xl bg-emerald-50 text-emerald-950 border border-emerald-300 flex items-center justify-between gap-2'
+                : 'max-w-md mx-auto p-3.5 rounded-xl bg-rose-50 text-rose-950 border border-rose-300 flex items-center justify-between gap-2';
+            fb.innerHTML = `<span>${isCorrect ? '✅ מעולה! פירוש נכון.' : `❌ התשובה הנכונה היא: ${currentVocabAnswer.he}`}</span><button onclick="generateVocabQuiz()" class="bg-indigo-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">שאלה הבאה ⬅️</button>`;
+            if (isCorrect && document.getElementById('vocabAutoAdvanceToggle')?.checked) {
+                vocabAutoTimer = setTimeout(() => generateVocabQuiz(), 1500);
+            }
+        }
+
+        const examQuestionBank = [
+            {
+                num: 1, category: 'שאלה 1: כינויי רמז וה\' הידיעה',
+                prompt: 'מהו התרגום הנכון לצירוף <span dir="rtl" class="arabic-text text-2xl font-bold text-indigo-800">هَذَا الْبَيْت كَبِير</span>?',
+                options: ['הבית הזה גדול', 'זה בית גדול', 'זה הבית הגדול', 'הבתים האלה גדולים'],
+                correct: 0, exp: 'מאחר שיש ال הידיעה מיד אחרי כינוי הרמז هَذَا, הפירוש הוא "הבית הזה גדול".'
+            },
+            {
+                num: 2, category: 'שאלה 2: משפט שמני עם כינוי רמז',
+                prompt: 'מהו התרגום הנכון למשפט <span dir="rtl" class="arabic-text text-2xl font-bold text-indigo-800">هَذِهِ مَدِينَتُكُمْ</span>?',
+                options: ['זאת העיר שלכם', 'העיר הזאת שלכם', 'זאת המדינה שלכם', 'זאת העיר שלכן'],
+                correct: 0, exp: 'מילה עם כינוי שייכות (ـكُمْ) מיודעת בעצמה, ולכן هَذِهِ לפניה יוצרת משפט: "זאת העיר שלכם".'
+            },
+            {
+                num: 3, category: 'שאלה 3: תא מרבוטה וכינויי שייכות',
+                prompt: 'איזה תרגום לערבית מדויק עבור הצירוף <strong>"המנהלת שלךָ"</strong>?',
+                options: ['مُدِيرَتُكَ', 'مُدِيرَةكَ', 'الْمُدِيرَتُكَ', 'مُدِيرُكَ'],
+                correct: 0, exp: 'תא מרבוטה נפתחת לתא רגילה (ت) כאשר מוסיפים לה כינוי שייכות, ולכן مُدِيرَتُكَ.'
+            },
+            {
+                num: 4, category: 'שאלה 4: סימן הנקבה (תא מרבוטה)',
+                prompt: 'מהי צורת הנקבה של המילה <span dir="rtl" class="arabic-text text-2xl font-bold text-indigo-800">مُمْتَاز</span> (מצוין)?',
+                options: ['مُمْتَازَة (בצורה נפרדת ة)', 'مُمْتَازـة (בצורה מחוברת ـة)', 'مُمْتَازَت', 'مُمْتَازِيَّة'],
+                correct: 0, exp: 'המילה מסתיימת באות זא (ز) שהיא מאותיות דוד\' ארז, ולכן תא מרבוטה נכתבת נפרדת: مُمْتَازَة.'
+            },
+            {
+                num: 5, category: 'שאלה 5: כלל רש"מ (רבים שאינם בני אדם)',
+                prompt: 'השלימו את המשפט: <span dir="rtl" class="arabic-text text-2xl font-bold text-indigo-800">______ الْبُيُوت كَبِيرَة</span> (הבתים האלה גדולים)',
+                options: ['هَذِهِ', 'هَذَا', 'هُمْ', 'أَنْتُمْ'],
+                correct: 0, exp: 'בُيُوت (בתים) הוא ריבוי שאינו מציין בני אדם (רש"מ), ולכן מתייחסים אליו כנקבה יחידה: هَذِهِ.'
+            },
+            {
+                num: 6, category: 'שאלה 6: כינויי גוף ושייכות',
+                prompt: 'מהו הפירוש של המילה <span dir="rtl" class="arabic-text text-2xl font-bold text-indigo-800">كَلْبُكُنَّ</span>?',
+                options: ['הכלב שלכן', 'הכלב שלכם', 'הכלבים שלכן', 'הכלב שלךְ'],
+                correct: 0, exp: 'הסיומת ـكُنَّ מציינת "שלכן" (נוכחות רבות).'
+            },
+            {
+                num: 7, category: 'שאלה 7: מילות שאלה',
+                prompt: 'איזו מילת שאלה מתאימה לתשובה: <span dir="rtl" class="arabic-text text-2xl font-bold text-indigo-800">أَنَا مِنْ تَلّ أَبِيب</span> (אני מתל אביב)?',
+                options: ['مِنْ أَيْنَ أَنْتَ؟ (מאיפה אתה?)', 'مَاذَا كَتَبَ؟ (מה כתב?)', 'لِمَاذَا هَرَبَ؟ (למה ברח?)', 'هَلْ هَذَا بَيْت؟ (האם זה בית?)'],
+                correct: 0, exp: 'מِنْ أَيْنَ פירושו "מאיפה?".'
+            },
+            {
+                num: 8, category: 'שאלה 8: פעלים בעבר',
+                prompt: 'מהו תרגום המשפט <span dir="rtl" class="arabic-text text-2xl font-bold text-indigo-800">ذَهَبَتْ أُمِّي إِلَى الدُّكَّان</span>?',
+                options: ['אמא שלי הלכה לחנות', 'אמא שלי ירדה מהדירה', 'הבת ברחה מהבית', 'המנהלת כתבה מילה'],
+                correct: 0, exp: 'ذَهَبَتْ = הלכה, أُمّ = אם, دُكَّان = חנות.'
+            },
+            {
+                num: 9, category: 'שאלה 9: יוצא דופן באוצר המילים',
+                prompt: 'איזו מילה היא <strong>יוצאת דופן</strong> מבין המילים הבאות: <span dir="rtl" class="arabic-text text-2xl font-bold text-indigo-800">بَيْرُوت • تَلّ أَبِيب • نَهَارِيَا • كُتُب</span>?',
+                options: ['كُتُب (ספרים – השאר הן שמות ערים)', 'بَيْرُوت (היחידה שבחורף)', 'نَهَارِيَا (היחידה עם א\')', 'تَلّ أَبِيب (היחידה עם שתי מילים)'],
+                correct: 0, exp: 'בירות, תל אביב ונהריה הן ערים, ואילו كُتُب פירושו ספרים.'
+            },
+            {
+                num: 10, category: 'שאלה 10: זיהוי אותיות במילה',
+                prompt: 'איזו מילה <strong>מתחילה באות מים (م)</strong> ו<strong>מסתיימת באות רא (ر)</strong>?',
+                options: ['مُدِير (מנהל)', 'مَرْكَز (מרכז)', 'مُمْتَاز (מצוין)', 'دُكْتُور (דוקטור)'],
+                correct: 0, exp: 'המילה مُدِير מתחילה ב-م ומסתיימת ב-ر.'
+            },
+            {
+                num: 11, category: 'שאלה 11: נכון או לא נכון – צורת האות במילה',
+                prompt: 'קבעו נכון או לא נכון: במילה <span dir="rtl" class="arabic-text text-2xl font-bold text-indigo-800">أَهْل</span> מופיעה האות הא <strong>באמצע המילה בצורה אמצעית</strong> ' + arChip('ـهـ') + '.',
+                options: ['נכון', 'לא נכון'],
+                correct: 1, exp: 'לא נכון! האות א\' היא מאותיות דוד\' ארז ואינה מתחברת משמאל, לכן ה\' כתובה בצורה תחילית (هـ).'
+            },
+            {
+                num: 12, category: 'שאלה 12: הבנת משפט משולב מהמיקוד',
+                prompt: 'מה פירוש המשפט: <span dir="rtl" class="arabic-text text-2xl font-bold text-indigo-800">هَذَا التِّلْمِيذ الدُّرْزِيّ مَوْهُوب وَمُمْتَاز</span>?',
+                options: ['התלמיד הדרוזי הזה מחונן ומצוין', 'זה תלמיד דרוזי מחונן ומצוין', 'התלמידים הדרוזים האלה מצוינים', 'המנהל הלבנוני הזה גדול ומצוין'],
+                correct: 0, exp: 'הצירוף هَذَا التِّلْمِيذ (עם ال) פירושו "התלמיד הזה", דֻרְזִי = דרוזי, מַוְהוּבּ = מחונן, מֻמְתַאז = מצוין.'
+            }
+        ];
+
+        let currentExamQuestions = [];
+        let examUserSelections = {};
+        let examGradingMode = 'end';
+        let examSubmitted = false;
+
+        function setExamGradingMode(mode) {
+            examGradingMode = mode;
+            document.getElementById('examModeEndBtn').className = mode === 'end' ? 'px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
+            document.getElementById('examModeInstantBtn').className = mode === 'instant' ? 'px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
+            renderExamQuestions();
+        }
+        function generateNewExam() {
+            examUserSelections = {};
+            examSubmitted = false;
+            document.getElementById('examScoreBanner').classList.add('hidden');
+            currentExamQuestions = examQuestionBank.map(q => prepareShuffledQuestion(q));
+            renderExamQuestions();
+        }
+        function selectExamOption(qIdx, oIdx) {
+            examUserSelections[qIdx] = oIdx;
+            renderExamQuestions();
+        }
+        function renderExamQuestions() {
+            const showFeedbackNow = examGradingMode === 'instant' || examSubmitted;
+            document.getElementById('examQuestionsContainer').innerHTML = currentExamQuestions.map((q, idx) => {
+                const userPick = examUserSelections[idx];
+                const hasAnswered = userPick !== undefined;
+                const revealThis = examSubmitted || (examGradingMode === 'instant' && hasAnswered);
+                return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3 shadow-xs">
+                    <div class="text-xs font-extrabold text-indigo-600">${q.category}</div>
+                    <div class="font-bold text-slate-900 text-base">${q.prompt}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${q.options.map((o, oi) => {
+                            let btnStyle = 'bg-slate-50 border-slate-200 hover:bg-indigo-50 text-slate-800';
+                            if (revealThis) {
+                                if (oi === q.correct) btnStyle = 'bg-emerald-100 border-emerald-500 text-emerald-950';
+                                else if (oi === userPick) btnStyle = 'bg-rose-100 border-rose-400 text-rose-900';
+                            } else if (oi === userPick) {
+                                btnStyle = 'bg-indigo-600 text-white border-indigo-600';
+                            }
+                            return `<button onclick="selectExamOption(${idx}, ${oi})" class="p-3 border-2 rounded-xl font-bold text-right transition cursor-pointer ${btnStyle}">${oi+1}. ${o}</button>`;
+                        }).join('')}
+                    </div>
+                    ${revealThis ? `<div class="p-3 rounded-xl text-xs font-bold ${userPick === q.correct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">${userPick === q.correct ? '✅ תשובה נכונה!' : '❌ טעות.'} ${q.exp}</div>` : ''}
+                </div>
+            `}).join('');
+        }
+        function submitFullExam() {
+            examSubmitted = true;
+            let correct = 0;
+            currentExamQuestions.forEach((q, i) => { if (examUserSelections[i] === q.correct) correct++; });
+            const score = Math.round((correct / currentExamQuestions.length) * 100);
+            const banner = document.getElementById('examScoreBanner');
+            banner.classList.remove('hidden');
+            banner.innerHTML = `<div class="text-xl font-extrabold">🏆 ציון סופי במבחן: ${score} מתוך 100 (${correct} מתוך ${currentExamQuestions.length} תשובות נכונות)</div><div class="text-xs mt-1 opacity-90">עברו על השאלות למטה כדי לראות את ההסברים לכל תשובה.</div>`;
+            renderExamQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchTab(tabName) {
+            ['letters', 'vocab', 'grammar', 'exam'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+                const topBtn = document.getElementById(`tab-btn-${t}`);
+                if (topBtn) {
+                    topBtn.className = t === tabName
+                        ? 'tab-btn bg-white text-indigo-900 font-bold px-4 py-2.5 rounded-xl text-sm shadow-sm transition cursor-pointer'
+                        : 'tab-btn bg-indigo-800/70 hover:bg-indigo-700 text-white font-medium px-4 py-2.5 rounded-xl text-sm transition cursor-pointer';
+                }
+                const mBtn = document.getElementById(`mnav-btn-${t}`);
+                if (mBtn) {
+                    mBtn.className = t === tabName
+                        ? 'flex flex-col items-center justify-center py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-[11px] cursor-pointer'
+                        : 'flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-600 text-[11px] cursor-pointer';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function switchVocabSubTab(sub) {
+            ['table', 'flashcards', 'match', 'quiz'].forEach(s => {
+                document.getElementById(`vocab-sub-${s}`).classList.toggle('hidden', s !== sub);
+                const btn = document.getElementById(`vsub-btn-${s}`);
+                if (btn) {
+                    btn.className = s === sub
+                        ? 'vsub-btn bg-indigo-600 text-white font-bold px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer'
+                        : 'vsub-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer';
+                }
+            });
+            if (sub === 'flashcards') renderCurrentFlashcard();
+            if (sub === 'match') initMatchingGame();
+            if (sub === 'quiz') generateVocabQuiz();
+        }
+
+        window.onload = function() {
+            const isMobileUA = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
+            if (isMobileUA) document.body.classList.add('is-phone-device');
+            loadProgressFromStorage();
+            document.getElementById('learnedCounter').textContent = learnedWordIds.size;
+            renderLettersGrid();
+            renderQuizLetterPills();
+            generateLetterQuizQuestion();
+            renderVocabTable();
+            generateNewExam();
+        };
+    </script>
+</body>
+</html>

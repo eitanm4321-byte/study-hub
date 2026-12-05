@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark" data-device="pc">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>המהפכה האמריקאית • v1.0 | Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — BETA "MODERN HISTORICAL ATELIER"
+       ========================================================================= */
+    :root {
+      --bg-page: #f7f3eb;
+      --bg-surface: #fffdf8;
+      --bg-elevated: #f2ece0;
+      --bg-header: rgba(255, 253, 248, 0.9);
+      --border-color: #e4dac7;
+      --border-strong: #cfc0a3;
+      --text-primary: #1c2331;
+      --text-secondary: #5a6375;
+      --text-muted: #7c8598;
+      --accent-gold: #b8860b;
+      --accent-gold-bright: #c9972c;
+      --accent-gold-soft: rgba(184, 134, 11, 0.13);
+      --accent-emerald: #1e7e56;
+      --accent-emerald-soft: rgba(30, 126, 86, 0.13);
+      --accent-crimson: #b83232;
+      --accent-crimson-soft: rgba(184, 50, 50, 0.13);
+      --shadow-sm: 0 2px 8px rgba(28, 35, 49, 0.06);
+      --shadow-md: 0 8px 24px rgba(28, 35, 49, 0.09);
+      --shadow-lg: 0 18px 40px rgba(28, 35, 49, 0.16);
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --sidebar-w: 264px;
+      --header-h: 64px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: 'Frank Ruhl Libre', Georgia, serif;
+      --font-ui: 'Heebo', system-ui, -apple-system, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0d1320;
+      --bg-surface: #151d2e;
+      --bg-elevated: #1c263b;
+      --bg-header: rgba(21, 29, 46, 0.9);
+      --border-color: #27334d;
+      --border-strong: #3a4a6d;
+      --text-primary: #f2ede2;
+      --text-secondary: #a2aec4;
+      --text-muted: #75839d;
+      --accent-gold: #e5b95c;
+      --accent-gold-bright: #f0ca75;
+      --accent-gold-soft: rgba(229, 185, 92, 0.15);
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(52, 211, 153, 0.15);
+      --accent-crimson: #f87171;
+      --accent-crimson-soft: rgba(248, 113, 113, 0.16);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Ultra-smooth circular View Transitions ripple */
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-new(root) { animation: themeRipple 520ms var(--ease-smooth) forwards; }
+    @keyframes themeRipple {
+      from { clip-path: circle(0px at var(--ripple-x, 50%) var(--ripple-y, 50%)); }
+      to { clip-path: circle(var(--ripple-r, 150vmax) at var(--ripple-x, 50%) var(--ripple-y, 50%)); }
+    }
+    html.theme-transitioning,
+    html.theme-transitioning *:not(.is-dragging) {
+      transition: background-color 480ms var(--ease-smooth), color 480ms var(--ease-smooth), border-color 480ms var(--ease-smooth), box-shadow 480ms var(--ease-smooth) !important;
+    }
+
+    /* =========================================================================
+       2. RESET & BASE
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display { font-family: var(--font-display); margin: 0; line-height: 1.25; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .nowrap { white-space: nowrap; }
+
+    /* =========================================================================
+       3. APP SHELL: PC SIDEBAR, TOP HEADER, PHONE BOTTOM NAV
+       ========================================================================= */
+    .app-shell { display: flex; min-height: 100vh; width: 100%; }
+
+    .sidebar {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-color);
+      display: flex; flex-direction: column;
+      padding: 16px 14px 14px;
+      z-index: 40;
+      overflow-y: auto; scrollbar-width: none;
+    }
+    .sidebar::-webkit-scrollbar { display: none; }
+    html[data-device="phone"] .sidebar { display: none; }
+
+    .hub-back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 10px;
+      background: var(--bg-elevated); border: 1px solid var(--border-color);
+      color: var(--text-secondary); font-size: 0.78rem; font-weight: 700;
+      white-space: nowrap; flex-shrink: 0;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .hub-back-link:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+
+    .brand-box { display: flex; align-items: center; gap: 11px; padding: 10px 4px 14px; }
+    .brand-emblem {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-bright));
+      color: #fffdf8; display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(184, 134, 11, 0.28);
+    }
+    .brand-title { font-size: 1.05rem; font-weight: 900; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .brand-sub { font-size: 0.76rem; color: var(--text-secondary); }
+
+    .rank-card {
+      background: var(--bg-elevated); border: 1px solid var(--border-color);
+      border-radius: 14px; padding: 11px 13px; margin-bottom: 12px;
+      text-align: right; width: 100%;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+    .rank-card:hover { border-color: var(--accent-gold); transform: translateY(-1px); }
+    .rank-card-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; margin-bottom: 7px; gap: 6px; }
+    .rank-xp-num { color: var(--accent-gold); font-variant-numeric: tabular-nums; }
+    .progress-track { height: 7px; background: var(--border-color); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-bright)); border-radius: 999px; transition: width 360ms var(--ease-smooth); }
+
+    .nav-list { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; padding: 9px 11px;
+      border: 1px solid transparent; border-radius: 12px;
+      background: transparent; color: var(--text-secondary);
+      font-size: 0.9rem; font-weight: 500; text-align: right;
+      transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+    }
+    .nav-item:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .nav-item.active {
+      background: var(--accent-gold-soft); color: var(--accent-gold);
+      border-color: rgba(184, 134, 11, 0.34); font-weight: 700;
+    }
+    .nav-item-main { display: flex; align-items: center; gap: 9px; }
+    .kbd-badge {
+      font-size: 0.7rem; padding: 2px 6px; border-radius: 6px;
+      background: var(--bg-elevated); border: 1px solid var(--border-color);
+      color: var(--text-muted); font-family: ui-monospace, monospace;
+    }
+    .nav-item.active .kbd-badge { background: var(--bg-surface); color: var(--accent-gold); border-color: rgba(184, 134, 11, 0.35); }
+
+    .sidebar-footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 6px; }
+    .sidebar-tool-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 11px; border-radius: 10px;
+      border: 1px solid var(--border-color); background: var(--bg-elevated);
+      font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .sidebar-tool-btn:hover { border-color: var(--accent-gold); color: var(--text-primary); }
+    .nir-sidebar-quote { margin-top: 4px; font-size: 0.76rem; color: var(--text-muted); text-align: center; }
+
+    .main-area { flex: 1; margin-right: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
+    html[data-device="phone"] .main-area { margin-right: 0; padding-bottom: 82px; }
+
+    /* Top Header (compact, no mini exam countdown) */
+    .top-header {
+      position: sticky; top: 0; z-index: 30;
+      min-height: var(--header-h);
+      background: var(--bg-header);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 9px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px 12px;
+    }
+    html[data-device="phone"] .top-header { padding: 8px 12px; }
+    .header-right { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .header-page-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 900; white-space: nowrap; }
+    .mobile-only { display: none; }
+    html[data-device="phone"] .mobile-only { display: inline-flex; }
+
+    .mobile-xp-pill {
+      align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px;
+      background: var(--accent-gold-soft); border: 1px solid rgba(184, 134, 11, 0.35);
+      color: var(--accent-gold); font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+    }
+
+    .header-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+
+    .pomo-header-pill {
+      display: none; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      background: var(--accent-emerald-soft); border: 1px solid var(--accent-emerald);
+      color: var(--accent-emerald); font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums;
+      animation: pulseSoft 2.2s infinite;
+    }
+    .pomo-header-pill.visible { display: inline-flex; }
+    @keyframes pulseSoft {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.28); }
+      50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+    }
+
+    .device-switcher {
+      display: inline-flex; align-items: center;
+      background: var(--bg-elevated); border: 1px solid var(--border-color);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .device-btn {
+      border: none; background: transparent; color: var(--text-secondary);
+      padding: 4px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      white-space: nowrap; transition: background-color 0.2s, color 0.2s;
+    }
+    .device-btn.active { background: var(--accent-gold); color: #fffdf8; box-shadow: var(--shadow-sm); }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 11px;
+      border: 1px solid var(--border-color); background: var(--bg-elevated); color: var(--text-primary);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: border-color 0.2s, transform 0.18s;
+    }
+    .icon-btn:hover { border-color: var(--accent-gold); transform: translateY(-1px); }
+
+    .theme-icon-wrap { position: relative; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--accent-gold); }
+    .theme-svg { position: absolute; width: 19px; height: 19px; transition: transform 420ms var(--ease-smooth), opacity 300ms ease; }
+    html[data-theme="light"] .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+    html[data-theme="light"] .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+    html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+    html[data-theme="dark"] .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+    /* Phone Bottom Nav */
+    .bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: var(--bg-surface); border-top: 1px solid var(--border-color);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 4px;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.12); scrollbar-width: none;
+    }
+    .bottom-nav::-webkit-scrollbar { display: none; }
+    html[data-device="phone"] .bottom-nav { display: flex; }
+    .bnav-item {
+      flex: 0 0 auto; min-width: 72px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 8px; border: none; border-radius: 12px; background: transparent;
+      color: var(--text-secondary); font-size: 0.7rem; font-weight: 600; white-space: nowrap;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .bnav-item .bnav-ico { font-size: 1.12rem; line-height: 1.1; }
+    .bnav-item.active { background: var(--accent-gold-soft); color: var(--accent-gold); }
+
+    /* View Container — subtle tab switch animation ONLY on tab change */
+    .view-container { width: 100%; max-width: 1060px; margin: 0 auto; padding: 22px 22px 44px; flex: 1; }
+    html[data-device="phone"] .view-container { padding: 14px 13px 32px; }
+    .site-footer { border-top: 1px solid var(--border-color); padding: 14px 16px; text-align: center; font-size: 0.78rem; color: var(--text-muted); }
+
+    @keyframes searchPulse {
+      0% { box-shadow: 0 0 0 0 rgba(201, 151, 44, 0.7); border-color: var(--accent-gold); }
+      70% { box-shadow: 0 0 0 12px rgba(201, 151, 44, 0); border-color: var(--accent-gold); }
+      100% { box-shadow: 0 0 0 0 rgba(201, 151, 44, 0); }
+    }
+    .search-highlight { animation: searchPulse 1.5s var(--ease-smooth); }
+
+    /* =========================================================================
+       4. SHARED COMPONENTS
+       ========================================================================= */
+    .section-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .section-title { font-size: 1.58rem; font-weight: 900; }
+    .section-sub { font-size: 0.9rem; color: var(--text-secondary); margin-top: 3px; }
+
+    .card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 20px; box-shadow: var(--shadow-sm); }
+    .card-elev { background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    html[data-device="phone"] .grid-2,
+    html[data-device="phone"] .grid-3,
+    html[data-device="phone"] .grid-4 { grid-template-columns: 1fr; }
+    @media (max-width: 920px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 12px; border: 1px solid transparent;
+      font-size: 0.88rem; font-weight: 700;
+      transition: transform 0.14s, background-color 0.2s, border-color 0.2s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 10px; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-bright)); color: #fffdf8; box-shadow: 0 4px 12px rgba(184, 134, 11, 0.24); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-outline { background: var(--bg-surface); border-color: var(--border-color); color: var(--text-primary); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .btn-emerald { background: var(--accent-emerald); color: #fff; }
+    .btn-crimson { background: var(--accent-crimson); color: #fff; }
+    .btn-crimson-soft { background: var(--accent-crimson-soft); border-color: rgba(248, 113, 113, 0.35); color: var(--accent-crimson); }
+
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
+    .badge-gold { background: var(--accent-gold-soft); color: var(--accent-gold); }
+    .badge-emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+    .badge-crimson { background: var(--accent-crimson-soft); color: var(--accent-crimson); }
+    .badge-muted { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-color); }
+
+    .seg-control { display: inline-flex; flex-wrap: wrap; background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 13px; padding: 4px; gap: 4px; }
+    .seg-btn { border: none; background: transparent; color: var(--text-secondary); padding: 7px 12px; border-radius: 9px; font-size: 0.84rem; font-weight: 700; transition: background-color 0.18s, color 0.18s; }
+    .seg-btn.active { background: var(--bg-surface); color: var(--accent-gold); box-shadow: var(--shadow-sm); }
+
+    .input-field {
+      width: 100%; padding: 10px 13px; border-radius: 12px;
+      border: 1px solid var(--border-color); background: var(--bg-elevated); color: var(--text-primary);
+      font-size: 0.9rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-field:focus { border-color: var(--accent-gold); box-shadow: 0 0 0 3px var(--accent-gold-soft); }
+
+    /* =========================================================================
+       5. DASHBOARD
+       ========================================================================= */
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-top: 12px; direction: ltr; }
+    .cd-box { background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 13px; padding: 11px 6px; text-align: center; }
+    .cd-num { font-family: var(--font-display); font-size: 1.85rem; font-weight: 900; color: var(--accent-gold); font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .cd-label { font-size: 0.75rem; color: var(--text-secondary); margin-top: 3px; font-weight: 600; }
+
+    .readiness-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .ring-box { position: relative; width: 108px; height: 108px; flex-shrink: 0; }
+    .ring-svg { transform: rotate(-90deg); width: 108px; height: 108px; }
+    .ring-bg { fill: none; stroke: var(--border-color); stroke-width: 9; }
+    .ring-fg { fill: none; stroke: var(--accent-emerald); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 400ms var(--ease-smooth); }
+    .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; }
+    .ring-sub { font-size: 0.68rem; color: var(--text-secondary); font-weight: 600; }
+
+    .page-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .page-chip {
+      padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border-color);
+      background: var(--bg-elevated); color: var(--text-secondary); font-size: 0.8rem; font-weight: 700;
+      transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+    }
+    .page-chip:hover { border-color: var(--accent-gold); }
+    .page-chip.checked { background: var(--accent-emerald-soft); border-color: var(--accent-emerald); color: var(--accent-emerald); }
+
+    .pomo-display { font-family: var(--font-display); font-size: 2.35rem; font-weight: 900; font-variant-numeric: tabular-nums; text-align: center; margin: 6px 0 10px; }
+
+    .unit-dash-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      padding: 15px; border-radius: 15px; border: 1px solid var(--border-color);
+      background: var(--bg-surface); text-align: right; width: 100%;
+      transition: transform 0.18s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .unit-dash-card:hover { transform: translateY(-2px); border-color: var(--accent-gold); box-shadow: var(--shadow-md); }
+
+    /* =========================================================================
+       6. SUMMARIES, TABLES & ACTIVE RECALL
+       ========================================================================= */
+    .accordion-item { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: 12px; overflow: hidden; transition: border-color 0.25s; }
+    .accordion-item.open { border-color: var(--border-strong); }
+    .accordion-trigger { width: 100%; padding: 15px 18px; border: none; background: transparent; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: right; }
+    .accordion-chevron { transition: transform 280ms var(--ease-smooth); color: var(--text-muted); }
+    .accordion-item.open .accordion-chevron { transform: rotate(180deg); color: var(--accent-gold); }
+    .accordion-body-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 300ms var(--ease-smooth); }
+    .accordion-item.open .accordion-body-wrap { grid-template-rows: 1fr; }
+    .accordion-body { overflow: hidden; }
+    .accordion-inner { padding: 14px 18px 18px; border-top: 1px solid var(--border-color); }
+    .summary-list { margin: 0; padding-right: 19px; display: flex; flex-direction: column; gap: 8px; font-size: 0.94rem; }
+    .recall-term { font-weight: 700; color: var(--accent-gold); background: var(--accent-gold-soft); padding: 1px 6px; border-radius: 6px; transition: filter 240ms, background-color 240ms, color 240ms; }
+    .blur-active .recall-term:not(.revealed) { filter: blur(6px); cursor: pointer; user-select: none; background: var(--border-strong); }
+    .blur-active .recall-term.revealed { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+
+    .comp-table-wrap { overflow-x: auto; border-radius: 13px; border: 1px solid var(--border-color); }
+    .comp-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .comp-table th, .comp-table td { padding: 11px 14px; text-align: right; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+    .comp-table th { background: var(--bg-elevated); font-weight: 800; color: var(--accent-gold); }
+    .comp-table tr:last-child td { border-bottom: none; }
+
+    /* =========================================================================
+       7. TIME MACHINE & ZERO-TELEPORT DRAG-AND-DROP
+       ========================================================================= */
+    .tm-console { background: linear-gradient(135deg, var(--bg-surface), var(--bg-elevated)); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); }
+    .timeline-line { position: relative; padding-right: 26px; display: flex; flex-direction: column; gap: 14px; }
+    .timeline-line::before { content: ""; position: absolute; top: 12px; bottom: 12px; right: 8px; width: 3px; background: linear-gradient(180deg, var(--accent-gold), var(--border-color)); border-radius: 99px; }
+    .tl-node { position: relative; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 15px 17px; box-shadow: var(--shadow-sm); }
+    .tl-dot { position: absolute; top: 19px; right: -24px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent-gold); border: 3px solid var(--bg-page); box-shadow: 0 0 0 2px var(--accent-gold); }
+    .tm-chip {
+      padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border-color);
+      background: var(--bg-surface); color: var(--text-secondary);
+      font-size: 0.78rem; font-weight: 700; transition: border-color 0.16s, background-color 0.16s, color 0.16s;
+    }
+    .tm-chip:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .tm-chip.active { background: var(--accent-gold); color: #fffdf8; border-color: var(--accent-gold); box-shadow: var(--shadow-sm); }
+
+    .chrono-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .chrono-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 14px; border-radius: 14px;
+      background: var(--bg-surface); border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-sm); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y;
+      transition: border-color 180ms, background-color 180ms;
+    }
+    .chrono-card:hover { border-color: var(--border-strong); }
+    .chrono-card.correct { border-color: var(--accent-emerald); background: var(--accent-emerald-soft); }
+    .chrono-card.wrong { border-color: var(--accent-crimson); background: var(--accent-crimson-soft); }
+    .chrono-card.is-dragging {
+      cursor: grabbing; border-color: var(--accent-gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3), 0 0 0 3px var(--accent-gold-soft);
+      transition: none !important;
+    }
+    .drag-placeholder { border-radius: 14px; border: 2px dashed var(--accent-gold); background: var(--accent-gold-soft); flex-shrink: 0; }
+    .drag-grip {
+      display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 34px; border-radius: 9px;
+      color: var(--text-muted); font-size: 1.15rem; letter-spacing: -2px;
+      flex-shrink: 0; touch-action: none; cursor: grab; background: var(--bg-elevated);
+    }
+    .chrono-pos-badge {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: var(--bg-elevated); border: 1px solid var(--border-color);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 800; color: var(--accent-gold); flex-shrink: 0;
+    }
+    .seq-arrow-btn {
+      width: 30px; height: 30px; border-radius: 8px;
+      border: 1px solid var(--border-color); background: var(--bg-elevated);
+      font-size: 0.72rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .seq-arrow-btn:hover:not(:disabled) { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .seq-arrow-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* =========================================================================
+       8. LABS, PRIMARY SOURCES, 3D FLASHCARDS & QUIZ
+       ========================================================================= */
+    .ce-flow-card { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 10px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 14px; margin-bottom: 10px; }
+    html[data-device="phone"] .ce-flow-card { grid-template-columns: 1fr; text-align: center; }
+    .ce-box { padding: 10px 12px; border-radius: 11px; background: var(--bg-elevated); border: 1px solid var(--border-color); font-size: 0.88rem; }
+    .ce-arrow { color: var(--accent-gold); font-weight: 900; font-size: 1.15rem; text-align: center; }
+
+    .ce-match-btn {
+      width: 100%; text-align: right; padding: 12px 14px; border-radius: 12px;
+      border: 2px solid var(--border-color); background: var(--bg-surface);
+      font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; transition: border-color 0.16s, background-color 0.16s;
+    }
+    .ce-match-btn:hover:not(:disabled) { border-color: var(--accent-gold); }
+    .ce-match-btn.selected { border-color: var(--accent-gold); background: var(--accent-gold-soft); }
+    .ce-match-btn.matched { border-color: var(--accent-emerald); background: var(--accent-emerald-soft); color: var(--accent-emerald); cursor: default; }
+    @keyframes shakeX { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+    .shake { animation: shakeX 360ms ease; border-color: var(--accent-crimson) !important; }
+
+    .source-phrase {
+      background: var(--accent-gold-soft); border-bottom: 2px dashed var(--accent-gold);
+      padding: 1px 5px; border-radius: 5px; cursor: pointer; font-weight: 700; transition: background-color 0.18s;
+    }
+    .source-phrase:hover, .source-phrase.active { background: rgba(229, 185, 92, 0.35); border-bottom-style: solid; }
+
+    .fc-scene { perspective: 1200px; width: 100%; max-width: 620px; height: 290px; margin: 16px auto; cursor: pointer; user-select: none; -webkit-user-select: none; }
+    .fc-card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 480ms var(--ease-smooth); }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg); padding: 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .fc-front { background: var(--bg-surface); border: 2px solid var(--border-color); }
+    .fc-back { background: var(--bg-elevated); border: 2px solid var(--accent-gold); transform: rotateY(180deg); }
+
+    .quiz-opt {
+      width: 100%; text-align: right; padding: 12px 15px; border-radius: 12px;
+      border: 2px solid var(--border-color); background: var(--bg-surface);
+      font-size: 0.92rem; font-weight: 500; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 11px; transition: border-color 0.16s, background-color 0.16s;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--accent-gold); }
+    .quiz-opt.picked { border-color: var(--accent-gold); background: var(--accent-gold-soft); font-weight: 700; }
+    .quiz-opt.correct { border-color: var(--accent-emerald); background: var(--accent-emerald-soft); font-weight: 700; }
+    .quiz-opt.wrong { border-color: var(--accent-crimson); background: var(--accent-crimson-soft); }
+
+    .q-pill {
+      width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border-color);
+      background: var(--bg-elevated); font-size: 0.78rem; font-weight: 800; color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+    .q-pill.current { border-color: var(--accent-gold); box-shadow: 0 0 0 2px var(--accent-gold-soft); color: var(--accent-gold); }
+    .q-pill.answered { background: var(--accent-gold-soft); border-color: var(--accent-gold); color: var(--accent-gold); }
+    .q-pill.ok { background: var(--accent-emerald-soft); border-color: var(--accent-emerald); color: var(--accent-emerald); }
+    .q-pill.bad { background: var(--accent-crimson-soft); border-color: var(--accent-crimson); color: var(--accent-crimson); }
+
+    /* =========================================================================
+       9. MODALS, TOASTS & FLOATING XP
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10, 15, 28, 0.62);
+      backdrop-filter: blur(4px); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto;
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-lg);
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+    .search-result-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 13px; border: 1px solid var(--border-color); border-radius: 11px;
+      background: var(--bg-elevated); margin-bottom: 7px; text-align: right; transition: border-color 0.15s;
+    }
+    .search-result-item:hover { border-color: var(--accent-gold); }
+
+    .toast-wrap { position: fixed; bottom: 22px; left: 22px; z-index: 120; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    html[data-device="phone"] .toast-wrap { bottom: 84px; left: 12px; right: 12px; }
+    .toast-item { background: var(--bg-surface); border: 1px solid var(--accent-gold); color: var(--text-primary); padding: 10px 15px; border-radius: 12px; box-shadow: var(--shadow-lg); font-size: 0.86rem; font-weight: 600; animation: toastIn 220ms var(--ease-smooth); }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .xp-pop {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%); z-index: 130;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-bright));
+      color: #fffdf8; padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: 0.9rem;
+      box-shadow: 0 8px 22px rgba(184, 134, 11, 0.4); pointer-events: none;
+      animation: xpFloat 1.25s var(--ease-smooth) forwards;
+    }
+    @keyframes xpFloat {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.86); }
+      20% { opacity: 1; transform: translate(-50%, 0) scale(1.04); }
+      80% { opacity: 1; transform: translate(-50%, -12px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -24px) scale(0.95); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- PC RIGHT SIDEBAR -->
+    <aside class="sidebar" aria-label="תפריט ניווט">
+      <a href="../../" data-hub-back class="hub-back-link">← חזרה ל-<span class="ltr">Study Hub</span></a>
+
+      <div class="brand-box">
+        <div class="brand-emblem">📜</div>
+        <div>
+          <div class="brand-title">
+            <span>המהפכה האמריקאית</span>
+            <span class="badge badge-gold ltr">v1.0</span>
+          </div>
+          <div class="brand-sub">מבחן בהיסטוריה • <span class="ltr">17.12.26</span></div>
+        </div>
+      </div>
+
+      <button class="rank-card" onclick="openModal('rank-modal')" title="צפה בדרגות ובהישגים">
+        <div class="rank-card-top">
+          <span id="sb-rank-title">מתיישב מתחיל</span>
+          <span class="rank-xp-num ltr" id="sb-xp-num">0 XP</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="sb-xp-bar" style="width:0%"></div></div>
+      </button>
+
+      <nav class="nav-list" id="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-tool-btn" onclick="openSearchModal()"><span>🔍 חיפוש מהיר</span><span class="kbd-badge ltr">Ctrl+K</span></button>
+        <button class="sidebar-tool-btn" onclick="openModal('shortcuts-modal')"><span>⌨️ קיצורי מקלדת</span><span class="kbd-badge">?</span></button>
+        <div class="nir-sidebar-quote">"בהצלחה, מאמין בכם, ניר ❤️"</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-area">
+      <header class="top-header">
+        <div class="header-right">
+          <a href="../../" data-hub-back class="hub-back-link mobile-only">← <span class="ltr">Study Hub</span></a>
+          <h1 class="header-page-title" id="header-page-title">לוח בקרה</h1>
+          <span class="badge badge-gold ltr mobile-only">v1.0</span>
+          <button class="mobile-xp-pill mobile-only" onclick="openModal('rank-modal')">
+            <span>⭐</span><span id="mob-xp-num" class="ltr">0 XP</span>
+          </button>
+        </div>
+
+        <div class="header-controls">
+          <button id="pomo-header-pill" class="pomo-header-pill" onclick="navigateTo('dashboard')" title="חזור לטיימר המיקוד">
+            <span>⏱️</span><span id="pomo-header-time" class="ltr">25:00</span>
+          </button>
+
+          <div class="device-switcher" role="group" aria-label="מצב תצוגה">
+            <button class="device-btn" data-dev="auto" onclick="setDevicePref('auto')">אוטומטי</button>
+            <button class="device-btn" data-dev="pc" onclick="setDevicePref('pc')">מחשב</button>
+            <button class="device-btn" data-dev="phone" onclick="setDevicePref('phone')">טלפון</button>
+          </div>
+
+          <button class="icon-btn" onclick="openSearchModal()" title="חיפוש מהיר (Ctrl+K)" aria-label="חיפוש מהיר">🔍</button>
+
+          <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme(event)" title="החלף מצב בהיר/כהה (D)" aria-label="החלף ערכת נושא">
+            <span class="theme-icon-wrap">
+              <svg class="theme-svg icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <svg class="theme-svg icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-container" id="view-container"></main>
+
+      <footer class="site-footer">
+        המהפכה האמריקאית • <span class="ltr">v1.0</span> • חלק מ-<span class="ltr">Study Hub</span> • בהצלחה במבחן ב-<span class="ltr">17.12.26</span>!
+      </footer>
+    </div>
+
+    <!-- PHONE BOTTOM NAV -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="ניווט נייד"></nav>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="search-modal" onclick="if(event.target===this) closeAllModals()">
+    <div class="modal-box">
+      <div class="modal-header"><h3>🔍 חיפוש מהיר בכל החומר</h3><button class="icon-btn" onclick="closeAllModals()">✕</button></div>
+      <input type="text" id="global-search-input" class="input-field" placeholder="חפש תאריך, חוק, אירוע, טבלה או מושג..." oninput="renderSearchResults(this.value)" />
+      <div id="global-search-results" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="rank-modal" onclick="if(event.target===this) closeAllModals()">
+    <div class="modal-box">
+      <div class="modal-header"><h3>🏅 דרגות והישגים</h3><button class="icon-btn" onclick="closeAllModals()">✕</button></div>
+      <div id="rank-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="shortcuts-modal" onclick="if(event.target===this) closeAllModals()">
+    <div class="modal-box">
+      <div class="modal-header"><h3>⌨️ קיצורי מקלדת (מצב מחשב)</h3><button class="icon-btn" onclick="closeAllModals()">✕</button></div>
+      <div style="display:flex; flex-direction:column; gap:9px; font-size:0.9rem;">
+        <div style="display:flex; justify-content:space-between;"><span>מעבר מהיר בין 8 הלשוניות</span><span class="kbd-badge ltr">1 – 8</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>החלפת מצב בהיר / כהה</span><span class="kbd-badge">D</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>חיפוש מהיר בכל החומר</span><span class="kbd-badge ltr">Ctrl + K</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>היפוך כרטיסיית 3D (בלשונית כרטיסיות)</span><span class="kbd-badge">Space</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>כרטיסייה הבאה / קודמת</span><span class="kbd-badge">← / →</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>פתיחת חלון קיצורים</span><span class="kbd-badge">?</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>סגירת חלון / ביטול גרירה</span><span class="kbd-badge">Esc</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="reset-modal" onclick="if(event.target===this) closeAllModals()">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-header"><h3>⚠️ איפוס התקדמות</h3><button class="icon-btn" onclick="closeAllModals()">✕</button></div>
+      <p style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:16px;">האם לאפס את נקודות ה-XP, העמודים שסומנו, שליטת הכרטיסיות, הטעויות ותקלות הזמן?</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-outline btn-sm" onclick="closeAllModals()">ביטול</button>
+        <button class="btn btn-crimson btn-sm" onclick="confirmResetProgress()">כן, אפס התקדמות</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <script>
+    /* =========================================================================
+       1. HELPERS & COMPACT CURRICULUM DATA (UNITS 1–4: NOTEBOOK + PP. 35–48)
+       ========================================================================= */
+    const $ = (id) => document.getElementById(id);
+    const ltr = (t) => `<span class="ltr">${t}</span>`;
+    const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+    const EXAM_DATE = new Date(2026, 11, 17, 8, 30, 0);
+    const EXAM_PAGES = [35,36,37,38,39,40,41,42,43,44,45,46,47,48];
+    const NIR_MSG = "היי תלמידים יקרים ואהובים ❤️ המבחן בהיסטוריה בתאריך 17.12.26 בשעה 08:30 יערך בנושא המהפכה האמריקאית — עמודים 35–48 (כולל) בחוברת + מה שהעתקנו במחברת מהלוח. בהצלחה, מאמין בכם, ניר";
+
+    const UNIT_META = [
+      ["u1","💡","יחידה 1: תנועת הנאורות","מחברת (14.10–25.10)","עקרונות הנאורות, קאנט, זכויות טבעיות, אמנה חברתית והפרדת רשויות."],
+      ["u2","⛵","יחידה 2: ההתיישבות והמושבות","עמ' 35–39","וירג'יניה, מייפלאוור, סיבות להגירה, צפון מול דרום, אינדיאנים וכור היתוך."],
+      ["u3","🔥","יחידה 3: הסכסוך וההסלמה","עמ' 40–43","מלחמת 7 השנים, חוק הבולים, אין מסים בלא ייצוג, הטבח ומסיבת התה."],
+      ["u4","🗽","יחידה 4: עצמאות, מלחמה וחוקה","עמ' 44–48","הצהרת העצמאות, סרטוגה ויורקטאון, פדרציה, חוקה, וושינגטון ומגילת הזכויות."]
+    ].map(([id,ico,title,range,desc]) => ({id,ico,title,range,desc}));
+
+    const SUMMARIES = [
+      ["u1","מחברת (14.10–25.10)","יחידה 1: תנועת הנאורות ועקרונותיה",[
+        "תנועת {{הנאורות}} (המאה ה-18) הציבה במרכז את {{התבונה האנושית}}, ההיגיון, המדע והביקורת נגד עריצות ומסורת עיוורת.",
+        "הפילוסוף {{עמנואל קאנט}} הגדיר את הנאורות כ'יציאת האדם מחוסר בגרותו' וטבע את הסיסמה {{העז לדעת}} (Sapere Aude).",
+        "{{ג'ון לוק}} ניסח את רעיון {{הזכויות הטבעיות}} — לכל אדם מלידה זכות לחיים, לחירות ולקניין, והשלטון קיים בזכות {{אמנה חברתית}}.",
+        "על פי לוק, אם שליט מפר את האמנה החברתית ופוגע בזכויות האזרחים, לעם יש זכות להחליף את השלטון.",
+        "{{מונטסקייה}} פיתח את עקרון {{הפרדת הרשויות}} (מחוקקת, מבצעת, שופטת) כדי למנוע ריכוז כוח ועריצות."
+      ]],
+      ["u2","עמ' 35–39","יחידה 2: ההתיישבות האירופית ו-13 המושבות",[
+        "בשנת {{1607}} ייסדו מהגרים מאנגליה את המושבה הקבועה הראשונה — {{וירג'יניה}} בחוף המזרחי של צפון אמריקה.",
+        "בשנת {{1620}} הגיעו {{הפוריטנים}} באנייה {{מייפלאוור}} למסצ'וסטס בחיפוש אחר חופש דת וחתמו על אמנת המייפלאוור לשלטון עצמי.",
+        "סיבות מרכזיות להגירה: {{רדיפות דתיות}}, מצוקה כלכלית ושאיפה לאדמה, וחירות פוליטית (כולל טלטלות באנגליה והוצאתו להורג של {{צ'רלס הראשון}} ב-1649).",
+        "בשנת {{1664}} כבשו האנגלים את ניו אמסטרדם מההולנדים ושינו את שמה ל-{{ניו יורק}} — כך נוצר רצף של 13 מושבות.",
+        "המושבות התחלקו בין {{מושבות הצפון}} (מסחר, דיג, חוות קטנות, קהילות דתיות) ל-{{מושבות הדרום}} (מטעי טבק וכותנה רחבי ידיים ועבודת {{עבדים}} מאפריקה).",
+        "ההתיישבות לוותה בנישול ובעימותים עם {{האינדיאנים}} הילידים, ויצרה חברה מגוונת שכונתה {{כור היתוך}}."
+      ]],
+      ["u3","עמ' 40–43","יחידה 3: הסכסוך עם בריטניה וההסלמה",[
+        "ב-{{מלחמת שבע השנים}} (1756–1763) ניצחה בריטניה את צרפת וגירשה אותה מצפון אמריקה, אך שקעה ב-{{חובות כספיים}} כבדים.",
+        "בריטניה עברה ממדיניות 'הזנחה מבורכת' לשליטה ומיסוי, ואף אסרה ב-{{הכרזת 1763}} להתיישב ממערב להרי האפלצ'ים.",
+        "בשנת {{1765}} חוקק {{חוק הבולים}} (מס ישיר על מסמכים ועיתונים). המתיישבים מחו בסיסמה {{אין מסים בלא ייצוג}} והקימו את ארגון {{בני החירות}}.",
+        "בשנת {{1770}} ירו חיילים בריטים לעבר מפגינים ב-{{טבח בוסטון}} והרגו 5 מתיישבים — האירוע ליבה את הזעם.",
+        "בעקבות {{חוק התה}} (1773) התחפשו פעילי בני החירות לאינדיאנים והשליכו 342 ארגזי תה לים ב-{{מסיבת התה של בוסטון}}.",
+        "בריטניה הגיבה ב-{{חוקי הכפייה}} ('החוקים הבלתי נסבלים', 1774) וסגרה את נמל בוסטון; המושבות התאחדו ב-{{הקונגרס היבשתי הראשון}} (1774), ובאפריל {{1775}} פרצו הקרבות ב-{{לקסינגטון וקונקורד}}."
+      ]],
+      ["u4","עמ' 44–48","יחידה 4: עצמאות, מלחמה, חוקה ודמוקרטיה",[
+        "{{ג'ורג' וושינגטון}} מונה למפקד הצבא הקונטיננטלי. ב-{{4 ביולי 1776}} נחתמה {{הצהרת העצמאות}} שניסח {{תומס ג'פרסון}} בהשראת לוק (חיים, חירות ורדיפה אחר האושר).",
+        "הניצחון ב-{{קרב סרטוגה}} (1777) היה נקודת המפנה ששכנעה את {{צרפת}} להצטרף למלחמה ולסייע לאמריקאים.",
+        "ב-{{קרב יורקטאון}} (1781) נכנע הצבא הבריטי, וב-{{הסכם השלום בוורסאי / פריז}} (1783) הכירה בריטניה בעצמאות ארצות הברית.",
+        "בשנת {{1787}} התכנסה {{ועידת פילדלפיה}} וניסחה את {{החוקה האמריקאית}}: מדינה {{פדרלית}} עם {{הפרדת רשויות}} ושיטת {{בלמים ואיזונים}}.",
+        "באפריל {{1789}} הושבע וושינגטון לנשיא הראשון; ביולי 1789 פרצה {{המהפכה הצרפתית}} בהשפעת אמריקה; וב-{{1791}} נוספה {{מגילת הזכויות}} (10 התיקונים הראשונים)."
+      ]]
+    ].map(([id,range,title,bullets]) => ({id,range,title,bullets}));
+
+    const COMP_TABLES = [
+      ["מושבות הצפון מול הדרום",["תחום","מושבות הצפון","מושבות הדרום"],[
+        ["כלכלה","מסחר ימי, בניית ספינות, דיג וחוות משפחתיות קטנות","חקלאות מטעים רחבי ידיים (טבק, אורז, אינדיגו וכותנה)"],
+        ["חברה ועבודה","עיירות צפופות, בעלי מלאכה, שיעור אוריינות גבוה","בעלי אחוזות עשירים ושימוש נרחב בעבודת עבדים מאפריקה"],
+        ["אופי ודת","מושפע מפוריטנים וקהילות דתיות מגובשות","פיזור גיאוגרפי רחב יותר, נטייה לכנסייה האנגליקנית"]
+      ]],
+      ["לפני 1763 מול אחרי 1763",["היבט","לפני 1763 ('הזנחה מבורכת')","אחרי 1763 (שינוי מדיניות)"],[
+        ["מיסוי","כמעט ללא מסים ישירים מהפרלמנט הבריטי","הטלת מסים ישירים (חוק הבולים, סוכר, תה) לכיסוי חובות"],
+        ["אוטונומיה","שלטון עצמי רחב לאספות המקומיות במושבות","התערבות ישירה, צבא קבע בריטי וביטול שלטון עצמי בבוסטון"],
+        ["התיישבות מערבה","שאיפה להתפשט לאדמות חדשות","הכרזת 1763 אוסרת התיישבות ממערב להרי האפלצ'ים"]
+      ]],
+      ["הוגי הנאורות והיישום",["הוגה","רעיון מרכזי","איך יושם בארה\"ב?"],[
+        ["עמנואל קאנט","'העז לדעת' — שימוש עצמאי בתבונה וביקורת","ערעור על סמכות המלך ויצירת שיח פוליטי חדש"],
+        ["ג'ון לוק","זכויות טבעיות (חיים, חירות, קניין) ואמנה חברתית","נוסח הצהרת העצמאות (1776) וזכות ההתנתקות מבריטניה"],
+        ["מונטסקייה","הפרדת רשויות למניעת עריצות","חוקת ארה\"ב (1787): קונגרס, נשיא ובית משפט עליון"]
+      ]],
+      ["פטריוטים מול נאמנים",["היבט","פטריוטים (Patriots)","נאמנים (Loyalists)"],[
+        ["עמדה כלפי בריטניה","תמכו במאבק ובעצמאות מלאה מבריטניה","נותרו נאמנים למלך ג'ורג' השלישי ולכתר הבריטי"],
+        ["נימוקים","זכויות טבעיות, 'אין מסים בלא ייצוג', חירות","יציבות כלכלית, הגנת האימפריה, חשש מכאוס וממלחמה"],
+        ["דוגמאות","בני החירות, וושינגטון, ג'פרסון, פרנקלין","פקידים בריטים, חלק מבעלי האחוזות והסוחרים"]
+      ]],
+      ["המשטר הישן מול ארה\"ב",["מאפיין","מונרכיה אבסולוטית באירופה","הדמוקרטיה החוקתית בארה\"ב"],[
+        ["מקור הסמכות","המלך ('בחסד האל')","ריבונות העם — האזרחים בוחרים את נציגיהם"],
+        ["חלוקת כוח","כל הסמכויות בידי המלך","הפרדת רשויות + בלמים ואיזונים + פדרציה"],
+        ["מעמד התושבים","נתינים עם זכויות יתר למעמדות","אזרחים בעלי זכויות מעוגנות בחוקה ובמגילת הזכויות (1791)"]
+      ]]
+    ].map(([title,headers,rows]) => ({title,headers,rows}));
+
+    const CHEAT_SHEET = [
+      ["1607 / 1620","וירג'יניה (מושבה אנגלית ראשונה) • מייפלאוור (פוריטנים למסצ'וסטס)"],
+      ["1756–1763","מלחמת 7 השנים → בריטניה מנצחת את צרפת אך שוקעת בחובות → שינוי מדיניות"],
+      ["1765","חוק הבולים → 'אין מסים בלא ייצוג' + הקמת בני החירות"],
+      ["1770 / 1773","טבח בוסטון (5 הרוגים) → מסיבת התה (342 ארגזים לים) → חוקי הכפייה (1774)"],
+      ["1775 / 1776","לקסינגטון וקונקורד (פרוץ המלחמה) → 4.7.1776 הצהרת העצמאות (ג'פרסון + לוק)"],
+      ["1777 / 1781 / 1783","סרטוגה (צרפת מצטרפת) → יורקטאון (כניעה בריטית) → הסכם השלום (עצמאות)"],
+      ["1787 / 1789 / 1791","חוקה (פדרציה + הפרדת רשויות) → וושינגטון נשיא 1 + מהפכה צרפתית → מגילת הזכויות"]
+    ];
+
+    // 18 Time Machine Stops: [year, label, title, loc, what, impact, enl, tip]
+    const TIME_STOPS = [
+      ["לפני 1600","לפני הנאורות","אירופה של המשטר הישן","אירופה","מלכים שולטים בשלטון אבסולוטי, אין שוויון בפני החוק ומיעוטים דתיים נרדפים.","מיליוני אירופאים חולמים על הזדמנות חדשה, חופש דת ואדמה מעבר לאוקיינוס.","חוסר חירות וביקורת — הקרקע שעליה תצמח בהמשך תנועת הנאורות.","הבינו את הרקע: מדוע אנשים עזבו את אירופה לאמריקה."],
+      ["1607","1607","ייסוד המושבה וירג'יניה","החוף המזרחי, אמריקה","קבוצת מהגרים ראשונה מאנגליה מגיעה לחוף צפון אמריקה ומייסדת את המושבה וירג'יניה.","פתיחת ההתיישבות האנגלית הקבועה בצפון אמריקה והתפתחות מושבות הדרום.","שאיפה לחיים חופשיים והזדמנות כלכלית בעולם החדש.","וירג'יניה = המושבה האנגלית הראשונה (שנת 1607)."],
+      ["1620","1620","אניית ה'מייפלאוור' והפוריטנים","מסצ'וסטס, צפון","פוריטנים הנמלטים מרדיפה דתית באנגליה מפליגים ב'מייפלאוור' וחותמים על אמנת שלטון עצמי.","ייסוד מושבות הצפון וביסוס מסורת של קהילות מאורגנות וחופש פולחן.","אמנה חברתית מוקדמת — הסכמה הדדית על חוקים משותפים.","מייפלאוור 1620 = הגירה על רקע דתי וייסוד מסצ'וסטס."],
+      ["1649","1649","הוצאתו להורג של צ'רלס הראשון","אנגליה","מלחמת אזרחים באנגליה מסתיימת בהוצאת המלך להורג וערעור זמני על המלוכה.","גלי הגירה נוספים לאמריקה והיחלשות הפיקוח הבריטי ('הזנחה מבורכת').","הוכחה שגם סמכותו של מלך אינה מוחלטת.","זכרו: טלטלות פוליטיות באנגליה דחפו מהגרים ונתנו למושבות עצמאות מעשית."],
+      ["1664","1664","כיבוש ניו אמסטרדם → ניו יורק","החוף המזרחי","אנגליה כובשת את המושבה ההולנדית ניו אמסטרדם ומשנה את שמה לניו יורק.","יצירת רצף טריטוריאלי בריטי של 13 מושבות והגברת גיוון האוכלוסייה.","סובלנות יחסית ומסחר חופשי במושבות המרכז.","ניו אמסטרדם ההולנדית הופכת לניו יורק — סמל ל'כור ההיתוך'."],
+      ["1756–1763","1756–63","מלחמת שבע השנים","צפון אמריקה ואירופה","בריטניה נלחמת בצרפת על השליטה בצפון אמריקה ומנצחת, אך נכנסת לחובות עצומים.","סילוק צרפת מצפון אמריקה, הכרזת 1763 ותחילת מדיניות המיסוי הבריטית.","כאשר איום צרפת נעלם, המושבות מרגישות פחות תלויות בבריטניה.","זוהי נקודת המפנה הכלכלית שהתחילה את הסכסוך!"],
+      ["1765","1765","חוק הבולים","13 המושבות","הפרלמנט הבריטי מטיל מס ישיר על כל עיתון, חוזה ומסמך רשמי במושבות.","התפרצות המחאה 'אין מסים בלא ייצוג', חרם צרכני והקמת ארגון 'בני החירות'.","זכות הקניין וריבונות העם — אסור למסות אזרח בלי הסכמת נציגיו.","חוק הבולים = המס הישיר הראשון שהצית התנגדות מאוחדת."],
+      ["1770","1770","טבח בוסטון","בוסטון, מסצ'וסטס","התנגשות בין מפגינים לחיילים בריטים מסתיימת בירי ובמותם של 5 מתיישבים.","העמקת הקרע הרגשי והפוליטי והפצת תעמולה אנטי-בריטית בכל המושבות.","התנגדות לנוכחות צבא כופה הפוגע בחירויות האזרח.","טבח בוסטון (1770) = 5 הרוגים, הסלמה קשה ביחסים."],
+      ["1773","1773","מסיבת התה של בוסטון","נמל בוסטון","בתגובה ל'חוק התה', פעילי בני החירות מחופשים לאינדיאנים משליכים 342 ארגזי תה לים.","בריטניה זועמת ומגיבה בענישה קולקטיבית קשה ('חוקי הכפייה').","מחאה אזרחית אקטיבית נגד מונופול וכפייה שלטונית.","מסיבת התה (1773) הובילה ישירות ל'חוקים הבלתי נסבלים' (1774)."],
+      ["1774","1774","חוקי הכפייה והקונגרס היבשתי ה-1","בוסטון ופילדלפיה","בריטניה סוגרת את נמל בוסטון ומבטלת שלטון עצמי; נציגי המושבות מתכנסים בפילדלפיה.","במקום לבודד את בוסטון, הענישה מאחדת את המושבות לחזית משותפת.","ייצוג פוליטי ואחדות להגנה על חירויות טבעיות.","הקונגרס היבשתי הראשון (1774) = לראשונה 12 מושבות מתאמות צעדים."],
+      ["1775","1775","קרבות לקסינגטון וקונקורד","מסצ'וסטס","חיילים בריטים יוצאים להחרים נשק של המיליציות האמריקאיות ונורות היריות הראשונות.","פרוץ מלחמת העצמאות האמריקאית ומינוי ג'ורג' וושינגטון למפקד הצבא.","מימוש זכות ההגנה העצמית מול שלטון כופה.","אפריל 1775 = תחילת המלחמה המזוינת."],
+      ["1776","1776","הצהרת העצמאות (4 ביולי)","פילדלפיה","הקונגרס מאשר את הצהרת העצמאות שניסח תומס ג'פרסון המכריזה על הקמת ארה\"ב.","ניתוק רשמי מבריטניה והצגת חזון דמוקרטי אוניברסלי לעולם כולו.","שיא הנאורות: זכויות טבעיות (חיים, חירות, אושר) ואמנה חברתית של ג'ון לוק.","תאריך חובה: 4.7.1776 — מנסח: תומס ג'פרסון."],
+      ["1777","1777","קרב סרטוגה","מדינת ניו יורק","הצבא האמריקאי מביס כוח בריטי גדול ומכריע אותו.","נקודת מפנה: צרפת משתכנעת שהאמריקאים יכולים לנצח ומצטרפת למלחמה לצדם.","ברית בינלאומית המחזקת את המאבק לעצמאות.","סרטוגה (1777) = נקודת המפנה שהביאה את הסיוע הצרפתי!"],
+      ["1781","1781","קרב יורקטאון","וירג'יניה","כוחות וושינגטון והצי הצרפתי מכתרים את הצבא הבריטי המרכזי ומאלצים אותו להיכנע.","הכרעה צבאית של המלחמה וסיום הקרבות המרכזיים.","ניצחון צבא אזרחים הנלחם על חירותו מול אימפריה.","יורקטאון (1781) = הניצחון הצבאי המכריע של ארה\"ב."],
+      ["1783","1783","הסכם השלום (פריז / ורסאי)","צרפת","נציגי בריטניה וארה\"ב חותמים על הסכם שלום רשמי המסיים את המלחמה.","בריטניה מכירה רשמית בעצמאות 13 המושבות כארצות הברית של אמריקה.","הכרה בינלאומית בריבונות המדינה הדמוקרטית החדשה.","1783 = סיום רשמי של המלחמה והכרה בעצמאות."],
+      ["1787","1787","ועידת פילדלפיה והחוקה","פילדלפיה","האבות המייסדים כותבים את החוקה האמריקאית המגדירה משטר פדרלי-דמוקרטי.","הקמת שלטון מרכזי יציב לצד סמכויות למדינות, עם 3 רשויות נפרדות.","יישום מלא של מונטסקייה: הפרדת רשויות ושיטת בלמים ואיזונים.","החוקה (1787) = הפרדת רשויות (מחוקקת, מבצעת, שופטת) + פדרציה."],
+      ["1789","1789","וושינגטון נשיא ראשון והמהפכה הצרפתית","ניו יורק ופריז","באפריל מושבע וושינגטון לנשיא הראשון; ביולי פורצת המהפכה הצרפתית בהשראת אמריקה.","המודל האמריקאי יוצא לפועל ומצית גל של מהפכות דמוקרטיות בעולם.","הפצת רעיונות הנאורות והחירות מאמריקה לאירופה.","שימו לב לסדר ב-1789: אפריל וושינגטון → יולי המהפכה הצרפתית."],
+      ["1791","1791","מגילת הזכויות (10 התיקונים)","ארצות הברית","מתווספים לחוקה עשרת התיקונים הראשונים המגינים על חופש הביטוי, הדת והמשפט ההוגן.","עיגון חוקתי קבוע של זכויות הפרט מפני כוחו של השלטון הפדרלי.","שילוב רעיונות לוק והנאורות כהגנה משפטית מחייבת.","מגילת הזכויות (1791) = 10 התיקונים הראשונים לחוקה."]
+    ].map(([year,label,title,loc,what,impact,enl,tip]) => ({year,label,title,loc,what,impact,enl,tip}));
+
+    const DIAL_CLUES = [
+      ["מהגרים אנגלים מקימים את המושבה הקבועה הראשונה — וירג'יניה.","1607",["1607","1620","1664","1765"],"וירג'יניה נוסדה בשנת 1607."],
+      ["הפוריטנים מגיעים באנייה 'מייפלאוור' למסצ'וסטס בחיפוש אחר חופש דת.","1620",["1607","1620","1649","1770"],"אניית המייפלאוור הגיעה בשנת 1620."],
+      ["אנגליה כובשת את ניו אמסטרדם מההולנדים ומשנה את שמה לניו יורק.","1664",["1620","1649","1664","1756–63"],"כיבוש ניו אמסטרדם התרחש בשנת 1664."],
+      ["מלחמה גדולה נגד צרפת מותירה את בריטניה בחובות כבדים ומשנה את יחסה למושבות.","1756–63",["1664","1756–63","1770","1777"],"מלחמת שבע השנים נערכה בשנים 1756–1763."],
+      ["הפרלמנט מטיל מס ישיר על מסמכים ועיתונים ומצית את הסיסמה 'אין מסים בלא ייצוג'.","1765",["1756–63","1765","1773","1776"],"חוק הבולים נחקק בשנת 1765."],
+      ["חיילים בריטים יורים לעבר מפגינים בבוסטון והורגים חמישה מתיישבים.","1770",["1765","1770","1773","1775"],"טבח בוסטון אירע בשנת 1770."],
+      ["פעילי בני החירות מחופשים לאינדיאנים משליכים 342 ארגזי תה לים.","1773",["1770","1773","1774","1776"],"מסיבת התה של בוסטון התרחשה בדצמבר 1773."],
+      ["נציגי המושבות מתכנסים לקונגרס היבשתי הראשון בתגובה לחוקי הכפייה.","1774",["1773","1774","1776","1787"],"חוקי הכפייה והקונגרס היבשתי הראשון התרחשו בשנת 1774."],
+      ["תומס ג'פרסון מנסח את הצהרת העצמאות ב-4 ביולי.","1776",["1774","1775","1776","1783"],"הצהרת העצמאות אושרה ב-4 ביולי 1776."],
+      ["ניצחון אמריקאי מכריע משכנע את צרפת להצטרף למלחמה לצד ארה\"ב.","1777",["1775","1777","1781","1783"],"קרב סרטוגה התרחש בשנת 1777."],
+      ["בריטניה חותמת על הסכם השלום ומכירה רשמית בעצמאות ארה\"ב.","1783",["1777","1781","1783","1787"],"הסכם השלום (פריז/ורסאי) נחתם בשנת 1783."],
+      ["ועידת פילדלפיה מנסחת את החוקה האמריקאית המבוססת על הפרדת רשויות.","1787",["1783","1787","1789","1791"],"החוקה האמריקאית נוסחה בשנת 1787."]
+    ].map(([clue,year,opts,exp],i) => ({id:`dc-${i}`,clue,year,opts,exp}));
+
+    // 4 Sequence Chains — NO YEARS IN TEXT! Years revealed ONLY after clicking Check!
+    const CHAINS = [
+      [1,"התיישבות","1607–1664",[
+        ["ייסוד המושבה האנגלית הראשונה וירג'יניה","1607",0],
+        ["הגעת הפוריטנים באנייה 'מייפלאוור' למסצ'וסטס","1620",1],
+        ["הוצאתו להורג של המלך צ'רלס הראשון באנגליה","1649",2],
+        ["כיבוש ניו אמסטרדם ושינוי שמה לניו יורק","1664",3]
+      ]],
+      [2,"הסלמה","1756–1775",[
+        ["מלחמת שבע השנים וסילוק צרפת מצפון אמריקה","1756–1763",0],
+        ["חקיקת חוק הבולים ומחאת 'אין מסים בלא ייצוג'","1765",1],
+        ["טבח בוסטון ומסיבת התה בנמל בוסטון","1770–1773",2],
+        ["חוקי הכפייה ופרוץ קרבות לקסינגטון וקונקורד","1774–1775",3]
+      ]],
+      [3,"עצמאות","1774–1783",[
+        ["כינוס הקונגרס היבשתי הראשון בפילדלפיה","1774",0],
+        ["חתימה על הצהרת העצמאות בניסוח תומס ג'פרסון","1776",1],
+        ["המפנה במלחמה בקרב סרטוגה והצטרפות צרפת","1777",2],
+        ["הניצחון ביורקטאון והסכם השלום המכיר בעצמאות","1781–1783",3]
+      ]],
+      [4,"דמוקרטיה","1787–1791",[
+        ["כינוס ועידת פילדלפיה וחקיקת חוקת ארצות הברית","1787",0],
+        ["השבעת ג'ורג' וושינגטון לנשיא הראשון של ארצות הברית","אפריל 1789",1],
+        ["פרוץ המהפכה הצרפתית בהשפעת המהפכה האמריקאית","יולי 1789",2],
+        ["הוספת עשרת התיקונים הראשונים ('מגילת הזכויות') לחוקה","1791",3]
+      ]]
+    ].map(([num,short,range,items]) => ({num,short,range,items:items.map(([text,year,order],i)=>({id:`c${num}_${i}`,text,year,order}))}));
+
+    const CAUSE_EFFECT = [
+      ["ce1","חובות כבדים של בריטניה לאחר מלחמת שבע השנים","הטלת חוק הבולים ומסים ישירים","מחאה חריפה וחרם צרכני תחת הסיסמה 'אין מסים בלא ייצוג'"],
+      ["ce2","חוק התה המעניק מונופול לחברת הודו המזרחית","מסיבת התה של בוסטון","ענישה בריטית באמצעות 'חוקי הכפייה' וסגירת נמל בוסטון"],
+      ["ce3","הטלת חוקי הכפייה ופגיעה בשלטון העצמי במסצ'וסטס","כינוס הקונגרס היבשתי הראשון","איחוד המושבות והקמת חזית משותפת מול בריטניה"],
+      ["ce4","הניצחון האמריקאי המפתיע בקרב סרטוגה","חתימת ברית צבאית עם צרפת","סיוע צבאי וכספי מכריע שהוביל לניצחון ביורקטאון"],
+      ["ce5","השפעת הוגי הנאורות (לוק ומונטסקייה) והצורך ביציבות","כינון החוקה האמריקאית ומגילת הזכויות","הקמת דמוקרטיה פדרלית עם הפרדת רשויות ובלמים ואיזונים"]
+    ].map(([id,cause,event,effect]) => ({id,cause,event,effect}));
+
+    const CHECKS_LAB = [
+      ["הקונגרס (הרשות המחוקקת) מחוקק חוק שהנשיא מתנגד לו בחריפות.",["הנשיא מטיל וטו על החוק","בית המשפט מפזר את הקונגרס","המדינות מכריזות על מלחמה"],0,"זכות הווטו מאפשרת לרשות המבצעת לבלום חוקים של הרשות המחוקקת (והקונגרס יכול לעקוף וטו ברוב מיוחד)."],
+      ["הנשיא חותם על צו הפוגע בחופש הביטוי בניגוד לתיקון הראשון בחוקה.",["הקונגרס מבטל את החוקה","בית המשפט העליון פוסל את הצו כלא חוקתי","הנשיא מפטר את השופטים"],1,"ביקורת שיפוטית של הרשות השופטת מונעת מהנשיא ומהקונגרס להפר את החוקה."],
+      ["הנשיא מעוניין למנות שופט חדש לבית המשפט העליון ולחתום על הסכם בינלאומי.",["הסנאט מאשר או דוחה את המינוי וההסכם","בית המשפט בוחר נשיא חדש","אין צורך באישור של אף גוף"],0,"חובת אישור הסנאט מונעת מהנשיא להשתלט לבדו על מערכת המשפט ועל מדיניות החוץ."],
+      ["הנשיא מפר את החוק בצורה חמורה ומנצל את כוחו לרעה.",["הקונגרס מנהל הליך הדחה נגד הנשיא","הצבא תופס את השלטון","אין דרך חוקית לעצור נשיא"],0,"הליך ההדחה מבטיח שגם ראש הרשות המבצעת כפוף לחוק ולפיקוח נציגי העם."],
+      ["הממשל הפדרלי רוצה להכריז מלחמה על מדינה אחרת.",["הנשיא מכריז מלחמה לבד ללא אישור","רק הקונגרס מוסמך להכריז מלחמה רשמית","בית המשפט מפקד על הצבא"],1,"פיצול הסמכויות בין מפקד הצבא (נשיא) לבין הסמכות להכריז מלחמה ולממן אותה (קונגרס) מונע יציאה פזיזה למלחמה."]
+    ].map(([sit,opts,ans,exp],id) => ({id,sit,opts,ans,exp}));
+
+    const PRIMARY_SOURCES = [
+      {
+        title:"הצהרת העצמאות האמריקאית (4 ביולי 1776)", author:"נוסחה בידי תומס ג'פרסון",
+        segments:[
+          {t:"אנו סבורים כי אמיתות אלה מובנות מאליהן: ש"},
+          {t:"כל בני האדם נבראו שווים", note:"עיקרון השוויון של הנאורות — שלילת הזכויות העודפות של האצולה והמלך."},
+          {t:", וכי בוראם העניק להם "},
+          {t:"זכויות שאינן ניתנות לשלילה, ובהן החיים, החירות והרדיפה אחר האושר", note:"יישום ישיר של תורת 'הזכויות הטבעיות' של ג'ון לוק (שהחליף 'קניין' ב'רדיפה אחר האושר')."},
+          {t:". כדי להבטיח זכויות אלה מוקמות ממשלות המקבלות את סמכותן "},
+          {t:"מהסכמת הנשלטים", note:"רעיון האמנה החברתית וריבונות העם — השלטון משרת את האזרחים ולא להפך."},
+          {t:". בכל עת שצורת ממשל פוגעת במטרות אלה, "},
+          {t:"זכותו של העם לשנותה או לבטלה", note:"הצדקה עקרונית למהפכה ולהתנתקות מבריטניה כאשר השליט מפר את האמנה."}
+        ]
+      },
+      {
+        title:"עמנואל קאנט — 'מהי נאורות?' (1784)", author:"הוגה הנאורות המרכזי (מהמחברת)",
+        segments:[
+          {t:"הנאורות היא "},
+          {t:"יציאת האדם מחוסר בגרותו", note:"קריאה לאדם להפסיק להישען בעיוורון על סמכות של מלכים או אנשי דת."},
+          {t:" שהוא עצמו אשם בה. חוסר בגרות הוא חוסר היכולת להשתמש "},
+          {t:"בשכלך שלך ללא הדרכת הזולת", note:"התבונה האישית והחשיבה הביקורתית הן המפתח לחירות."},
+          {t:". "},
+          {t:"העז לדעת! (Sapere Aude)", note:"סיסמת הנאורות: יש צורך באומץ כדי לשאול שאלות ולבחון את המציאות לבד."}
+        ]
+      },
+      {
+        title:"החלטות קונגרס חוק הבולים (1765)", author:"נציגי 9 מושבות בניו יורק",
+        segments:[
+          {t:"אין זה מן הראוי "},
+          {t:"להטיל כל מס על מתיישבים אלה אלא בהסכמתם", note:"הבסיס לסיסמה המפורסמת 'אין מסים בלא ייצוג'."},
+          {t:" הניתנת באופן אישי או באמצעות נציגיהם. מאחר שאין לתושבי המושבות "},
+          {t:"נציגות בפרלמנט של בריטניה הגדולה", note:"המושבות היו רחוקות מלונדון ולא שלחו חברי פרלמנט, ולכן שללו את סמכותו למסות אותן."},
+          {t:", רק האספות המקומיות במושבות רשאיות להטיל עליהם מסים."}
+        ]
+      }
+    ];
+
+    const FLASHCARDS = [
+      ["u1","מהי תנועת הנאורות?","תנועה אינטלקטואלית במאה ה-18 ששמה במרכז את התבונה, המדע, החירות והביקורת על שלטון אבסולוטי."],
+      ["u1","מהי סיסמת הנאורות של עמנואל קאנט?","'העז לדעת' (Sapere Aude) — קריאה להשתמש בשכלך באופן עצמאי ללא תלות עיוורת בסמכות."],
+      ["u1","מהן הזכויות הטבעיות לפי ג'ון לוק?","זכויות שכל אדם נולד איתן ואין לשלול אותן: הזכות לחיים, לחירות ולקניין."],
+      ["u1","מהי האמנה החברתית?","הסכם רעיוני שבו האזרחים מפקידים כוח בידי השלטון כדי שיגן על זכויותיהם — ואם יפר זאת, מותר להחליפו."],
+      ["u1","מהו עקרון הפרדת הרשויות של מונטסקייה?","חלוקת השלטון למחוקקת, מבצעת ושופטת המפקחות זו על זו כדי למנוע עריצות."],
+      ["u1","מהי ריבונות העם?","העיקרון שמקור הסמכות של השלטון הוא באזרחים הבוחרים בו, ולא בזכות אלוהית של מלך."],
+      ["u1","מה ההבדל בין נתין לאזרח?","נתין כפוף למלך ללא זכויות פוליטיות שוות; אזרח הוא שותף בעל זכויות וחובות השווה בפני החוק."],
+      ["u1","כיצד השפיעה הנאורות על אמריקה?","המהפכה האמריקאית הייתה היישום הפוליטי הראשון בעולם של רעיונות הנאורות במדינה שלמה."],
+      ["u2","איזו מושבה אנגלית נוסדה ראשונה ומתי?","וירג'יניה בשנת 1607."],
+      ["u2","מהי אניית ה'מייפלאוור' (1620)?","האנייה שהביאה פוריטנים אנגלים למסצ'וסטס בחיפוש אחר חופש דת; עליה נחתמה אמנת שלטון עצמי."],
+      ["u2","מנו 3 סיבות להגירה מאירופה לאמריקה","רדיפות דתיות, מצוקה כלכלית ושאיפה לאדמה, ובריחה מרדיפה או חוסר יציבות פוליטית."],
+      ["u2","מה קרה לניו אמסטרדם בשנת 1664?","האנגלים כבשו אותה מההולנדים ושינו את שמה לניו יורק."],
+      ["u2","מה אפיין את מושבות הצפון?","מסחר ימי, דיג, חוות קטנות, עיירות צפופות וקהילות פוריטניות."],
+      ["u2","מה אפיין את מושבות הדרום?","מטעי טבק וכותנה רחבי ידיים ושימוש נרחב בעבדים מאפריקה."],
+      ["u2","מהו 'כור היתוך' (Melting Pot)?","תהליך שבו מהגרים ממדינות, דתות ותרבויות שונות מתמזגים בהדרגה לזהות אמריקאית אחת."],
+      ["u2","מה היה יחס המתיישבים לאינדיאנים?","תחילה שיתוף פעולה ומסחר מקומי, אך בהמשך דחיקה, נישול מאדמות ומלחמות."],
+      ["u2","מהי מדיניות 'הזנחה מבורכת'?","המדיניות הבריטית לפני 1763 שאפשרה למושבות לנהל שלטון עצמי כמעט ללא התערבות ומיסוי."],
+      ["u3","מה היו תוצאות מלחמת שבע השנים (1756–1763)?","בריטניה ניצחה וסילקה את צרפת מצפון אמריקה, אך שקעה בחובות כבדים והחלה למסות את המושבות."],
+      ["u3","מה קבעה הכרזת 1763?","אסרה על המתיישבים להתיישב ממערב להרי האפלצ'ים כדי למנוע מלחמות יקרות עם האינדיאנים."],
+      ["u3","מהו חוק הבולים (1765)?","מס ישיר שהטיל הפרלמנט הבריטי על כל עיתון, חוזה, מסמך רשמי וקלפי משחק במושבות."],
+      ["u3","מה משמעות 'אין מסים בלא ייצוג'?","הטענה שלפרלמנט בלונדון אין סמכות למסות את המתיישבים כל עוד אין להם נציגים נבחרים בו."],
+      ["u3","מי היו 'בני החירות'?","ארגון מחאה מחתרתי במושבות שהוביל חרמות צרכניים, הפגנות ואת מסיבת התה של בוסטון."],
+      ["u3","מה אירע בטבח בוסטון (1770)?","חיילים בריטים ירו לעבר מפגינים בבוסטון והרגו חמישה מתיישבים."],
+      ["u3","מהי מסיבת התה של בוסטון (1773)?","מחאה על חוק התה: פעילי בני החירות התחפשו לאינדיאנים והשליכו 342 ארגזי תה לים."],
+      ["u3","מהם חוקי הכפייה / החוקים הבלתי נסבלים (1774)?","חוקי ענישה בריטיים על בוסטון: סגירת הנמל, ביטול השלטון העצמי והלנת חיילים בבתים."],
+      ["u3","מהו הקונגרס היבשתי הראשון (1774)?","אספת נציגי המושבות בפילדלפיה לתיאום המאבק המשותף והחרם נגד בריטניה."],
+      ["u3","היכן פרצו הקרבות הראשונים במלחמה (1775)?","בלקסינגטון וקונקורד שבמסצ'וסטס באפריל 1775."],
+      ["u4","מי ניסח את הצהרת העצמאות ומתי אושרה?","תומס ג'פרסון ניסח אותה; היא אושרה ב-4 ביולי 1776."],
+      ["u4","מי היה ג'ורג' וושינגטון?","המפקד העליון של הצבא הקונטיננטלי במלחמת העצמאות והנשיא הראשון של ארה\"ב (1789)."],
+      ["u4","מדוע קרב סרטוגה (1777) הוא נקודת מפנה?","הניצחון האמריקאי שכנע את צרפת לחתום על ברית צבאית ולהצטרף למלחמה נגד בריטניה."],
+      ["u4","מה חשיבות קרב יורקטאון (1781)?","הקרב המכריע שבו נכנע הצבא הבריטי לכוחות וושינגטון והצי הצרפתי."],
+      ["u4","מה נקבע בהסכם השלום (1783)?","בריטניה הכירה רשמית בעצמאות ארצות הברית ובגבולותיה."],
+      ["u4","מהי פדרציה בארצות הברית?","ברית בין מדינות שבה לכל מדינה יש חוקים מקומיים, ולממשל הפדרלי המרכזי סמכויות בביטחון, חוץ ומטבע."],
+      ["u4","מהן שלוש הרשויות בחוקה האמריקאית (1787)?","מחוקקת (הקונגרס), מבצעת (הנשיא) ושופטת (בית המשפט העליון)."],
+      ["u4","מהי שיטת הבלמים והאיזונים?","מנגנון שבו לכל רשות יש כלים לפקח ולבלום את האחרות (כגון וטו נשיאותי, ביקורת שיפוטית ואישור הסנאט)."],
+      ["u4","מהי מגילת הזכויות (1791)?","עשרת התיקונים הראשונים לחוקה המבטיחים חירויות יסוד: חופש ביטוי, דת, עיתונות ומשפט הוגן."]
+    ].map(([unit,front,back],i) => ({id:`fc${i+1}`,unit,front,back}));
+
+    const QUIZ_BANK = [
+      ["u1","מהו העיקרון המרכזי ביותר של תנועת הנאורות במאה ה-18?",["ציות מוחלט למלך ולכנסייה","העמדת התבונה האנושית והחשיבה הביקורתית במרכז","ביטול המסחר הבינלאומי","הקמת אימפריות קולוניאליות חדשות"],1,"הנאורות קראה לאדם להשתמש בתבונה ובמדע כדי לבחון את העולם ולשפר את החברה."],
+      ["u1","איזו סיסמה מזוהה עם הפילוסוף עמנואל קאנט?",["אין מסים בלא ייצוג","המדינה זה אני","העז לדעת (Sapere Aude)","חופש או מוות"],2,"קאנט הגדיר את הנאורות כ'יציאת האדם מחוסר בגרותו' באמצעות האומץ להשתמש בשכל."],
+      ["u1","מהן שלוש הזכויות הטבעיות שניסח ג'ון לוק?",["חיים, חירות וקניין","עבודה, פנאי ותחבורה","עושר, כבוד וכוח","דת, לאום וצבא"],0,"ג'ון לוק טען שכל אדם נולד עם זכות טבעית לחיים, חירות וקניין."],
+      ["u1","מה טוען עקרון האמנה החברתית של ג'ון לוק?",["המלך מקבל כוח ישירות מאלוהים","האזרחים מפקידים כוח בשלטון כדי שיגן על זכויותיהם, ורשאים להחליפו אם יפר זאת","הפרלמנט רשאי לבטל את כל זכויות הפרט","אין צורך בממשלה כלל"],1,"לפי האמנה החברתית, סמכות השלטון נובעת מהסכמת הנשלטים."],
+      ["u1","מי מבין ההוגים פיתח את עקרון הפרדת הרשויות למניעת עריצות?",["מונטסקייה","צ'רלס הראשון","תומס ג'פרסון","ג'ורג' השלישי"],0,"מונטסקייה הציע להפריד בין מחוקקת, מבצעת ושופטת כדי שאף גורם לא ירכז כוח מוחלט."],
+      ["u1","כיצד התבטאה ההשפעה של רעיונות הנאורות על המהפכה האמריקאית?",["המתיישבים הקימו מלוכה אבסולוטית","הצהרת העצמאות והחוקה יישמו לראשונה זכויות טבעיות והפרדת רשויות","המושבות אסרו על פתיחת אוניברסיטאות","המתיישבים ביטלו את הבחירות"],1,"ארצות הברית הייתה המדינה המודרנית הראשונה שיישמה הלכה למעשה את עקרונות הנאורות."],
+      ["u2","איזו מושבה אנגלית הוקמה ראשונה בצפון אמריקה בשנת 1607?",["מסצ'וסטס","וירג'יניה","ניו יורק","פנסילבניה"],1,"וירג'יניה הייתה המושבה האנגלית הקבועה הראשונה (1607)."],
+      ["u2","מדוע הפליגו הפוריטנים באניית ה'מייפלאוור' בשנת 1620?",["כדי לחפש זהב בפרו","כדי להימלט מרדיפות דתיות באנגליה ולזכות בחופש פולחן","כדי להילחם נגד ספרד","כי המלך ציווה עליהם ליישב את קנדה"],1,"הפוריטנים ביקשו חופש דת והקימו קהילות מאורגנות במסצ'וסטס."],
+      ["u2","מה אפיין בעיקר את הכלכלה של מושבות הדרום?",["בניית ספינות ודיג בלבד","מפעלי תעשייה כבדה","מטעי טבק וכותנה רחבי ידיים שהתבססו על עבודת עבדים","מסחר בפרוות בלבד"],2,"האקלים החם בדרום הוביל להקמת אחוזות ומטעים גדולים עם עבודת עבדים."],
+      ["u2","איזו עיר נקראה במקור 'ניו אמסטרדם' לפני שנכבשה בידי האנגלים ב-1664?",["בוסטון","פילדלפיה","ניו יורק","וושינגטון"],2,"האנגלים כבשו את ניו אמסטרדם מההולנדים ושינו את שמה לניו יורק."],
+      ["u2","מה משמעות המושג 'כור היתוך' בהקשר של ההתיישבות באמריקה?",["מפעל להפקת ברזל","מיזוג של מהגרים מארצות, דתות ותרבויות שונות לזהות אמריקאית משותפת","ברית צבאית בין אנגליה לצרפת","חלוקת אמריקה בין אינדיאנים לאנגלים"],1,"המהגרים המגוונים יצרו בהדרגה תרבות וזהות חדשה ומשותפת."],
+      ["u2","כיצד הושפעו הילידים האינדיאנים מהתפשטות ההתיישבות האירופית?",["קיבלו ייצוג מלא בפרלמנט הבריטי","נדחקו בהדרגה מאדמותיהם, נפגעו ממחלות ומעימותים מזוינים","כבשו את לונדון","לא היה כל מגע בינם לבין האירופים"],1,"התרחבות המושבות הובילה לנישול אדמות ולעימותים קשים עם השבטים המקומיים."],
+      ["u2","מה הייתה משמעות המדיניות הבריטית שכונתה 'הזנחה מבורכת' לפני 1763?",["הזנחה של הצבא הבריטי באירופה","מתן חופש פעולה ושלטון עצמי רחב למושבות עם מעט התערבות מלונדון","איסור מוחלט על מסחר במושבות","סגירת כל בתי הספר באמריקה"],1,"במשך עשרות שנים נהנו המושבות מאוטונומיה מעשית, ולכן השינוי אחרי 1763 עורר זעם רב."],
+      ["u3","מדוע החלה בריטניה להטיל מסים חדשים על המושבות לאחר 1763?",["כדי לממן מלחמה עתידית בסין","כדי לכסות את החובות הכבדים שנוצרו במלחמת שבע השנים","כדי לבנות את פסל החירות","לבקשת המתיישבים עצמם"],1,"מלחמת שבע השנים (1756–1763) הסתיימה בניצחון בריטי אך רוקנה את האוצר הבריטי."],
+      ["u3","מה אסרה 'הכרזת 1763' של המלך הבריטי?",["מסחר בתה","התיישבות של מתיישבים ממערב להרי האפלצ'ים","הדפסת עיתונים בבוסטון","הפלגה לאירופה"],1,"בריטניה ביקשה למנוע עימותים יקרים עם האינדיאנים ממערב לאפלצ'ים."],
+      ["u3","על מה הטיל 'חוק הבולים' (1765) מס ישיר?",["רק על ייבוא סוכר","על כל מסמך רשמי, חוזה, עיתון ואף קלפי משחק","על בתים פרטיים בלבד","על אוניות מלחמה"],1,"חוק הבולים פגע בכל שכבות האוכלוסייה ועורר התנגדות רחבה."],
+      ["u3","מהי הטענה המרכזית בסיסמה 'אין מסים בלא ייצוג'?",["המתיישבים מסרבים לשלם מסים מכל סוג שהוא","לפרלמנט בלונדון אין זכות למסות את המתיישבים כיוון שאין להם נציגים בו","רק המלך רשאי לגבות מסים","מסים ישולמו רק בתה"],1,"המתיישבים דרשו שרק גוף שבו יש להם נציגים נבחרים יוכל להטיל עליהם מסים."],
+      ["u3","מה קרה באירוע 'טבח בוסטון' בשנת 1770?",["פעילי בני החירות הטביעו אוניית מלחמה","חיילים בריטים פתחו באש על מפגינים והרגו חמישה מתיישבים","צרפת פלשה לבוסטון","נסגר הקונגרס היבשתי"],1,"הירי בבוסטון הפך לסמל לעריצות הבריטית והעמיק את הקרע."],
+      ["u3","מדוע התרחשה 'מסיבת התה של בוסטון' בדצמבר 1773?",["כחגיגה לסיום המלחמה","במחאה על חוק התה שהעניק מונופול לחברת הודו המזרחית הבריטית","במחאה על חוקת ארצות הברית","כדי לחגוג את בחירת וושינגטון"],1,"פעילי בני החירות השליכו 342 ארגזי תה לים במחאה על המיסוי והמונופול."],
+      ["u3","כיצד הגיבה בריטניה למסיבת התה של בוסטון?",["ביטלה מיד את כל המסים","העניקה למושבות עצמאות","חוקקה את 'חוקי הכפייה' וסגרה את נמל בוסטון","העבירה את הבירה לבוסטון"],2,"חוקי הכפייה (1774) נועדו לשבור את מסצ'וסטס, אך בפועל איחדו את המושבות."],
+      ["u3","מה הייתה התוצאה המיידית של כינוס הקונגרס היבשתי הראשון (1774)?",["חתימה על הסכם פריז","איחוד ותיאום מאבק משותף של נציגי המושבות מול בריטניה","מינוי מלך אמריקאי","ביטול החוקה"],1,"הקונגרס בפילדלפיה יצר לראשונה הנהגה משותפת למושבות."],
+      ["u3","היכן התרחשו הקרבות הראשונים של מלחמת העצמאות האמריקאית באפריל 1775?",["סרטוגה ויורקטאון","לקסינגטון וקונקורד","ניו יורק ופילדלפיה","וירג'יניה וג'ורג'יה"],1,"העימותים בלקסינגטון וקונקורד שבמסצ'וסטס פתחו את המלחמה המזוינת."],
+      ["u4","מי היה המנסח העיקרי של הצהרת העצמאות האמריקאית (4.7.1776)?",["ג'ורג' וושינגטון","תומס ג'פרסון","מונטסקייה","ג'ורג' השלישי"],1,"תומס ג'פרסון כתב את טיוטת ההכרזה בהשראת רעיונות הנאורות."],
+      ["u4","אילו זכויות טבעיות מופיעות בהצהרת העצמאות האמריקאית?",["חיים, חירות והרדיפה אחר האושר","עושר, כוח ושלטון","ביטחון, מסחר וחקלאות","חינוך, בריאות ודיור"],0,"ג'פרסון אימץ את רעיונות ג'ון לוק וניסח: חיים, חירות והרדיפה אחר האושר."],
+      ["u4","מדוע נחשב קרב סרטוגה (1777) לנקודת מפנה במלחמה?",["בו נכנעו כל הבריטים והמלחמה נגמרה","הוא שכנע את צרפת להצטרף למלחמה לצד האמריקאים","בו נחתמה החוקה","הוא התרחש בלונדון"],1,"הסיוע הצבאי, הימי והכספי של צרפת לאחר סרטוגה הכריע את הכף."],
+      ["u4","באיזה קרב בשנת 1781 נכנע הצבא הבריטי המרכזי?",["קרב לקסינגטון","קרב בוסטון","קרב יורקטאון","קרב פריז"],2,"הכיתור המשותף של וושינגטון והצי הצרפתי ביורקטאון הביא לכניעה הבריטית."],
+      ["u4","מה נקבע בהסכם השלום בשנת 1783?",["הקמת פדרציה עם בריטניה","הכרה רשמית של בריטניה בעצמאות ארצות הברית","החזרת ניו יורק להולנד","איסור על קיום בחירות"],1,"הסכם פריז/ורסאי (1783) סיים רשמית את המלחמה."],
+      ["u4","מהי משמעות המבנה הפדרלי שנקבע בחוקה האמריקאית (1787)?",["ביטול כל המדינות והקמת שלטון ריכוזי בלבד","חלוקת סמכויות בין ממשל פדרלי מרכזי לבין המדינות השונות","שלטון צבאי קבוע","איחוד עם צרפת"],1,"בפדרציה יש ממשל מרכזי לענייני חוץ וביטחון, ולכל מדינה אוטונומיה פנימית."],
+      ["u4","מה מטרת שיטת ה'בלמים והאיזונים' בחוקה האמריקאית?",["להאיץ חקיקה ללא פיקוח","לאפשר לכל רשות לפקח על הרשויות האחרות ולמנוע ריכוז כוח ועריצות","להעניק את כל הסמכויות לבית המשפט","לבטל את מוסד הנשיאות"],1,"כל רשות מאזנת את חברותיה (וטו, אישור הסנאט, ביקורת שיפוטית)."],
+      ["u4","מה הוסף לחוקה בשנת 1791 כדי להגן על חירויות הפרט?",["חוק הבולים","מגילת הזכויות (עשרת התיקונים הראשונים)","הכרזת 1763","אמנת המייפלאוור"],1,"מגילת הזכויות עיגנה חופש ביטוי, דת, עיתונות ומשפט הוגן."]
+    ].map(([unit,q,opts,ans,exp],i) => ({id:`q${i+1}`,unit,q,opts,ans,exp}));
+
+    const OPEN_QS = [
+      ["oq1","הסבר כיצד רעיונות תנועת הנאורות (לוק, מונטסקייה וקאנט) באים לידי ביטוי בהצהרת העצמאות ובחוקה האמריקאית.",[
+        "הזכרתי את הזכויות הטבעיות של ג'ון לוק (חיים, חירות ורדיפה אחר האושר) ואת האמנה החברתית בהצהרת העצמאות (1776).",
+        "הסברתי את הפרדת הרשויות של מונטסקייה (מחוקקת, מבצעת, שופטת) ואת שיטת הבלמים והאיזונים בחוקה (1787).",
+        "קישרתי לביקורת ולתבונה של הנאורות (קאנט) וליישום הראשון של דמוקרטיה חוקתית מודרנית."
+      ]],
+      ["oq2","תאר את הגורמים לפרוץ הסכסוך בין 13 המושבות לבריטניה לאחר 1763 ואת שרשרת ההסלמה עד פרוץ המלחמה.",[
+        "הזכרתי את החובות של בריטניה אחרי מלחמת שבע השנים (1756–1763) ואת שינוי המדיניות (סיום 'ההזנחה המבורכת').",
+        "פירטתי את חוק הבולים (1765) ואת הסיסמה 'אין מסים בלא ייצוג'.",
+        "תיארתי את רצף ההסלמה: טבח בוסטון (1770) → מסיבת התה (1773) → חוקי הכפייה והקונגרס (1774) → לקסינגטון וקונקורד (1775)."
+      ]],
+      ["oq3","השווה בין מושבות הצפון למושבות הדרום והסבר מהו מושג 'כור ההיתוך' בחברה האמריקאית.",[
+        "ציינתי שבצפון הכלכלה התבססה על מסחר, דיג וחוות קטנות וקהילות דתיות (פוריטנים).",
+        "ציינתי שבדרום הכלכלה התבססה על מטעי טבק וכותנה רחבי ידיים ועל עבודת עבדים מאפריקה.",
+        "הסברתי ש'כור היתוך' מתאר מיזוג של מהגרים מארצות ותרבויות שונות לזהות אמריקאית אחת."
+      ]],
+      ["oq4","מדוע המהפכה האמריקאית נחשבת לאירוע בעל חשיבות עולמית ולא רק מקומית?",[
+        "ציינתי שלראשונה קמה רפובליקה דמוקרטית-פדרלית עם חוקה כתובה ומגילת זכויות (1791).",
+        "הזכרתי את ההשפעה הישירה על פרוץ המהפכה הצרפתית (יולי 1789) ועל מאבקי חירות בעולם.",
+        "ציינתי שהיא הוכיחה שרעיונות הנאורות ניתנים ליישום מעשי במדינה שלמה."
+      ]]
+    ].map(([id,q,rubric]) => ({id,q,rubric}));
+
+    const GLOSSARY = [
+      ["תנועת הנאורות","נאורות","תנועה אינטלקטואלית במאה ה-18 ששמה במרכז את התבונה, המדע, החירות והביקורת על שלטון אבסולוטי."],
+      ["זכויות טבעיות","נאורות","עיקרון של ג'ון לוק: לכל אדם מלידה זכות לחיים, לחירות ולקניין (ובהצהרת העצמאות: רדיפה אחר האושר)."],
+      ["אמנה חברתית","נאורות","הסכם רעיוני שבו האזרחים מפקידים סמכות בשלטון כדי שיגן על זכויותיהם, ורשאים להחליפו אם יפר זאת."],
+      ["הפרדת רשויות","נאורות","עיקרון של מונטסקייה המחלק את השלטון למחוקקת, מבצעת ושופטת כדי למנוע ריכוז כוח ועריצות."],
+      ["13 המושבות","התיישבות","המושבות האנגליות שהוקמו בחוף המזרחי של צפון אמריקה (מווירג'יניה ב-1607) והקימו את ארה\"ב."],
+      ["אניית ה'מייפלאוור' (1620)","התיישבות","האנייה שהביאה פוריטנים אנגלים למסצ'וסטס בחיפוש אחר חופש דת וייסדה אמנת שלטון עצמי."],
+      ["כור היתוך","התיישבות","תהליך שבו מהגרים מארצות, דתות ותרבויות שונות מתמזגים בהדרגה לזהות אמריקאית אחת."],
+      ["הזנחה מבורכת","התיישבות","המדיניות הבריטית לפני 1763 שאפשרה למושבות אוטונומיה מעשית כמעט ללא מיסוי והתערבות."],
+      ["מלחמת שבע השנים","סכסוך והסלמה","מלחמה (1756–1763) בין בריטניה לצרפת שבעקבותיה שקעה בריטניה בחובות והחלה למסות את המושבות."],
+      ["חוק הבולים (1765)","סכסוך והסלמה","מס ישיר ראשון על מסמכים רשמיים, עיתונים וחוזים שהצית את הסיסמה 'אין מסים בלא ייצוג'."],
+      ["בני החירות","סכסוך והסלמה","ארגון מחאה מחתרתי במושבות שהוביל חרמות צרכניים, הפגנות ואת מסיבת התה של בוסטון."],
+      ["מסיבת התה של בוסטון","סכסוך והסלמה","מחאה בדצמבר 1773 שבה הושלכו 342 ארגזי תה לים בתגובה לחוק התה, והובילה לחוקי הכפייה."],
+      ["חוקי הכפייה (1774)","סכסוך והסלמה","חוקי ענישה בריטיים קשים על בוסטון (סגירת הנמל וביטול שלטון עצמי) שאיחדו את המושבות."],
+      ["הצהרת העצמאות (4.7.1776)","עצמאות וחוקה","מסמך בניסוח תומס ג'פרסון המכריז על עצמאות ארה\"ב ומעגן זכויות טבעיות ואמנה חברתית."],
+      ["פדרציה ובלמים ואיזונים","חוקה ומשטר","מבנה משטר בחוקת 1787: חלוקת כוח בין ממשל מרכזי למדינות ופיקוח הדדי בין 3 הרשויות."],
+      ["מגילת הזכויות (1791)","חוקה ומשטר","עשרת התיקונים הראשונים לחוקה האמריקאית המעגנים חופש ביטוי, דת, עיתונות ומשפט הוגן."]
+    ].map(([term,cat,def]) => ({term,cat,def}));
+
+    const TIMELINE_EVENTS = [
+      ["tl1",1607,"1607","ייסוד וירג'יניה","המושבה האנגלית הקבועה הראשונה בחוף המזרחי של צפון אמריקה."],
+      ["tl2",1620,"1620","אניית ה'מייפלאוור'","פוריטנים אנגלים מגיעים למסצ'וסטס בחיפוש אחר חופש דת וחותמים על אמנת שלטון עצמי."],
+      ["tl3",1664,"1664","כיבוש ניו אמסטרדם ← ניו יורק","אנגליה כובשת את המושבה ההולנדית ויוצרת רצף טריטוריאלי של 13 מושבות."],
+      ["tl4",1763,"1756–1763","מלחמת שבע השנים והכרזת 1763","בריטניה מנצחת את צרפת אך שוקעת בחובות כבדים ומתחילה לשנות מדיניות כלפי המושבות."],
+      ["tl5",1765,"1765","חוק הבולים","מס ישיר ראשון על מסמכים ועיתונים; מעורר את הסיסמה 'אין מסים בלא ייצוג' והקמת בני החירות."],
+      ["tl6",1770,"1770","טבח בוסטון","חיילים בריטים יורים במפגינים בבוסטון והורגים חמישה מתיישבים."],
+      ["tl7",1773,"1773","מסיבת התה של בוסטון","פעילי בני החירות משליכים 342 ארגזי תה לים במחאה על חוק התה."],
+      ["tl8",1774,"1774","חוקי הכפייה והקונגרס היבשתי ה-1","בריטניה סוגרת את נמל בוסטון; נציגי המושבות מתאחדים בפילדלפיה."],
+      ["tl9",1775,"1775","לקסינגטון וקונקורד","נורות היריות הראשונות ופורצת מלחמת העצמאות האמריקאית."],
+      ["tl10",1776,"1776","הצהרת העצמאות (4 ביולי)","תומס ג'פרסון מנסח את ההכרזה בהשראת לוק — ארה\"ב מכריזה על עצמאות."],
+      ["tl11",1777,"1777","קרב סרטוגה","ניצחון אמריקאי מכריע המשכנע את צרפת להצטרף למלחמה לצד ארה\"ב."],
+      ["tl12",1781,"1781","קרב יורקטאון","כוחות וושינגטון והצי הצרפתי מכתרים את הצבא הבריטי המרכזי ומביאים לכניעתו."],
+      ["tl13",1783,"1783","הסכם השלום (פריז / ורסאי)","בריטניה מכירה רשמית בעצמאות ארצות הברית ובגבולותיה."],
+      ["tl14",1787,"1787","ועידת פילדלפיה והחוקה","כינון משטר פדרלי-דמוקרטי עם הפרדת רשויות ושיטת בלמים ואיזונים."],
+      ["tl15",1789,"1789","וושינגטון נשיא 1 והמהפכה הצרפתית","וושינגטון מושבע באפריל; ביולי פורצת המהפכה הצרפתית בהשפעת אמריקה."],
+      ["tl16",1791,"1791","מגילת הזכויות","הוספת 10 התיקונים הראשונים לחוקה המגינים על חופש הביטוי, הדת והמשפט ההוגן."]
+    ].map(([id,year,label,title,desc]) => ({id,year,label,title,desc}));
+
+    const NAV_ITEMS = [
+      {id:"dashboard",label:"לוח בקרה",icon:"🏛️",key:"1"},
+      {id:"summaries",label:"סיכומים וטבלאות",icon:"📜",key:"2"},
+      {id:"timeline",label:"ציר זמן ואתגר",icon:"📅",key:"3"},
+      {id:"causeEffect",label:"מעבדות ומקורות",icon:"⛓️",key:"4"},
+      {id:"flashcards",label:"כרטיסיות 3D",icon:"🃏",key:"5"},
+      {id:"quiz",label:"מבחן תרגול",icon:"📝",key:"6"},
+      {id:"glossary",label:"מילון מושגים",icon:"📖",key:"7"},
+      {id:"timemachine",label:"מכונת הזמן",icon:"⏳",key:"8"}
+    ];
+
+    const RANKS = [
+      {min:0,title:"מתיישב מתחיל"},
+      {min:90,title:"בן חירות"},
+      {min:200,title:"ציר בקונגרס"},
+      {min:350,title:"לוחם עצמאות"},
+      {min:550,title:"מנסח ההצהרה"},
+      {min:800,title:"אב מייסד"}
+    ];
+
+    /* =========================================================================
+       2. STATE, PERSISTENCE & STUDY HUB SYNC
+       ========================================================================= */
+    const STORAGE_KEY = "history_amrev_v1_clean";
+    const THEME_KEYS = ["studyhub_theme","studyHubTheme","studyHub_theme","theme"];
+    const LAYOUT_KEYS = ["studyhub_device","studyhub_layout","studyHubLayout","studyHub_layout","layoutMode","deviceMode"];
+
+    function safeGet(k) {
+      try { return localStorage.getItem(k); } catch (e) { return null; }
+    }
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, v); } catch (e) {}
+    }
+    function readSyncedKey(keys, allowed) {
+      for (const k of keys) {
+        const v = safeGet(k);
+        if (v && allowed.includes(v)) return v;
+      }
+      return null;
+    }
+    function writeSyncedKeys(keys, val) {
+      keys.forEach((k) => safeSet(k, val));
+    }
+
+    const defaultState = {
+      theme: readSyncedKey(THEME_KEYS, ["light","dark"]) || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+      devicePref: readSyncedKey(LAYOUT_KEYS, ["auto","pc","phone"]) || "auto",
+      activeView: "dashboard",
+      xp: 0,
+      awardedIds: {},
+      checkedPages: [],
+      doneUnits: [],
+      revealedTerms: {},
+      blurMode: false,
+      openAccordions: { u1: true },
+      sumTab: "units",
+      compIdx: 0,
+
+      tlMode: "read",
+      chronoSize: 6,
+      chronoOrder: [],
+
+      labTab: "ce",
+      ceMode: "chain",
+      ceSelectedCause: null,
+      ceSelectedEffect: null,
+      ceMatchedIds: [],
+      ceShuffledEffects: [],
+      checksPicked: {},
+      sourceIdx: 0,
+      sourceNoteIdx: null,
+
+      fcFilter: "all",
+      fcIndex: 0,
+      fcFlipped: false,
+      fcStatus: {},
+      fcOrder: null,
+
+      quizTab: "mc",
+      quizTopic: "all",
+      quizLen: "10",
+      quizCheckMode: "instant",
+      quizDisplayMode: "single",
+      quizActive: false,
+      quizPool: [],
+      quizIndex: 0,
+      quizAnswers: {},
+      quizSubmitted: false,
+      savedMistakes: [],
+      openAnswers: {},
+      openRubricChecks: {},
+
+      glossaryQuery: "",
+      glossaryCat: "הכל",
+
+      tmMode: "explore",
+      tmStopIdx: 0,
+      tmGame: "dial",
+      dialIdx: 0,
+      dialPicked: null,
+      dialScore: 0,
+      dialStreak: 0,
+      seqChainIdx: 0,
+      seqOrder: [],
+      seqChecked: false,
+      seqSolvedChains: [],
+
+      pomoMode: "focus",
+      pomoSeconds: 25 * 60,
+      pomoRunning: false,
+      pomoSessions: 0,
+
+      badges: {
+        firstStep: false,
+        chronoChamp: false,
+        causeMaster: false,
+        recallPro: false,
+        quizAce: false,
+        timeTraveler: false,
+        pomoHero: false,
+        examReady: false
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = safeGet(STORAGE_KEY);
+        const base = JSON.parse(JSON.stringify(defaultState));
+        if (!raw) return base;
+        const p = JSON.parse(raw);
+        const m = {
+          ...base,
+          ...p,
+          theme: readSyncedKey(THEME_KEYS, ["light","dark"]) || p.theme || base.theme,
+          devicePref: readSyncedKey(LAYOUT_KEYS, ["auto","pc","phone"]) || p.devicePref || base.devicePref,
+          badges: { ...base.badges, ...(p.badges || {}) }
+        };
+        m.xp = Number.isFinite(Number(m.xp)) && Number(m.xp) >= 0 ? Math.floor(Number(m.xp)) : 0;
+        m.pomoRunning = false;
+        if (!Number.isFinite(m.pomoSeconds) || m.pomoSeconds <= 0) m.pomoSeconds = 25 * 60;
+        return m;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      safeSet(STORAGE_KEY, JSON.stringify({
+        theme: state.theme,
+        devicePref: state.devicePref,
+        xp: state.xp,
+        awardedIds: state.awardedIds,
+        checkedPages: state.checkedPages,
+        doneUnits: state.doneUnits,
+        revealedTerms: state.revealedTerms,
+        fcStatus: state.fcStatus,
+        savedMistakes: state.savedMistakes,
+        openAnswers: state.openAnswers,
+        openRubricChecks: state.openRubricChecks,
+        seqSolvedChains: state.seqSolvedChains,
+        pomoSessions: state.pomoSessions,
+        badges: state.badges
+      }));
+    }
+
+    /* =========================================================================
+       3. THEME, LAYOUT & XP/BADGE ENGINE
+       ========================================================================= */
+    function applyThemeAttr() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+    }
+
+    function toggleTheme(event) {
+      const next = state.theme === "light" ? "dark" : "light";
+      let x = window.innerWidth / 2, y = 32;
+      if (event && typeof event.clientX === "number" && (event.clientX || event.clientY)) {
+        x = event.clientX; y = event.clientY;
+      } else {
+        const btn = $("theme-toggle-btn");
+        if (btn) { const r = btn.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+      }
+      const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      document.documentElement.style.setProperty("--ripple-x", `${x}px`);
+      document.documentElement.style.setProperty("--ripple-y", `${y}px`);
+      document.documentElement.style.setProperty("--ripple-r", `${maxR}px`);
+
+      const commit = () => {
+        state.theme = next;
+        applyThemeAttr();
+        writeSyncedKeys(THEME_KEYS, next);
+        saveState();
+      };
+
+      const reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      if (document.startViewTransition && !reduced) {
+        try {
+          const t = document.startViewTransition(commit);
+          if (t && t.ready) t.ready.catch(() => {});
+        } catch (e) { commit(); }
+      } else {
+        document.documentElement.classList.add("theme-transitioning");
+        commit();
+        setTimeout(() => document.documentElement.classList.remove("theme-transitioning"), 500);
+      }
+    }
+
+    function detectEffectiveDevice() {
+      if (state.devicePref === "pc" || state.devicePref === "phone") return state.devicePref;
+      const narrow = window.innerWidth <= 820;
+      const coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) && window.innerWidth <= 960;
+      return narrow || coarse ? "phone" : "pc";
+    }
+
+    function applyDeviceMode() {
+      document.documentElement.setAttribute("data-device", detectEffectiveDevice());
+      document.querySelectorAll(".device-btn").forEach((b) => b.classList.toggle("active", b.dataset.dev === state.devicePref));
+    }
+
+    function setDevicePref(pref) {
+      state.devicePref = pref;
+      applyDeviceMode();
+      writeSyncedKeys(LAYOUT_KEYS, pref);
+      saveState();
+      const labels = { auto: "מצב אוטומטי", pc: "מצב מחשב", phone: "מצב טלפון" };
+      showToast(`תצוגה הוחלפה ל-${labels[pref]}`);
+    }
+
+    window.addEventListener("resize", () => { if (state.devicePref === "auto") applyDeviceMode(); });
+
+    function getRankInfo() {
+      let cur = RANKS[0], next = RANKS[1] || null;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (state.xp >= RANKS[i].min) { cur = RANKS[i]; next = RANKS[i + 1] || null; }
+      }
+      const pct = next ? Math.min(100, Math.round(((state.xp - cur.min) / (next.min - cur.min)) * 100)) : 100;
+      return { cur, next, pct };
+    }
+
+    function checkAutoBadges() {
+      if (state.xp > 0) state.badges.firstStep = true;
+      if (Object.keys(state.revealedTerms).length >= 8) state.badges.recallPro = true;
+      if (state.seqSolvedChains.length >= 2) state.badges.timeTraveler = true;
+      if (state.pomoSessions >= 1) state.badges.pomoHero = true;
+      if (state.checkedPages.length >= EXAM_PAGES.length + 1) state.badges.examReady = true;
+    }
+
+    function updateXPUI() {
+      checkAutoBadges();
+      const { cur, pct } = getRankInfo();
+      if ($("sb-rank-title")) $("sb-rank-title").textContent = cur.title;
+      if ($("sb-xp-bar")) $("sb-xp-bar").style.width = `${pct}%`;
+      if ($("sb-xp-num")) $("sb-xp-num").textContent = `${state.xp} XP`;
+      if ($("mob-xp-num")) $("mob-xp-num").textContent = `${state.xp} XP`;
+    }
+
+    function awardXP(amount, reason = "", dedupeKey = null) {
+      const amt = Number(amount);
+      if (!Number.isFinite(amt) || amt <= 0) return false;
+      if (dedupeKey && state.awardedIds[dedupeKey]) return false;
+      if (dedupeKey) state.awardedIds[dedupeKey] = true;
+      state.xp = Math.max(0, Math.floor(Number(state.xp) || 0) + amt);
+      updateXPUI();
+      saveState();
+      const pop = document.createElement("div");
+      pop.className = "xp-pop";
+      pop.textContent = reason ? `+${amt} XP • ${reason}` : `+${amt} XP`;
+      document.body.appendChild(pop);
+      setTimeout(() => pop.remove(), 1300);
+      return true;
+    }
+
+    function showToast(msg) {
+      const wrap = $("toast-wrap");
+      if (!wrap) return;
+      const el = document.createElement("div");
+      el.className = "toast-item";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 200ms";
+        setTimeout(() => el.remove(), 220);
+      }, 2500);
+    }
+
+    function confirmResetProgress() {
+      state.xp = 0;
+      state.awardedIds = {};
+      state.checkedPages = [];
+      state.doneUnits = [];
+      state.revealedTerms = {};
+      state.fcStatus = {};
+      state.savedMistakes = [];
+      state.openAnswers = {};
+      state.openRubricChecks = {};
+      state.seqSolvedChains = [];
+      state.pomoSessions = 0;
+      Object.keys(state.badges).forEach((k) => { state.badges[k] = false; });
+      saveState();
+      closeAllModals();
+      renderView();
+      showToast("ההתקדמות אופסה בהצלחה");
+    }
+
+    /* =========================================================================
+       4. NAVIGATION, LIFECYCLE & REUSABLE ZERO-TELEPORT DRAG ENGINE
+       ========================================================================= */
+    let countdownInterval = null;
+    let activeDragCleanup = null;
+
+    function renderNavs() {
+      if ($("sidebar-nav")) {
+        $("sidebar-nav").innerHTML = NAV_ITEMS.map((it) => `
+          <button class="nav-item ${state.activeView === it.id ? "active" : ""}" onclick="navigateTo('${it.id}')">
+            <span class="nav-item-main"><span>${it.icon}</span><span>${it.label}</span></span>
+            <span class="kbd-badge">${it.key}</span>
+          </button>
+        `).join("");
+      }
+      if ($("bottom-nav")) {
+        $("bottom-nav").innerHTML = NAV_ITEMS.map((it) => `
+          <button class="bnav-item ${state.activeView === it.id ? "active" : ""}" onclick="navigateTo('${it.id}')">
+            <span class="bnav-ico">${it.icon}</span><span>${it.label}</span>
+          </button>
+        `).join("");
+      }
+    }
+
+    function navigateTo(viewId, highlightSel = null) {
+      if (typeof activeDragCleanup === "function") activeDragCleanup();
+      state.activeView = viewId;
+      const nav = NAV_ITEMS.find((n) => n.id === viewId);
+      if (nav && $("header-page-title")) $("header-page-title").textContent = nav.label;
+      renderNavs();
+      renderView();
+      updatePomoHeaderPill();
+      if (highlightSel) {
+        requestAnimationFrame(() => {
+          const t = document.querySelector(highlightSel);
+          if (t) {
+            if (t.classList.contains("accordion-item")) {
+              t.classList.add("open");
+              state.openAccordions[t.dataset.accId] = true;
+            }
+            t.scrollIntoView({ behavior: "smooth", block: "center" });
+            t.classList.add("search-highlight");
+            setTimeout(() => t.classList.remove("search-highlight"), 1550);
+          }
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function renderView() {
+      if (typeof activeDragCleanup === "function") activeDragCleanup();
+      clearInterval(countdownInterval);
+      const root = $("view-container");
+      if (!root) return;
+      switch (state.activeView) {
+        case "dashboard": root.innerHTML = viewDashboard(); startCountdown(); break;
+        case "summaries": root.innerHTML = viewSummaries(); break;
+        case "timeline":
+          root.innerHTML = viewTimeline();
+          if (state.tlMode === "challenge") attachDragEngine("chrono-list", onChronoDrop);
+          break;
+        case "causeEffect": root.innerHTML = viewLabs(); break;
+        case "flashcards": root.innerHTML = viewFlashcards(); break;
+        case "quiz": root.innerHTML = viewQuiz(); break;
+        case "glossary": root.innerHTML = viewGlossary(); break;
+        case "timemachine":
+          root.innerHTML = viewTimeMachine();
+          if (state.tmMode === "game" && state.tmGame === "seq") attachDragEngine("seq-list", onSeqDrop);
+          break;
+      }
+      updateXPUI();
+    }
+
+    function attachDragEngine(listId, onReorder) {
+      const list = $(listId);
+      if (!list) return;
+      let dragged = null, placeholder = null, origRect = null;
+      let startX = 0, startY = 0, curX = 0, curY = 0;
+      let moveRaf = null, scrollRaf = null, pending = null, pendingTimer = null;
+
+      function updateBadges() {
+        const els = [...list.children].filter((el) => el.classList.contains("chrono-card") || el.classList.contains("drag-placeholder"));
+        els.forEach((el, idx) => {
+          const t = el === placeholder ? dragged : el;
+          const b = t ? t.querySelector(".chrono-pos-badge") : null;
+          if (b) b.textContent = `#${idx + 1}`;
+        });
+      }
+
+      function flipPlaceholder(sib, after) {
+        const sibs = [...list.querySelectorAll(".chrono-card")];
+        const first = new Map(sibs.map((el) => [el, el.getBoundingClientRect()]));
+        if (after) sib.after(placeholder); else sib.before(placeholder);
+        sibs.forEach((el) => {
+          const dy = first.get(el).top - el.getBoundingClientRect().top;
+          if (dy !== 0) {
+            el.style.transition = "none";
+            el.style.transform = `translateY(${dy}px)`;
+            requestAnimationFrame(() => {
+              el.style.transition = "transform 170ms cubic-bezier(0.2, 0.8, 0.2, 1)";
+              el.style.transform = "";
+            });
+          }
+        });
+        updateBadges();
+      }
+
+      function evalSwap() {
+        if (!dragged || !placeholder || !origRect) return;
+        const cy = origRect.top + (curY - startY) + origRect.height / 2;
+        const sibs = [...list.querySelectorAll(".chrono-card")];
+        for (const s of sibs) {
+          const r = s.getBoundingClientRect();
+          if (cy < r.top + r.height / 2) {
+            if (placeholder.nextElementSibling !== s) flipPlaceholder(s, false);
+            return;
+          }
+        }
+        const last = sibs[sibs.length - 1];
+        if (last && placeholder.previousElementSibling !== last) flipPlaceholder(last, true);
+      }
+
+      function paint() {
+        moveRaf = null;
+        if (!dragged || !origRect) return;
+        const dx = Math.max(-16, Math.min(16, (curX - startX) * 0.14));
+        const dy = curY - startY;
+        dragged.style.transform = `translate3d(${origRect.left + dx}px, ${origRect.top + dy}px, 0) scale(1.02)`;
+        evalSwap();
+      }
+
+      function scrollLoop() {
+        if (!dragged) return;
+        if (curY < 68) { window.scrollBy(0, -10); evalSwap(); }
+        else if (curY > window.innerHeight - 68) { window.scrollBy(0, 10); evalSwap(); }
+        scrollRaf = requestAnimationFrame(scrollLoop);
+      }
+
+      function begin(card, cx, cy) {
+        clearTimeout(pendingTimer);
+        pending = null;
+        if (dragged) return;
+        origRect = card.getBoundingClientRect();
+        startX = curX = cx; startY = curY = cy;
+        placeholder = document.createElement("div");
+        placeholder.className = "drag-placeholder";
+        placeholder.style.height = `${origRect.height}px`;
+        card.after(placeholder);
+        dragged = card;
+        card.classList.add("is-dragging");
+        Object.assign(card.style, {
+          position: "fixed", left: "0px", top: "0px",
+          width: `${origRect.width}px`, height: `${origRect.height}px`,
+          margin: "0", zIndex: "9999", pointerEvents: "none", willChange: "transform",
+          transform: `translate3d(${origRect.left}px, ${origRect.top}px, 0) scale(1.02)`
+        });
+        document.body.appendChild(card);
+        scrollRaf = requestAnimationFrame(scrollLoop);
+      }
+
+      function cleanup() {
+        clearTimeout(pendingTimer);
+        cancelAnimationFrame(moveRaf);
+        cancelAnimationFrame(scrollRaf);
+        pending = null;
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", cleanup);
+        window.removeEventListener("pointercancel", cleanup);
+        if (dragged) {
+          dragged.classList.remove("is-dragging");
+          Object.assign(dragged.style, {
+            position: "", left: "", top: "", width: "", height: "",
+            margin: "", zIndex: "", pointerEvents: "", willChange: "", transform: ""
+          });
+          if (placeholder && placeholder.parentNode) placeholder.replaceWith(dragged);
+          else if (list.isConnected) list.appendChild(dragged);
+          else dragged.remove();
+          dragged = null; placeholder = null; origRect = null;
+          if (list.isConnected) {
+            const ids = [...list.querySelectorAll(".chrono-card")].map((el) => el.dataset.itemId);
+            onReorder(ids);
+          }
+        } else if (placeholder && placeholder.parentNode) {
+          placeholder.remove(); placeholder = null;
+        }
+      }
+      activeDragCleanup = cleanup;
+
+      function onMove(e) {
+        if (pending && !dragged) {
+          const d = Math.hypot(e.clientX - startX, e.clientY - startY);
+          if (e.pointerType === "mouse" && d >= 4) { e.preventDefault(); begin(pending, e.clientX, e.clientY); }
+          else if (e.pointerType === "touch" && d > 8) { clearTimeout(pendingTimer); pending = null; cleanup(); }
+          return;
+        }
+        if (!dragged) return;
+        e.preventDefault();
+        curX = e.clientX; curY = e.clientY;
+        if (!moveRaf) moveRaf = requestAnimationFrame(paint);
+      }
+
+      list.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        const card = e.target.closest(".chrono-card");
+        if (!card || e.button > 0) return;
+        startX = e.clientX; startY = e.clientY;
+        window.addEventListener("pointermove", onMove, { passive: false });
+        window.addEventListener("pointerup", cleanup);
+        window.addEventListener("pointercancel", cleanup);
+        if (e.target.closest(".drag-grip")) { e.preventDefault(); begin(card, e.clientX, e.clientY); }
+        else if (e.pointerType === "touch") { pending = card; pendingTimer = setTimeout(() => { if (pending === card) begin(card, startX, startY); }, 140); }
+        else { e.preventDefault(); pending = card; }
+      });
+    }
+
+    /* =========================================================================
+       5. TAB 1: DASHBOARD (COUNTDOWN, POMODORO, WEIGHTED READINESS)
+       ========================================================================= */
+    function getReadiness() {
+      const totalPages = EXAM_PAGES.length + 1;
+      const pagesPct = state.checkedPages.length / totalPages;
+      const unitsPct = state.doneUnits.length / UNIT_META.length;
+      const fcKnown = Object.values(state.fcStatus).filter((v) => v === "known").length;
+      const fcPct = fcKnown / FLASHCARDS.length;
+      const pct = Math.round((pagesPct * 0.45 + unitsPct * 0.25 + fcPct * 0.30) * 100);
+      const circ = 2 * Math.PI * 44;
+      return { totalPages, donePages: state.checkedPages.length, fcKnown, pct, circ, offset: circ - (pct / 100) * circ };
+    }
+
+    function viewDashboard() {
+      const r = getReadiness();
+      return `
+        <div>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">🏛️ המהפכה האמריקאית — יישום רעיונות הנאורות</h2>
+              <p class="section-sub">המבחן בתאריך ${ltr("17.12.26")} בשעה ${ltr("08:30")} • עמודים ${ltr("35–48")} + המחברת מהלוח</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="navigateTo('quiz')">📝 מבחן תרגול</button>
+              <button class="btn btn-outline btn-sm" onclick="openModal('reset-modal')">🔄 איפוס התקדמות</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:15px;">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <h3 style="font-size:1.15rem;">⏳ ספירה לאחור למבחן</h3>
+                <span class="badge badge-gold">${ltr("17.12.26 • 08:30")}</span>
+              </div>
+              <div class="countdown-grid">
+                <div class="cd-box"><div class="cd-num" id="cd-days">0</div><div class="cd-label">ימים</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">שעות</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">דקות</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">שניות</div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <h3 style="font-size:1.15rem;">⏱️ טיימר מיקוד (Pomodoro)</h3>
+                <div class="seg-control">
+                  <button class="seg-btn ${state.pomoMode === "focus" ? "active" : ""}" style="padding:4px 9px; font-size:0.76rem;" onclick="setPomoMode('focus')">מיקוד 25</button>
+                  <button class="seg-btn ${state.pomoMode === "break" ? "active" : ""}" style="padding:4px 9px; font-size:0.76rem;" onclick="setPomoMode('break')">הפסקה 5</button>
+                </div>
+              </div>
+              <div class="pomo-display ltr" id="pomo-main-display" style="display:block;">${formatMMSS(state.pomoSeconds)}</div>
+              <div style="display:flex; justify-content:center; gap:8px;">
+                <button class="btn btn-primary btn-sm" id="pomo-toggle-btn" onclick="togglePomo()">${state.pomoRunning ? "⏸ השהה" : "▶ הפעל"}</button>
+                <button class="btn btn-outline btn-sm" onclick="resetPomo()">🔄 איפוס</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:15px;">
+            <div class="readiness-wrap">
+              <div class="ring-box">
+                <svg class="ring-svg" viewBox="0 0 108 108">
+                  <circle class="ring-bg" cx="54" cy="54" r="44"></circle>
+                  <circle class="ring-fg" id="readiness-ring-fg" cx="54" cy="54" r="44" stroke-dasharray="${r.circ}" stroke-dashoffset="${r.offset}"></circle>
+                </svg>
+                <div class="ring-text"><span id="readiness-pct" class="ltr">${r.pct}%</span><span class="ring-sub">מוכנות</span></div>
+              </div>
+              <div style="flex:1; min-width:220px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                  <h3 style="font-size:1.15rem;">✅ מד מוכנות וצ'קליסט חומר</h3>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <span class="badge badge-emerald" id="readiness-pages-badge">עמודים: ${ltr(`${r.donePages} / ${r.totalPages}`)}</span>
+                    <span class="badge badge-gold">יחידות: ${ltr(`${state.doneUnits.length} / 4`)}</span>
+                    <span class="badge badge-muted">כרטיסיות: ${ltr(`${r.fcKnown} / ${FLASHCARDS.length}`)}</span>
+                  </div>
+                </div>
+                <div class="page-chips">
+                  ${EXAM_PAGES.map((p) => {
+                    const k = String(p), chk = state.checkedPages.includes(k);
+                    return `<button class="page-chip ${chk ? "checked" : ""}" onclick="togglePageSurgical(this,'${k}')">עמ' ${p} ${chk ? "✓" : ""}</button>`;
+                  }).join("")}
+                  <button class="page-chip ${state.checkedPages.includes("board") ? "checked" : ""}" onclick="togglePageSurgical(this,'board')">📓 העתקות מהלוח ${state.checkedPages.includes("board") ? "✓" : ""}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:15px;">
+            ${UNIT_META.map((u) => {
+              const done = state.doneUnits.includes(u.id);
+              return `
+                <button class="unit-dash-card" onclick="state.sumTab='units'; state.openAccordions['${u.id}']=true; navigateTo('summaries','#acc-${u.id}')">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                      <span style="font-size:1.35rem;">${u.ico}</span>
+                      <span class="badge ${done ? "badge-emerald" : "badge-muted"}">${done ? "הושלם ✓" : ltr(u.range)}</span>
+                    </div>
+                    <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px;">${u.title}</div>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">${u.desc}</div>
+                  </div>
+                  <div style="font-size:0.78rem; font-weight:700; color:var(--accent-gold);">למעבר לסיכום ←</div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="card" style="background:var(--accent-gold-soft); border-color:rgba(184,134,11,0.34);">
+            <div style="font-weight:800; color:var(--accent-gold); margin-bottom:4px;">💌 הודעה מניר:</div>
+            <p style="font-size:0.92rem;">${NIR_MSG}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function togglePageSurgical(btn, key) {
+      const i = state.checkedPages.indexOf(key);
+      let chk = false;
+      if (i === -1) { state.checkedPages.push(key); chk = true; awardXP(8, key === "board" ? "הערות מהלוח" : `עמ' ${key}`, `pg_${key}`); }
+      else state.checkedPages.splice(i, 1);
+      saveState();
+      btn.classList.toggle("checked", chk);
+      btn.textContent = key === "board" ? `📓 העתקות מהלוח ${chk ? "✓" : ""}` : `עמ' ${key} ${chk ? "✓" : ""}`;
+      const r = getReadiness();
+      if ($("readiness-ring-fg")) $("readiness-ring-fg").setAttribute("stroke-dashoffset", String(r.offset));
+      if ($("readiness-pct")) $("readiness-pct").textContent = `${r.pct}%`;
+      if ($("readiness-pages-badge")) $("readiness-pages-badge").innerHTML = `עמודים: ${ltr(`${r.donePages} / ${r.totalPages}`)}`;
+      updateXPUI();
+    }
+
+    function startCountdown() {
+      const tick = () => {
+        const diff = Math.max(0, EXAM_DATE.getTime() - Date.now());
+        if ($("cd-days")) $("cd-days").textContent = String(Math.floor(diff / 86400000));
+        if ($("cd-hours")) $("cd-hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+        if ($("cd-mins")) $("cd-mins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        if ($("cd-secs")) $("cd-secs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      };
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    let pomoInterval = null;
+    function formatMMSS(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    }
+    function updatePomoDisplays() {
+      const txt = formatMMSS(state.pomoSeconds);
+      if ($("pomo-main-display")) $("pomo-main-display").textContent = txt;
+      if ($("pomo-header-time")) $("pomo-header-time").textContent = txt;
+      if ($("pomo-toggle-btn")) $("pomo-toggle-btn").textContent = state.pomoRunning ? "⏸ השהה" : "▶ הפעל";
+      updatePomoHeaderPill();
+    }
+    function updatePomoHeaderPill() {
+      if ($("pomo-header-pill")) $("pomo-header-pill").classList.toggle("visible", state.pomoRunning && state.activeView !== "dashboard");
+    }
+    function togglePomo() {
+      state.pomoRunning = !state.pomoRunning;
+      clearInterval(pomoInterval);
+      if (state.pomoRunning) {
+        pomoInterval = setInterval(() => {
+          state.pomoSeconds--;
+          if (state.pomoSeconds <= 0) {
+            clearInterval(pomoInterval);
+            state.pomoRunning = false;
+            if (state.pomoMode === "focus") {
+              state.pomoSessions++;
+              awardXP(30, "השלמת סבב מיקוד!");
+              showToast("🎉 כל הכבוד! סיימת 25 דקות מיקוד!");
+              setPomoMode("break");
+            } else {
+              showToast("⏰ ההפסקה הסתיימה — חוזרים ללמוד!");
+              setPomoMode("focus");
+            }
+            saveState();
+          }
+          updatePomoDisplays();
+        }, 1000);
+      }
+      updatePomoDisplays();
+    }
+    function setPomoMode(mode) {
+      clearInterval(pomoInterval);
+      state.pomoRunning = false;
+      state.pomoMode = mode;
+      state.pomoSeconds = mode === "focus" ? 25 * 60 : 5 * 60;
+      if (state.activeView === "dashboard") renderView(); else updatePomoDisplays();
+    }
+    function resetPomo() {
+      clearInterval(pomoInterval);
+      state.pomoRunning = false;
+      state.pomoSeconds = state.pomoMode === "focus" ? 25 * 60 : 5 * 60;
+      updatePomoDisplays();
+    }
+
+    /* =========================================================================
+       6. TAB 2: SUMMARIES, ACTIVE RECALL, 5 COMPARISON TABLES & CHEAT SHEET
+       ========================================================================= */
+    function getRecallCounts() {
+      let total = 0;
+      SUMMARIES.forEach((s) => s.bullets.forEach((b) => { const m = b.match(/\{\{(.*?)\}\}/g); if (m) total += m.length; }));
+      return { revealed: Object.keys(state.revealedTerms).length, total };
+    }
+
+    function formatBullet(text, uid, bi) {
+      let ti = 0;
+      return text.replace(/\{\{(.*?)\}\}/g, (_, term) => {
+        const key = `${uid}_${bi}_${ti++}`;
+        const rev = state.revealedTerms[key] ? "revealed" : "";
+        return `<span class="recall-term ${rev}" data-term-key="${key}" onclick="revealTermSurgical(this,'${key}')">${term}</span>`;
+      });
+    }
+
+    function viewSummaries() {
+      const rc = getRecallCounts();
+      const ct = COMP_TABLES[state.compIdx] || COMP_TABLES[0];
+      return `
+        <div id="summaries-root" class="${state.blurMode ? "blur-active" : ""}">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">📜 סיכומים, טבלאות השוואה ודף שריון</h2>
+              <p class="section-sub">כל 4 היחידות למבחן (מחברת + עמ' ${ltr("35–48")}) עם טשטוש מושגים לשינון אקטיבי</p>
+            </div>
+            <div class="seg-control">
+              <button class="seg-btn ${state.sumTab === "units" ? "active" : ""}" onclick="state.sumTab='units'; renderView()">📚 4 היחידות</button>
+              <button class="seg-btn ${state.sumTab === "tables" ? "active" : ""}" onclick="state.sumTab='tables'; renderView()">⚖️ טבלאות השוואה (5)</button>
+              <button class="seg-btn ${state.sumTab === "cheat" ? "active" : ""}" onclick="state.sumTab='cheat'; renderView()">⚡ סיכום בדקה</button>
+            </div>
+          </div>
+
+          ${state.sumTab === "units" ? `
+            <div class="card" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div style="font-size:0.9rem;">הפעל מצב שינון כדי לטשטש מושגי מפתח ולגלות אותם בלחיצה (${ltr("+5 XP")})</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <span id="blur-counter-badge" class="badge badge-emerald" style="display:${state.blurMode ? "inline-flex" : "none"};">נחשפו ${ltr(`${rc.revealed} / ${rc.total}`)}</span>
+                <button id="blur-toggle-btn" class="btn btn-sm ${state.blurMode ? "btn-crimson" : "btn-primary"}" onclick="toggleBlurModeSurgical()">
+                  ${state.blurMode ? "👁️ כבה טשטוש" : "🙈 מצב שינון (טשטוש מושגים)"}
+                </button>
+                <button id="blur-all-btn" class="btn btn-outline btn-sm" style="display:${state.blurMode ? "inline-flex" : "none"};" onclick="toggleRevealAllTerms()">חשוף / טשטש הכל</button>
+              </div>
+            </div>
+            ${SUMMARIES.map((s) => {
+              const open = !!state.openAccordions[s.id];
+              const done = state.doneUnits.includes(s.id);
+              return `
+                <div class="accordion-item ${open ? "open" : ""}" id="acc-${s.id}" data-acc-id="${s.id}">
+                  <button class="accordion-trigger" onclick="toggleAccordionSurgical('${s.id}')">
+                    <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
+                      <span class="badge badge-gold">${ltr(s.range)}</span>
+                      <span style="font-weight:800; font-size:1.02rem;">${s.title}</span>
+                      ${done ? `<span class="badge badge-emerald">נלמד ✓</span>` : ""}
+                    </div>
+                    <span class="accordion-chevron">▼</span>
+                  </button>
+                  <div class="accordion-body-wrap">
+                    <div class="accordion-body">
+                      <div class="accordion-inner">
+                        <ul class="summary-list">${s.bullets.map((b, bi) => `<li>${formatBullet(b, s.id, bi)}</li>`).join("")}</ul>
+                        <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+                          <button class="btn btn-sm ${done ? "btn-emerald" : "btn-outline"}" onclick="markUnitDone('${s.id}', this)">
+                            ${done ? "✓ יחידה סומנה כהושלמה" : `סמן יחידה כהושלמה (${ltr("+20 XP")})`}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          ` : state.sumTab === "tables" ? `
+            <div style="display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px;">
+              ${COMP_TABLES.map((t, i) => `<button class="btn btn-sm ${state.compIdx === i ? "btn-primary" : "btn-outline"}" onclick="state.compIdx=${i}; renderView()">${t.title}</button>`).join("")}
+            </div>
+            <div class="card">
+              <h3 style="font-size:1.25rem; margin-bottom:12px;">⚖️ ${ct.title}</h3>
+              <div class="comp-table-wrap">
+                <table class="comp-table">
+                  <thead><tr>${ct.headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+                  <tbody>${ct.rows.map((row) => `<tr>${row.map((c, idx) => `<td>${idx === 0 ? `<strong>${c}</strong>` : c}</td>`).join("")}</tr>`).join("")}</tbody>
+                </table>
+              </div>
+            </div>
+          ` : `
+            <div class="card">
+              <h3 style="font-size:1.25rem; margin-bottom:12px;">⚡ סיכום בזק בדקה — כל ציוני הדרך למבחן</h3>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                ${CHEAT_SHEET.map(([yr, txt]) => `
+                  <div class="card-elev" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <span class="badge badge-gold">${ltr(yr)}</span>
+                    <span style="font-weight:600; font-size:0.93rem;">${txt}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function toggleAccordionSurgical(id) {
+      state.openAccordions[id] = !state.openAccordions[id];
+      const el = $(`acc-${id}`);
+      if (el) el.classList.toggle("open", state.openAccordions[id]);
+    }
+    function toggleBlurModeSurgical() {
+      state.blurMode = !state.blurMode;
+      const root = $("summaries-root"), btn = $("blur-toggle-btn"), all = $("blur-all-btn"), cnt = $("blur-counter-badge");
+      if (root) root.classList.toggle("blur-active", state.blurMode);
+      if (btn) { btn.className = `btn btn-sm ${state.blurMode ? "btn-crimson" : "btn-primary"}`; btn.textContent = state.blurMode ? "👁️ כבה טשטוש" : "🙈 מצב שינון (טשטוש מושגים)"; }
+      if (all) all.style.display = state.blurMode ? "inline-flex" : "none";
+      if (cnt) cnt.style.display = state.blurMode ? "inline-flex" : "none";
+    }
+    function revealTermSurgical(span, key) {
+      if (!state.blurMode || state.revealedTerms[key]) return;
+      state.revealedTerms[key] = true;
+      span.classList.add("revealed");
+      const rc = getRecallCounts();
+      if ($("blur-counter-badge")) $("blur-counter-badge").innerHTML = `נחשפו ${ltr(`${rc.revealed} / ${rc.total}`)}`;
+      awardXP(5, "שליפה אקטיבית", `rec_${key}`);
+    }
+    function toggleRevealAllTerms() {
+      const rc = getRecallCounts(), show = rc.revealed < rc.total;
+      document.querySelectorAll(".recall-term").forEach((sp) => {
+        const k = sp.dataset.termKey;
+        if (show) { state.revealedTerms[k] = true; sp.classList.add("revealed"); }
+        else { delete state.revealedTerms[k]; sp.classList.remove("revealed"); }
+      });
+      const nrc = getRecallCounts();
+      if ($("blur-counter-badge")) $("blur-counter-badge").innerHTML = `נחשפו ${ltr(`${nrc.revealed} / ${nrc.total}`)}`;
+      saveState();
+    }
+    function markUnitDone(uid, btn) {
+      const i = state.doneUnits.indexOf(uid);
+      if (i === -1) { state.doneUnits.push(uid); awardXP(20, "השלמת יחידה!", `unit_${uid}`); }
+      else state.doneUnits.splice(i, 1);
+      saveState();
+      const done = state.doneUnits.includes(uid);
+      if (btn) { btn.className = `btn btn-sm ${done ? "btn-emerald" : "btn-outline"}`; btn.innerHTML = done ? "✓ יחידה סומנה כהושלמה" : `סמן יחידה כהושלמה (${ltr("+20 XP")})`; }
+    }
+
+    /* =========================================================================
+       7. TAB 3: TIMELINE & CHRONOLOGY DRAG-AND-DROP CHALLENGE
+       ========================================================================= */
+    function initChronoRound(size = state.chronoSize) {
+      state.chronoSize = size;
+      const pool = [...TIMELINE_EVENTS].sort(() => Math.random() - 0.5).slice(0, size);
+      let shuf = [...pool].sort(() => Math.random() - 0.5);
+      if (shuf.every((e, i) => i === 0 || shuf[i - 1].year <= e.year)) shuf.reverse();
+      state.chronoOrder = shuf;
+    }
+
+    function viewTimeline() {
+      if (!state.chronoOrder.length) initChronoRound(state.chronoSize);
+      return `
+        <div>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">📅 ציר זמן ואתגר כרונולוגי</h2>
+              <p class="section-sub">16 ציוני דרך (${ltr("1607–1791")}) + אתגר סידור כרונולוגי בגרירה או בחצים</p>
+            </div>
+            <div class="seg-control">
+              <button class="seg-btn ${state.tlMode === "read" ? "active" : ""}" onclick="state.tlMode='read'; renderView()">📖 מצב קריאה</button>
+              <button class="seg-btn ${state.tlMode === "challenge" ? "active" : ""}" onclick="state.tlMode='challenge'; renderView()">🎮 אתגר סידור</button>
+            </div>
+          </div>
+
+          ${state.tlMode === "read" ? `
+            <div class="timeline-line">
+              ${TIMELINE_EVENTS.map((ev) => `
+                <div class="tl-node">
+                  <div class="tl-dot"></div>
+                  <span class="badge badge-gold" style="margin-bottom:5px;">${ltr(ev.label)}</span>
+                  <h3 style="font-size:1.12rem; margin-bottom:3px;">${ev.title}</h3>
+                  <p style="font-size:0.88rem; color:var(--text-secondary);">${ev.desc}</p>
+                </div>
+              `).join("")}
+            </div>
+          ` : `
+            <div class="card" style="margin-bottom:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div>
+                  <div style="font-weight:800;">סדרו מהמוקדם (למעלה) למאוחר (למטה) ✋</div>
+                  <div style="font-size:0.82rem; color:var(--text-secondary);">השנים מוסתרות עד ללחיצה על "בדוק סדר" — גררו בידית ⋮⋮ או השתמשו בחצים ▲/▼</div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:7px;">
+                  <button class="btn btn-sm ${state.chronoSize === 6 ? "btn-primary" : "btn-outline"}" onclick="initChronoRound(6); renderView()">סבב מהיר (6)</button>
+                  <button class="btn btn-sm ${state.chronoSize === 10 ? "btn-primary" : "btn-outline"}" onclick="initChronoRound(10); renderView()">אתגר מתקדם (10)</button>
+                  <button class="btn btn-sm btn-emerald" onclick="checkChronoOrder()">✓ בדוק סדר</button>
+                  <button class="btn btn-sm btn-outline" onclick="initChronoRound(state.chronoSize); renderView()">🔀 ערבב</button>
+                </div>
+              </div>
+            </div>
+            <div class="chrono-list" id="chrono-list">
+              ${state.chronoOrder.map((ev, idx) => `
+                <div class="chrono-card" data-item-id="${ev.id}">
+                  <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                    <div class="drag-grip" title="גרור לשינוי מיקום">⋮⋮</div>
+                    <div class="chrono-pos-badge">#${idx + 1}</div>
+                    <div style="font-weight:700; font-size:0.94rem;">${ev.title}</div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                    <span class="chrono-feedback" style="font-size:0.8rem; font-weight:700;"></span>
+                    <button class="seq-arrow-btn" ${idx === 0 ? "disabled" : ""} onclick="moveChronoItem(${idx},-1)" aria-label="למעלה">▲</button>
+                    <button class="seq-arrow-btn" ${idx === state.chronoOrder.length - 1 ? "disabled" : ""} onclick="moveChronoItem(${idx},1)" aria-label="למטה">▼</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function onChronoDrop(ids) {
+      state.chronoOrder = ids.map((id) => TIMELINE_EVENTS.find((t) => t.id === id)).filter(Boolean);
+      renderView();
+    }
+    function moveChronoItem(idx, delta) {
+      const ni = idx + delta;
+      if (ni < 0 || ni >= state.chronoOrder.length) return;
+      [state.chronoOrder[idx], state.chronoOrder[ni]] = [state.chronoOrder[ni], state.chronoOrder[idx]];
+      renderView();
+    }
+    function checkChronoOrder() {
+      const list = $("chrono-list");
+      if (!list) return;
+      const cards = [...list.querySelectorAll(".chrono-card")];
+      const cur = cards.map((c) => TIMELINE_EVENTS.find((t) => t.id === c.dataset.itemId));
+      const sorted = [...cur].sort((a, b) => a.year - b.year);
+      let ok = 0;
+      cards.forEach((card, i) => {
+        const ev = cur[i], ti = sorted.findIndex((s) => s.id === ev.id);
+        const fb = card.querySelector(".chrono-feedback");
+        card.classList.remove("correct","wrong");
+        if (i === ti) {
+          ok++; card.classList.add("correct");
+          if (fb) { fb.innerHTML = `נכון ✓ (${ltr(ev.label)})`; fb.style.color = "var(--accent-emerald)"; }
+        } else {
+          card.classList.add("wrong");
+          if (fb) { fb.textContent = ti < i ? "מוקדם יותר ↑" : "מאוחר יותר ↓"; fb.style.color = "var(--accent-crimson)"; }
+        }
+      });
+      if (ok === cards.length) {
+        state.badges.chronoChamp = true;
+        awardXP(state.chronoSize === 10 ? 45 : 30, "סדר כרונולוגי מושלם!", `chrono_${state.chronoSize}`);
+        showToast("🏆 מושלם! כל האירועים בסדר הכרונולוגי הנכון!");
+      } else {
+        showToast(`צדקת ב-${ok} מתוך ${cards.length} — המשך לסדר לפי הרמזים!`);
+      }
+    }
+
+    /* =========================================================================
+       8. TAB 4: LABS & PRIMARY SOURCES (CAUSE & EFFECT + CHECKS + SOURCES)
+       ========================================================================= */
+    function resetCEMatch() {
+      state.ceSelectedCause = null;
+      state.ceSelectedEffect = null;
+      state.ceMatchedIds = [];
+      state.ceShuffledEffects = [...CAUSE_EFFECT].sort(() => Math.random() - 0.5);
+    }
+
+    function viewLabs() {
+      if (!state.ceShuffledEffects.length) resetCEMatch();
+      const src = PRIMARY_SOURCES[state.sourceIdx] || PRIMARY_SOURCES[0];
+      return `
+        <div>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">⛓️ מעבדות אינטראקטיביות ומקורות ראשוניים</h2>
+              <p class="section-sub">סיבה ותוצאה, סימולטור בלמים ואיזונים וניתוח טקסטים היסטוריים</p>
+            </div>
+            <div class="seg-control">
+              <button class="seg-btn ${state.labTab === "ce" ? "active" : ""}" onclick="state.labTab='ce'; renderView()">⛓️ סיבה ותוצאה</button>
+              <button class="seg-btn ${state.labTab === "checks" ? "active" : ""}" onclick="state.labTab='checks'; renderView()">⚖️ בלמים ואיזונים</button>
+              <button class="seg-btn ${state.labTab === "sources" ? "active" : ""}" onclick="state.labTab='sources'; renderView()">📜 מקורות ראשוניים</button>
+            </div>
+          </div>
+
+          ${state.labTab === "ce" ? `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <div class="seg-control">
+                <button class="seg-btn ${state.ceMode === "chain" ? "active" : ""}" onclick="state.ceMode='chain'; renderView()">🔗 שרשראות סיבתיות</button>
+                <button class="seg-btn ${state.ceMode === "match" ? "active" : ""}" onclick="state.ceMode='match'; renderView()">🎯 משחק התאמה</button>
+              </div>
+              ${state.ceMode === "match" ? `<div style="display:flex; gap:8px; align-items:center;"><span class="badge badge-emerald" id="ce-progress-badge">הותאמו ${ltr(`${state.ceMatchedIds.length} / ${CAUSE_EFFECT.length}`)}</span><button class="btn btn-outline btn-sm" onclick="resetCEMatch(); renderView()">🔄 איפוס</button></div>` : ""}
+            </div>
+
+            ${state.ceMode === "chain" ? CAUSE_EFFECT.map((c) => `
+              <div class="ce-flow-card">
+                <div class="ce-box"><div style="font-size:0.74rem; color:var(--accent-gold); font-weight:800;">סיבה</div>${c.cause}</div>
+                <div class="ce-arrow">←</div>
+                <div class="ce-box" style="border-color:var(--accent-gold);"><div style="font-size:0.74rem; color:var(--accent-gold); font-weight:800;">אירוע מרכזי</div><strong>${c.event}</strong></div>
+                <div class="ce-arrow">←</div>
+                <div class="ce-box"><div style="font-size:0.74rem; color:var(--accent-emerald); font-weight:800;">תוצאה</div>${c.effect}</div>
+              </div>
+            `).join("") : `
+              <div class="grid-2">
+                <div>
+                  <h3 style="font-size:1.05rem; margin-bottom:10px; color:var(--accent-gold);">1. סיבות</h3>
+                  ${CAUSE_EFFECT.map((c) => {
+                    const m = state.ceMatchedIds.includes(c.id);
+                    return `<button class="ce-match-btn ${m ? "matched" : ""}" data-cause-id="${c.id}" ${m ? "disabled" : ""} onclick="pickCE('cause','${c.id}',this)">${c.cause}</button>`;
+                  }).join("")}
+                </div>
+                <div>
+                  <h3 style="font-size:1.05rem; margin-bottom:10px; color:var(--accent-emerald);">2. תוצאות</h3>
+                  ${state.ceShuffledEffects.map((c) => {
+                    const m = state.ceMatchedIds.includes(c.id);
+                    return `<button class="ce-match-btn ${m ? "matched" : ""}" data-effect-id="${c.id}" ${m ? "disabled" : ""} onclick="pickCE('effect','${c.id}',this)">${c.effect}</button>`;
+                  }).join("")}
+                </div>
+              </div>
+            `}
+          ` : state.labTab === "checks" ? `
+            <div style="display:flex; flex-direction:column; gap:13px;">
+              ${CHECKS_LAB.map((sc, i) => {
+                const pick = state.checksPicked[sc.id];
+                const answered = typeof pick === "number";
+                return `
+                  <div class="card" id="chk-card-${sc.id}">
+                    <div style="font-weight:800; margin-bottom:10px;">תרחיש ${i + 1}: ${sc.sit}</div>
+                    <div>
+                      ${sc.opts.map((opt, oi) => {
+                        let cls = "";
+                        if (answered) { if (oi === sc.ans) cls = "correct"; else if (oi === pick) cls = "wrong"; }
+                        return `<button class="quiz-opt ${cls}" ${answered ? "disabled" : ""} onclick="answerChecks(${sc.id},${oi})"><span class="badge badge-muted">${["א","ב","ג"][oi]}</span><span>${opt}</span></button>`;
+                      }).join("")}
+                    </div>
+                    ${answered ? `<div class="card-elev" style="margin-top:8px; font-size:0.88rem;"><strong>${pick === sc.ans ? "✅ מדויק!" : "❌ לא מדויק:"}</strong> ${sc.exp}</div>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : `
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+              ${PRIMARY_SOURCES.map((s, i) => `<button class="btn btn-sm ${state.sourceIdx === i ? "btn-primary" : "btn-outline"}" onclick="state.sourceIdx=${i}; state.sourceNoteIdx=null; renderView()">${s.title}</button>`).join("")}
+            </div>
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                <div><h3 style="font-size:1.2rem;">${src.title}</h3><div style="font-size:0.82rem; color:var(--text-secondary);">${src.author}</div></div>
+                <span class="badge badge-gold">לחצו על הביטויים המודגשים להסבר</span>
+              </div>
+              <p style="font-size:1.05rem; line-height:1.95; padding:14px; border-radius:12px; background:var(--bg-elevated); border:1px solid var(--border-color);">
+                "${src.segments.map((seg, si) => seg.note
+                  ? `<span class="source-phrase ${state.sourceNoteIdx === si ? "active" : ""}" onclick="selectSourcePhrase(${si})">${seg.t}</span>`
+                  : seg.t).join("")}"
+              </p>
+              <div id="source-note-box" style="margin-top:14px;">
+                ${state.sourceNoteIdx !== null && src.segments[state.sourceNoteIdx] ? `
+                  <div class="card-elev" style="border-color:var(--accent-gold);">
+                    <div style="font-weight:800; color:var(--accent-gold); margin-bottom:4px;">💡 ניתוח היסטורי:</div>
+                    <div style="font-size:0.92rem;">${src.segments[state.sourceNoteIdx].note}</div>
+                  </div>
+                ` : `<div style="font-size:0.86rem; color:var(--text-muted); text-align:center;">בחרו ביטוי מודגש בטקסט כדי לראות את הפירוש למבחן</div>`}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function pickCE(side, id, btn) {
+      if (state.ceMatchedIds.includes(id)) return;
+      if (side === "cause") {
+        state.ceSelectedCause = id;
+        document.querySelectorAll("[data-cause-id]").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+      } else {
+        state.ceSelectedEffect = id;
+        document.querySelectorAll("[data-effect-id]").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+      }
+      if (state.ceSelectedCause && state.ceSelectedEffect) {
+        const cBtn = document.querySelector(`[data-cause-id="${state.ceSelectedCause}"]`);
+        const eBtn = document.querySelector(`[data-effect-id="${state.ceSelectedEffect}"]`);
+        if (state.ceSelectedCause === state.ceSelectedEffect) {
+          state.ceMatchedIds.push(id);
+          [cBtn, eBtn].forEach((b) => { if (b) { b.classList.remove("selected"); b.classList.add("matched"); b.disabled = true; } });
+          if ($("ce-progress-badge")) $("ce-progress-badge").innerHTML = `הותאמו ${ltr(`${state.ceMatchedIds.length} / ${CAUSE_EFFECT.length}`)}`;
+          awardXP(12, "חיבור סיבה ותוצאה", `ce_${id}`);
+          if (state.ceMatchedIds.length === CAUSE_EFFECT.length) {
+            state.badges.causeMaster = true;
+            awardXP(25, "אמן הסיבתיות!", "ce_done");
+            showToast("🏆 כל הכבוד! חיברת את כל הזוגות!");
+          }
+        } else {
+          [cBtn, eBtn].forEach((b) => { if (b) { b.classList.remove("selected"); b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 380); } });
+          showToast("❌ לא תואם — נסה שוב!");
+        }
+        state.ceSelectedCause = null;
+        state.ceSelectedEffect = null;
+      }
+    }
+
+    function answerChecks(id, oi) {
+      const sc = CHECKS_LAB.find((x) => x.id === id);
+      if (!sc) return;
+      state.checksPicked[id] = oi;
+      if (oi === sc.ans) awardXP(10, "בלמים ואיזונים", `chk_${id}`);
+      renderView();
+    }
+
+    function selectSourcePhrase(si) {
+      state.sourceNoteIdx = si;
+      const src = PRIMARY_SOURCES[state.sourceIdx];
+      document.querySelectorAll(".source-phrase").forEach((el, idx) => el.classList.toggle("active", false));
+      const box = $("source-note-box");
+      if (box && src && src.segments[si]) {
+        box.innerHTML = `<div class="card-elev" style="border-color:var(--accent-gold);"><div style="font-weight:800; color:var(--accent-gold); margin-bottom:4px;">💡 ניתוח היסטורי:</div><div style="font-size:0.92rem;">${src.segments[si].note}</div></div>`;
+        awardXP(5, "ניתוח מקור", `src_${state.sourceIdx}_${si}`);
+      }
+    }
+
+    /* =========================================================================
+       9. TAB 5: 36 3D FLASHCARDS
+       ========================================================================= */
+    function getFCDeck() {
+      let deck = FLASHCARDS;
+      if (state.fcFilter === "review") deck = FLASHCARDS.filter((c) => state.fcStatus[c.id] === "review");
+      else if (state.fcFilter !== "all") deck = FLASHCARDS.filter((c) => c.unit === state.fcFilter);
+      if (Array.isArray(state.fcOrder)) {
+        const map = new Map(deck.map((c) => [c.id, c]));
+        const ord = state.fcOrder.map((id) => map.get(id)).filter(Boolean);
+        deck.forEach((c) => { if (!ord.includes(c)) ord.push(c); });
+        return ord;
+      }
+      return deck;
+    }
+
+    function viewFlashcards() {
+      const deck = getFCDeck();
+      if (state.fcIndex >= deck.length) state.fcIndex = 0;
+      const card = deck[state.fcIndex];
+      const pct = deck.length ? Math.round(((state.fcIndex + 1) / deck.length) * 100) : 0;
+      const uLabel = { u1: "יחידה 1: נאורות", u2: "יחידה 2: התיישבות", u3: "יחידה 3: הסלמה", u4: "יחידה 4: עצמאות וחוקה" };
+      const revCount = Object.values(state.fcStatus).filter((v) => v === "review").length;
+
+      return `
+        <div>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">🃏 כרטיסיות 3D לשינון (${FLASHCARDS.length})</h2>
+              <p class="section-sub">לחץ על הכרטיסייה (או Space) להיפוך • חצים למעבר בין כרטיסיות</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="shuffleDeck()">🔀 ערבב חפיסה</button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+            ${[["all","הכל (36)"],["u1","יחידה 1"],["u2","יחידה 2"],["u3","יחידה 3"],["u4","יחידה 4"],["review",`לחזור על זה (${revCount})`]].map(([k, lbl]) => `
+              <button class="btn btn-sm ${state.fcFilter === k ? "btn-primary" : "btn-outline"}" onclick="setFCFilter('${k}')">${lbl}</button>
+            `).join("")}
+          </div>
+
+          ${!card ? `
+            <div class="card" style="text-align:center; padding:38px 18px;">
+              <div style="font-size:2.2rem; margin-bottom:8px;">🎉</div>
+              <h3>אין כרטיסיות בסינון זה</h3>
+              <p style="color:var(--text-secondary); margin-top:5px;">כל הכרטיסיות שסומנו לחזרה טופלו, או בחר יחידה אחרת למעלה.</p>
+            </div>
+          ` : `
+            <div style="max-width:620px; margin:0 auto;">
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--text-secondary); margin-bottom:6px;">
+                <span>כרטיסייה ${ltr(`${state.fcIndex + 1} / ${deck.length}`)}</span>
+                <span class="badge badge-gold">${uLabel[card.unit] || ""}</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+              <div class="fc-scene" onclick="flipFC()">
+                <div class="fc-card ${state.fcFlipped ? "flipped" : ""}" id="fc-card-el">
+                  <div class="fc-face fc-front">
+                    <span class="badge badge-muted" style="margin-bottom:12px;">שאלה / מושג</span>
+                    <h3 style="font-size:1.45rem;">${card.front}</h3>
+                    <div style="margin-top:16px; font-size:0.78rem; color:var(--text-muted);">לחץ להפיכה ↻</div>
+                  </div>
+                  <div class="fc-face fc-back">
+                    <span class="badge badge-gold" style="margin-bottom:12px;">תשובה</span>
+                    <p style="font-size:1.08rem; font-weight:600; line-height:1.55;">${card.back}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px;">
+                <button class="btn btn-outline" onclick="stepFC(-1)">→ הקודם</button>
+                <div style="display:flex; gap:8px;">
+                  <button class="btn btn-crimson btn-sm" onclick="markFC('${card.id}','review')">לחזור על זה ↻</button>
+                  <button class="btn btn-emerald btn-sm" onclick="markFC('${card.id}','known')">ידעתי ✓</button>
+                </div>
+                <button class="btn btn-outline" onclick="stepFC(1)">הבא ←</button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setFCFilter(f) { state.fcFilter = f; state.fcIndex = 0; state.fcFlipped = false; renderView(); }
+    function shuffleDeck() {
+      const deck = getFCDeck();
+      state.fcOrder = deck.map((c) => c.id).sort(() => Math.random() - 0.5);
+      state.fcIndex = 0; state.fcFlipped = false;
+      renderView(); showToast("🔀 הכרטיסיות עורבבו!");
+    }
+    function flipFC() {
+      state.fcFlipped = !state.fcFlipped;
+      if ($("fc-card-el")) $("fc-card-el").classList.toggle("flipped", state.fcFlipped);
+    }
+    function stepFC(dir) {
+      const deck = getFCDeck();
+      if (!deck.length) return;
+      state.fcIndex = (state.fcIndex + dir + deck.length) % deck.length;
+      state.fcFlipped = false;
+      if ($("fc-card-el")) { $("fc-card-el").style.transition = "none"; $("fc-card-el").classList.remove("flipped"); }
+      renderView();
+    }
+    function markFC(id, status) {
+      state.fcStatus[id] = status;
+      saveState();
+      if (status === "known") awardXP(6, "שליטה בכרטיסייה", `fc_${id}`);
+      stepFC(1);
+    }
+
+    /* =========================================================================
+       10. TAB 6: UPGRADED PRACTICE EXAM (30 MCQ + BOTH TOGGLES + OPEN RUBRICS)
+       ========================================================================= */
+    function formatMistakeBanner(n) {
+      if (n === 1) return "יש לך שאלה אחת שמורה לתרגול טעויות.";
+      return `יש לך ${n} שאלות שמורות לתרגול טעויות.`;
+    }
+
+    function viewQuiz() {
+      return `
+        <div>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">📝 מבחן תרגול (${QUIZ_BANK.length} שאלות אמריקאיות + פתוחות)</h2>
+              <p class="section-sub">בחר נושא, אורך, מתי לבדוק ואיך להציג את השאלות</p>
+            </div>
+            <div class="seg-control">
+              <button class="seg-btn ${state.quizTab === "mc" ? "active" : ""}" onclick="state.quizTab='mc'; renderView()">שאלות אמריקאיות (30)</button>
+              <button class="seg-btn ${state.quizTab === "open" ? "active" : ""}" onclick="state.quizTab='open'; renderView()">שאלות פתוחות + מחוון</button>
+            </div>
+          </div>
+          ${state.quizTab === "mc" ? renderMCView() : renderOpenView()}
+        </div>
+      `;
+    }
+
+    function renderMCView() {
+      if (!state.quizActive) {
+        const mCount = state.savedMistakes.length;
+        return `
+          <div class="card" style="max-width:740px; margin:0 auto;">
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">סינון לפי נושא</div>
+                <select class="input-field" onchange="state.quizTopic=this.value">
+                  <option value="all" ${state.quizTopic === "all" ? "selected" : ""}>כל החומר (30 שאלות)</option>
+                  <option value="u1" ${state.quizTopic === "u1" ? "selected" : ""}>יחידה 1: תנועת הנאורות</option>
+                  <option value="u2" ${state.quizTopic === "u2" ? "selected" : ""}>יחידה 2: ההתיישבות והמושבות</option>
+                  <option value="u3" ${state.quizTopic === "u3" ? "selected" : ""}>יחידה 3: הסכסוך וההסלמה</option>
+                  <option value="u4" ${state.quizTopic === "u4" ? "selected" : ""}>יחידה 4: עצמאות, מלחמה וחוקה</option>
+                  <option value="mistakes" ${state.quizTopic === "mistakes" ? "selected" : ""}>🎯 תרגול טעויות שמורות (${mCount})</option>
+                </select>
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">אורך המבחן</div>
+                <select class="input-field" onchange="state.quizLen=this.value">
+                  <option value="10" ${state.quizLen === "10" ? "selected" : ""}>10 שאלות (אימון מהיר)</option>
+                  <option value="15" ${state.quizLen === "15" ? "selected" : ""}>15 שאלות (מבחן בינוני)</option>
+                  <option value="all" ${state.quizLen === "all" ? "selected" : ""}>כל השאלות בנושא</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:16px;">
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">מתי לראות תשובה והסבר?</div>
+                <div class="seg-control" style="width:100%;">
+                  <button class="seg-btn ${state.quizCheckMode === "instant" ? "active" : ""}" style="flex:1;" onclick="state.quizCheckMode='instant'; renderView()">⚡ בדיקה מיידית</button>
+                  <button class="seg-btn ${state.quizCheckMode === "end" ? "active" : ""}" style="flex:1;" onclick="state.quizCheckMode='end'; renderView()">📋 בסוף המבחן</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">תצוגת השאלות</div>
+                <div class="seg-control" style="width:100%;">
+                  <button class="seg-btn ${state.quizDisplayMode === "single" ? "active" : ""}" style="flex:1;" onclick="state.quizDisplayMode='single'; renderView()">🃏 שאלה-שאלה</button>
+                  <button class="seg-btn ${state.quizDisplayMode === "all" ? "active" : ""}" style="flex:1;" onclick="state.quizDisplayMode='all'; renderView()">📄 הכל ברצף (דף)</button>
+                </div>
+              </div>
+            </div>
+
+            ${mCount > 0 ? `<div class="card-elev" style="margin-bottom:14px; font-size:0.86rem; color:var(--accent-gold);">🎯 ${formatMistakeBanner(mCount)}</div>` : ""}
+
+            <div style="text-align:center;">
+              <button class="btn btn-primary" style="min-width:200px;" onclick="startQuiz()">🚀 התחל מבחן</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.quizSubmitted) return renderQuizResults();
+
+      const pool = state.quizPool;
+      const ansCount = Object.keys(state.quizAnswers).length;
+
+      if (state.quizDisplayMode === "all") {
+        return `
+          <div style="max-width:780px; margin:0 auto;">
+            <div class="card" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <span class="badge badge-gold">ענית על <span id="q-ans-count" class="ltr">${ansCount} / ${pool.length}</span></span>
+                <span class="badge badge-muted">${state.quizCheckMode === "instant" ? "⚡ בדיקה מיידית" : "📋 בדיקה בסוף"}</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-outline btn-sm" onclick="state.quizActive=false; renderView()">⚙ הגדרות</button>
+                <button class="btn btn-emerald btn-sm" onclick="submitQuiz()">🏁 הגש מבחן</button>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              ${pool.map((q, i) => renderQuestionCardHTML(q, i)).join("")}
+            </div>
+            <div style="text-align:center; margin-top:18px;">
+              <button class="btn btn-emerald" onclick="submitQuiz()">🏁 הגש מבחן וצפה בציון</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const i = state.quizIndex, q = pool[i];
+      return `
+        <div style="max-width:780px; margin:0 auto;">
+          <div class="card" style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <span class="badge badge-gold">שאלה ${ltr(`${i + 1} / ${pool.length}`)} • ענית: <span id="q-ans-count" class="ltr">${ansCount} / ${pool.length}</span></span>
+              <button class="btn btn-outline btn-sm" onclick="state.quizActive=false; renderView()">⚙ חזרה להגדרות</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;" id="q-pills-row">
+              ${pool.map((item, idx) => {
+                const a = state.quizAnswers[idx];
+                let cls = idx === i ? "current" : "";
+                if (typeof a === "number") {
+                  if (state.quizCheckMode === "instant") cls += a === item.ans ? " ok" : " bad";
+                  else cls += " answered";
+                }
+                return `<button class="q-pill ${cls}" id="q-pill-${idx}" onclick="state.quizIndex=${idx}; renderView()">${idx + 1}</button>`;
+              }).join("")}
+            </div>
+          </div>
+
+          ${renderQuestionCardHTML(q, i)}
+
+          <div style="display:flex; justify-content:space-between; margin-top:14px;">
+            <button class="btn btn-outline btn-sm" ${i === 0 ? "disabled" : ""} onclick="state.quizIndex--; renderView()">→ קודמת</button>
+            ${i < pool.length - 1
+              ? `<button class="btn btn-primary btn-sm" onclick="state.quizIndex++; renderView()">הבאה ←</button>`
+              : `<button class="btn btn-emerald btn-sm" onclick="submitQuiz()">🏁 הגש מבחן</button>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestionCardHTML(q, i) {
+      const chosen = state.quizAnswers[i];
+      const answered = typeof chosen === "number";
+      const reveal = state.quizCheckMode === "instant" && answered;
+      return `
+        <div class="card" id="q-card-${i}">
+          <h3 style="font-size:1.15rem; margin-bottom:12px;">${i + 1}. ${q.q}</h3>
+          <div>
+            ${q.opts.map((opt, oi) => {
+              let cls = "";
+              if (reveal) { if (oi === q.ans) cls = "correct"; else if (oi === chosen) cls = "wrong"; }
+              else if (chosen === oi) cls = "picked";
+              return `<button class="quiz-opt ${cls}" ${reveal ? "disabled" : ""} onclick="pickQuizOpt(${i},${oi})"><span class="badge badge-muted">${["א","ב","ג","ד"][oi]}</span><span>${opt}</span></button>`;
+            }).join("")}
+          </div>
+          ${reveal ? `<div class="card-elev" style="margin-top:8px; font-size:0.88rem;"><strong>${chosen === q.ans ? "✅ תשובה נכונה!" : "❌ לא מדויק:"}</strong> ${q.exp}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function startQuiz() {
+      let pool = QUIZ_BANK;
+      if (state.quizTopic === "mistakes") {
+        pool = QUIZ_BANK.filter((q) => state.savedMistakes.includes(q.id));
+        if (!pool.length) { showToast("אין טעויות שמורות כרגע — בחר נושא אחר!"); return; }
+      } else if (state.quizTopic !== "all") {
+        pool = QUIZ_BANK.filter((q) => q.unit === state.quizTopic);
+      }
+      pool = [...pool].sort(() => Math.random() - 0.5);
+      if (state.quizLen !== "all") pool = pool.slice(0, Number(state.quizLen));
+      state.quizPool = pool;
+      state.quizIndex = 0;
+      state.quizAnswers = {};
+      state.quizSubmitted = false;
+      state.quizActive = true;
+      renderView();
+    }
+
+    function pickQuizOpt(i, oi) {
+      const q = state.quizPool[i];
+      if (!q) return;
+      if (state.quizCheckMode === "instant" && typeof state.quizAnswers[i] === "number") return;
+      state.quizAnswers[i] = oi;
+
+      if (state.quizCheckMode === "instant") {
+        if (oi === q.ans) {
+          awardXP(10, "תשובה נכונה", `q_${q.id}`);
+          state.savedMistakes = state.savedMistakes.filter((id) => id !== q.id);
+        } else if (!state.savedMistakes.includes(q.id)) {
+          state.savedMistakes.push(q.id);
+        }
+        saveState();
+      }
+
+      // Surgical in-place update — zero flash!
+      const card = $(`q-card-${i}`);
+      if (card) card.outerHTML = renderQuestionCardHTML(q, i);
+      const cnt = $("q-ans-count");
+      if (cnt) cnt.textContent = `${Object.keys(state.quizAnswers).length} / ${state.quizPool.length}`;
+      const pill = $(`q-pill-${i}`);
+      if (pill) {
+        pill.classList.remove("answered","ok","bad");
+        if (state.quizCheckMode === "instant") pill.classList.add(oi === q.ans ? "ok" : "bad");
+        else pill.classList.add("answered");
+      }
+    }
+
+    function submitQuiz() {
+      const pool = state.quizPool;
+      let ok = 0;
+      pool.forEach((q, i) => {
+        if (state.quizAnswers[i] === q.ans) {
+          ok++;
+          state.savedMistakes = state.savedMistakes.filter((id) => id !== q.id);
+        } else if (!state.savedMistakes.includes(q.id)) {
+          state.savedMistakes.push(q.id);
+        }
+      });
+      const score = pool.length ? Math.round((ok / pool.length) * 100) : 0;
+      state.quizSubmitted = true;
+      if (score >= 80) state.badges.quizAce = true;
+      awardXP(25, "הגשת מבחן!");
+      saveState();
+      renderView();
+    }
+
+    function renderQuizResults() {
+      const pool = state.quizPool;
+      let ok = 0;
+      pool.forEach((q, i) => { if (state.quizAnswers[i] === q.ans) ok++; });
+      const score = pool.length ? Math.round((ok / pool.length) * 100) : 0;
+      return `
+        <div class="card" style="max-width:780px; margin:0 auto;">
+          <div style="text-align:center; padding-bottom:16px; border-bottom:1px solid var(--border-color);">
+            <div style="font-size:2.4rem;">${score >= 80 ? "🏆" : "📚"}</div>
+            <h3 style="font-size:1.65rem; margin-top:4px;">ציון: ${ltr(`${score} / 100`)}</h3>
+            <p style="color:var(--text-secondary);">ענית נכון על ${ok} מתוך ${pool.length} שאלות</p>
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:12px;">
+              <button class="btn btn-primary btn-sm" onclick="state.quizActive=false; state.quizSubmitted=false; renderView()">🔄 מבחן חדש</button>
+              ${state.savedMistakes.length ? `<button class="btn btn-crimson btn-sm" onclick="state.quizTopic='mistakes'; startQuiz()">🎯 תרגל טעויות שמורות (${state.savedMistakes.length})</button>` : ""}
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+            ${pool.map((q, i) => {
+              const a = state.quizAnswers[i], right = a === q.ans;
+              return `
+                <div style="padding:12px 14px; border-radius:12px; border:1px solid ${right ? "var(--accent-emerald)" : "var(--accent-crimson)"}; background:${right ? "var(--accent-emerald-soft)" : "var(--accent-crimson-soft)"};">
+                  <div style="font-weight:700;">${i + 1}. ${q.q}</div>
+                  ${!right ? `<div style="font-size:0.84rem; margin-top:3px;">התשובה שבחרת: ${typeof a === "number" ? q.opts[a] : "לא נענתה"}</div>` : ""}
+                  <div style="font-size:0.84rem; margin-top:3px;">התשובה הנכונה: <strong>${q.opts[q.ans]}</strong></div>
+                  <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:3px;">💡 ${q.exp}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOpenView() {
+      return `
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          ${OPEN_QS.map((oq, i) => {
+            const checks = state.openRubricChecks[oq.id] || [];
+            const pct = Math.round((checks.length / oq.rubric.length) * 100);
+            return `
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                  <h3 style="font-size:1.1rem;">שאלה ${i + 1}: ${oq.q}</h3>
+                  <span class="badge ${pct === 100 ? "badge-emerald" : "badge-gold"}" id="oq-score-${oq.id}">מחוון: ${ltr(`${pct}%`)}</span>
+                </div>
+                <textarea class="input-field" rows="3" placeholder="כתוב את תשובתך לפני פתיחת המחוון..." oninput="state.openAnswers['${oq.id}']=this.value; saveState()">${esc(state.openAnswers[oq.id] || "")}</textarea>
+                <details style="margin-top:10px;">
+                  <summary style="cursor:pointer; font-weight:700; color:var(--accent-gold);">📋 פתח מחוון לבדיקה עצמית</summary>
+                  <div style="margin-top:9px; display:flex; flex-direction:column; gap:7px;">
+                    ${oq.rubric.map((item, ri) => `
+                      <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; font-size:0.88rem;">
+                        <input type="checkbox" ${checks.includes(ri) ? "checked" : ""} onchange="toggleRubricCheck('${oq.id}',${ri},${oq.rubric.length})" style="margin-top:4px; accent-color:var(--accent-emerald);" />
+                        <span>${item}</span>
+                      </label>
+                    `).join("")}
+                  </div>
+                </details>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function toggleRubricCheck(id, ri, total) {
+      if (!Array.isArray(state.openRubricChecks[id])) state.openRubricChecks[id] = [];
+      const arr = state.openRubricChecks[id], pos = arr.indexOf(ri);
+      if (pos === -1) arr.push(ri); else arr.splice(pos, 1);
+      saveState();
+      const pct = Math.round((arr.length / total) * 100);
+      const b = $(`oq-score-${id}`);
+      if (b) { b.innerHTML = `מחוון: ${ltr(`${pct}%`)}`; b.className = `badge ${pct === 100 ? "badge-emerald" : "badge-gold"}`; }
+      if (pct === 100) awardXP(20, "תשובה פתוחה מלאה!", `oq_${id}`);
+    }
+
+    /* =========================================================================
+       11. TAB 7: GLOSSARY (SURGICAL FILTERING)
+       ========================================================================= */
+    function viewGlossary() {
+      const cats = ["הכל","נאורות","התיישבות","סכסוך והסלמה","עצמאות וחוקה","חוקה ומשטר"];
+      return `
+        <div>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">📖 מילון מושגים (${GLOSSARY.length})</h2>
+              <p class="section-sub">כל מושגי היסוד, החוקים והאירועים מיחידות ${ltr("1–4")}</p>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:15px;">
+            <input type="text" class="input-field" value="${esc(state.glossaryQuery)}" placeholder="חפש מושג או הגדרה..." oninput="state.glossaryQuery=this.value; updateGlossaryList()" />
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;" id="glossary-cats">
+              ${cats.map((c) => `<button class="btn btn-sm ${state.glossaryCat === c ? "btn-primary" : "btn-outline"}" data-gcat="${c}" onclick="setGlossaryCat('${c}')">${c}</button>`).join("")}
+            </div>
+          </div>
+          <div class="grid-2" id="glossary-grid">${renderGlossaryCards()}</div>
+        </div>
+      `;
+    }
+
+    function setGlossaryCat(c) {
+      state.glossaryCat = c;
+      document.querySelectorAll("[data-gcat]").forEach((b) => {
+        b.className = `btn btn-sm ${b.dataset.gcat === c ? "btn-primary" : "btn-outline"}`;
+      });
+      updateGlossaryList();
+    }
+
+    function renderGlossaryCards() {
+      const q = state.glossaryQuery.trim().toLowerCase();
+      const list = GLOSSARY.filter((g) => (state.glossaryCat === "הכל" || g.cat === state.glossaryCat) && (!q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)));
+      if (!list.length) return `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-secondary);">לא נמצאו מושגים תואמים</div>`;
+      return list.map((g) => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <h3 style="font-size:1.08rem;">${g.term}</h3>
+            <span class="badge badge-gold">${g.cat}</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">${g.def}</p>
+        </div>
+      `).join("");
+    }
+
+    function updateGlossaryList() {
+      if ($("glossary-grid")) $("glossary-grid").innerHTML = renderGlossaryCards();
+    }
+
+    /* =========================================================================
+       12. TAB 8: TIME MACHINE (RTL-SYNCED SLIDER + DIAL + 4 SPOILER-FREE CHAINS)
+       ========================================================================= */
+    function initChainOrder(ci = state.seqChainIdx) {
+      state.seqChainIdx = ci;
+      state.seqChecked = false;
+      let items = [...CHAINS[ci].items].sort(() => Math.random() - 0.5);
+      if (items.every((it, idx) => it.order === idx)) items.reverse();
+      state.seqOrder = items;
+    }
+
+    function renderTMDispatchHTML(stop, idx) {
+      const yrDisplay = /^\d/.test(stop.year) ? ltr(stop.year) : stop.year;
+      return `
+        <div class="card" id="tm-dispatch-card" style="margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <div style="font-family:var(--font-display); font-size:1.75rem; font-weight:900; color:var(--accent-gold);">${yrDisplay}</div>
+              <h3 style="font-size:1.25rem; margin-top:2px;">${stop.title}</h3>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="badge badge-muted">📍 ${stop.loc}</span>
+              <span class="badge badge-gold">${ltr(`${idx + 1} / ${TIME_STOPS.length}`)}</span>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="card-elev">
+              <div style="font-weight:800; color:var(--accent-gold); margin-bottom:4px;">📰 מה קורה עכשיו?</div>
+              <p style="font-size:0.9rem;">${stop.what}</p>
+            </div>
+            <div class="card-elev">
+              <div style="font-weight:800; color:var(--accent-crimson); margin-bottom:4px;">🔥 תגובת הצדדים / השפעה</div>
+              <p style="font-size:0.9rem;">${stop.impact}</p>
+            </div>
+            <div class="card-elev">
+              <div style="font-weight:800; color:var(--accent-emerald); margin-bottom:4px;">💡 עיקרון הנאורות בפעולה</div>
+              <p style="font-size:0.9rem;">${stop.enl}</p>
+            </div>
+            <div class="card-elev">
+              <div style="font-weight:800; color:var(--accent-gold); margin-bottom:4px;">🎯 טיפ למבחן</div>
+              <p style="font-size:0.9rem;">${stop.tip}</p>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <button class="btn btn-outline btn-sm" ${idx === 0 ? "disabled" : ""} onclick="setTMStop(${idx - 1})">→ תחנה קודמת</button>
+            <button class="btn btn-primary btn-sm" ${idx === TIME_STOPS.length - 1 ? "disabled" : ""} onclick="setTMStop(${idx + 1})">תחנה הבאה ←</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function viewTimeMachine() {
+      if (!state.seqOrder.length) initChainOrder(state.seqChainIdx);
+      const stop = TIME_STOPS[state.tmStopIdx] || TIME_STOPS[0];
+      const clue = DIAL_CLUES[state.dialIdx] || DIAL_CLUES[0];
+      const chain = CHAINS[state.seqChainIdx];
+      const { cur } = getRankInfo();
+
+      return `
+        <div>
+          <div class="section-header">
+            <div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                <span class="badge badge-gold nowrap">⏳ קונסולת זמן • ${ltr("1607–1791")}</span>
+                <span class="badge badge-muted nowrap">🏆 דרגה: ${cur.title}</span>
+              </div>
+              <h2 class="section-title">מכונת הזמן של המהפכה האמריקאית</h2>
+            </div>
+            <div class="seg-control">
+              <button class="seg-btn ${state.tmMode === "explore" ? "active" : ""}" onclick="state.tmMode='explore'; renderView()">🧭 סיור בזמן</button>
+              <button class="seg-btn ${state.tmMode === "game" ? "active" : ""}" onclick="state.tmMode='game'; renderView()">🔧 תקן את הציר!</button>
+            </div>
+          </div>
+
+          ${state.tmMode === "explore" ? `
+            <div class="tm-console">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.84rem; color:var(--text-secondary);">
+                <span>החליקו או בחרו תחנה כדי להשתגר בזמן:</span>
+                <span class="badge badge-gold" id="tm-slider-lbl">${/^\d/.test(stop.label) ? ltr(stop.label) : stop.label}</span>
+              </div>
+              <input type="range" id="tm-slider" dir="rtl" min="0" max="${TIME_STOPS.length - 1}" value="${state.tmStopIdx}" oninput="setTMStop(Number(this.value))" style="width:100%; accent-color:var(--accent-gold); cursor:pointer; margin-bottom:12px;" />
+              <div style="display:flex; flex-wrap:wrap; gap:6px;" id="tm-chips-row">
+                ${TIME_STOPS.map((s, i) => `<button class="tm-chip ${i === state.tmStopIdx ? "active" : ""}" data-tm-idx="${i}" onclick="setTMStop(${i})">${/^\d/.test(s.label) ? ltr(s.label) : s.label}</button>`).join("")}
+              </div>
+            </div>
+            ${renderTMDispatchHTML(stop, state.tmStopIdx)}
+          ` : `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <div class="seg-control">
+                <button class="seg-btn ${state.tmGame === "dial" ? "active" : ""}" onclick="state.tmGame='dial'; renderView()">🎯 אתר את השנה</button>
+                <button class="seg-btn ${state.tmGame === "seq" ? "active" : ""}" onclick="state.tmGame='seq'; renderView()">🧩 סדר את ההסלמה (4 שרשראות)</button>
+              </div>
+              ${state.tmGame === "dial" ? `<span class="badge badge-gold">ניקוד: ${ltr(state.dialScore)} • רצף: ${ltr(state.dialStreak)}</span>` : `<span class="badge badge-emerald">שרשראות שתוקנו: ${ltr(`${state.seqSolvedChains.length} / 4`)}</span>`}
+            </div>
+
+            ${state.tmGame === "dial" ? `
+              <div class="card" style="max-width:680px; margin:0 auto;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                  <span class="badge badge-gold">רמז ${ltr(`${state.dialIdx + 1} / ${DIAL_CLUES.length}`)}</span>
+                </div>
+                <h3 style="font-size:1.2rem; margin-bottom:14px;">"${clue.clue}"</h3>
+                <div class="grid-2">
+                  ${clue.opts.map((opt) => {
+                    let cls = "";
+                    if (state.dialPicked !== null) {
+                      if (opt === clue.year) cls = "correct";
+                      else if (opt === state.dialPicked) cls = "wrong";
+                    }
+                    return `<button class="quiz-opt ${cls}" style="justify-content:center; font-weight:800; font-size:1.05rem;" ${state.dialPicked !== null ? "disabled" : ""} onclick="answerDial('${opt}')">${ltr(opt)}</button>`;
+                  }).join("")}
+                </div>
+                ${state.dialPicked !== null ? `
+                  <div class="card-elev" style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <span><strong>${state.dialPicked === clue.year ? "✅ בול בזמן!" : "❌ פספוס:"}</strong> ${clue.exp}</span>
+                    <button class="btn btn-primary btn-sm" onclick="nextDial()">הרמז הבא ←</button>
+                  </div>
+                ` : ""}
+              </div>
+            ` : `
+              <div style="display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px;">
+                ${CHAINS.map((ch, ci) => {
+                  const solved = state.seqSolvedChains.includes(ch.num);
+                  return `<button class="btn btn-sm ${state.seqChainIdx === ci ? "btn-primary" : "btn-outline"}" onclick="initChainOrder(${ci}); renderView()"><span class="badge badge-muted">${ch.num}</span> ${ch.short} (${ltr(ch.range)}) ${solved ? "✓" : ""}</button>`;
+                }).join("")}
+              </div>
+              <div class="card" style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div><strong>שרשרת ${chain.num}: ${chain.short} (${ltr(chain.range)})</strong> — השנים ייחשפו רק אחרי הבדיקה!</div>
+                <div style="display:flex; gap:8px;">
+                  <button class="btn btn-emerald btn-sm" onclick="checkSeqOrder()">✓ בדוק סדר</button>
+                  <button class="btn btn-outline btn-sm" onclick="initChainOrder(${state.seqChainIdx}); renderView()">🔀 ערבב</button>
+                </div>
+              </div>
+              <div class="chrono-list" id="seq-list">
+                ${state.seqOrder.map((it, idx) => {
+                  const cls = state.seqChecked ? (it.order === idx ? "correct" : "wrong") : "";
+                  return `
+                    <div class="chrono-card ${cls}" data-item-id="${it.id}">
+                      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                        <div class="drag-grip">⋮⋮</div>
+                        <div class="chrono-pos-badge">#${idx + 1}</div>
+                        <div style="font-weight:700; font-size:0.93rem;">${it.text}</div>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                        ${state.seqChecked ? `<span class="badge ${it.order === idx ? "badge-emerald" : "badge-crimson"}">${/^\d/.test(it.year) ? ltr(it.year) : it.year}</span>` : ""}
+                        <button class="seq-arrow-btn" ${idx === 0 ? "disabled" : ""} onclick="moveSeqItem(${idx},-1)">▲</button>
+                        <button class="seq-arrow-btn" ${idx === state.seqOrder.length - 1 ? "disabled" : ""} onclick="moveSeqItem(${idx},1)">▼</button>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `}
+          `}
+        </div>
+      `;
+    }
+
+    function setTMStop(idx) {
+      idx = Math.max(0, Math.min(TIME_STOPS.length - 1, idx));
+      state.tmStopIdx = idx;
+      const stop = TIME_STOPS[idx];
+      if ($("tm-slider")) $("tm-slider").value = String(idx);
+      if ($("tm-slider-lbl")) $("tm-slider-lbl").innerHTML = /^\d/.test(stop.label) ? ltr(stop.label) : stop.label;
+      document.querySelectorAll("[data-tm-idx]").forEach((b) => b.classList.toggle("active", Number(b.dataset.tmIdx) === idx));
+      const card = $("tm-dispatch-card");
+      if (card) card.outerHTML = renderTMDispatchHTML(stop, idx);
+    }
+
+    function answerDial(opt) {
+      if (state.dialPicked !== null) return;
+      const clue = DIAL_CLUES[state.dialIdx];
+      state.dialPicked = opt;
+      if (opt === clue.year) {
+        state.dialScore += 10; state.dialStreak++;
+        awardXP(10, "איתור שנה מדויק!", clue.id);
+      } else {
+        state.dialStreak = 0;
+      }
+      renderView();
+    }
+
+    function nextDial() {
+      state.dialIdx = (state.dialIdx + 1) % DIAL_CLUES.length;
+      state.dialPicked = null;
+      renderView();
+    }
+
+    function onSeqDrop(ids) {
+      const ch = CHAINS[state.seqChainIdx];
+      state.seqOrder = ids.map((id) => ch.items.find((x) => x.id === id)).filter(Boolean);
+      state.seqChecked = false;
+      renderView();
+    }
+
+    function moveSeqItem(idx, delta) {
+      const ni = idx + delta;
+      if (ni < 0 || ni >= state.seqOrder.length) return;
+      [state.seqOrder[idx], state.seqOrder[ni]] = [state.seqOrder[ni], state.seqOrder[idx]];
+      state.seqChecked = false;
+      renderView();
+    }
+
+    function checkSeqOrder() {
+      state.seqChecked = true;
+      const allOk = state.seqOrder.every((it, idx) => it.order === idx);
+      const chNum = CHAINS[state.seqChainIdx].num;
+      if (allOk) {
+        if (!state.seqSolvedChains.includes(chNum)) state.seqSolvedChains.push(chNum);
+        awardXP(25, `תיקון שרשרת ${chNum}!`, `seq_${chNum}`);
+        showToast("🏆 ציר הזמן תוקן במלואו!");
+      } else {
+        showToast("כמעט! השנים נחשפו כדי לעזור לך לתקן את הסדר.");
+      }
+      saveState();
+      renderView();
+    }
+
+    /* =========================================================================
+       13. MODALS, QUICK SEARCH & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    function openModal(id) {
+      if (id === "rank-modal") renderRankModal();
+      const el = $(id);
+      if (el) el.classList.add("open");
+    }
+    function closeAllModals() {
+      document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+    }
+    function openSearchModal() {
+      openModal("search-modal");
+      const inp = $("global-search-input");
+      if (inp) { inp.value = ""; renderSearchResults(""); setTimeout(() => inp.focus(), 40); }
+    }
+
+    function renderSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      const res = [];
+      SUMMARIES.forEach((s) => {
+        if (!q || s.title.toLowerCase().includes(q) || s.bullets.join(" ").toLowerCase().includes(q))
+          res.push({ title: `${s.title}`, badge: "סיכומים", view: "summaries", sel: `#acc-${s.id}` });
+      });
+      TIMELINE_EVENTS.forEach((t) => {
+        if (!q || t.title.toLowerCase().includes(q) || t.label.includes(q))
+          res.push({ title: `${t.label} — ${t.title}`, badge: "ציר זמן", view: "timeline", sel: null });
+      });
+      GLOSSARY.forEach((g) => {
+        if (!q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q))
+          res.push({ title: g.term, badge: "מילון", view: "glossary", sel: null });
+      });
+      TIME_STOPS.forEach((t, idx) => {
+        if (!q || t.title.toLowerCase().includes(q) || t.year.includes(q))
+          res.push({ title: `${t.year} — ${t.title}`, badge: "מכונת הזמן", view: "timemachine", sel: null, tmIdx: idx });
+      });
+      const box = $("global-search-results");
+      if (!box) return;
+      if (!res.length) { box.innerHTML = `<div style="text-align:center; padding:16px; color:var(--text-secondary);">לא נמצאו תוצאות</div>`; return; }
+      box.innerHTML = res.slice(0, 10).map((r) => `
+        <button class="search-result-item" onclick="closeAllModals(); ${typeof r.tmIdx === "number" ? `state.tmMode='explore'; state.tmStopIdx=${r.tmIdx};` : ""} navigateTo('${r.view}', ${r.sel ? `'${r.sel}'` : "null"})">
+          <span style="font-weight:700;">${r.title}</span>
+          <span class="badge badge-gold">${r.badge}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderRankModal() {
+      checkAutoBadges();
+      const { cur, next, pct } = getRankInfo();
+      const defs = [
+        ["firstStep","🌱","צעד ראשון","צברת את נקודות ה-XP הראשונות שלך"],
+        ["chronoChamp","📅","מסדר ההיסטוריה","פתרת 100% באתגר ציר הזמן"],
+        ["causeMaster","⛓️","אמן הסיבתיות","השלמת את משחק הסיבה והתוצאה"],
+        ["recallPro","🙈","זיכרון פנומנלי","חשפת 8 מושגים מטושטשים בסיכומים"],
+        ["quizAce","🏆","אלוף המבחן","קיבלת ציון 80+ במבחן התרגול"],
+        ["timeTraveler","🧭","נוסע בזמן","תיקנת לפחות 2 שרשראות במכונת הזמן"],
+        ["pomoHero","⏱️","אלוף הפומודורו","השלמת סבב מיקוד של 25 דקות"],
+        ["examReady","🎓","מוכן למבחן","סימנת את כל עמ' 35–48 + הערות הלוח"]
+      ];
+      if ($("rank-modal-body")) {
+        $("rank-modal-body").innerHTML = `
+          <div class="card-elev" style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:6px;">
+              <span>דרגה נוכחית: ${cur.title}</span>
+              <span style="color:var(--accent-gold);" class="ltr">${state.xp} XP</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:6px;">
+              ${next ? `עוד ${next.min - state.xp} XP לדרגה הבאה: ${next.title}` : "הגעת לדרגה הגבוהה ביותר — אב מייסד! 🎉"}
+            </div>
+          </div>
+          <div class="grid-2" style="gap:9px;">
+            ${defs.map(([k, ico, name, desc]) => {
+              const ok = !!state.badges[k];
+              return `<div style="padding:10px; border-radius:11px; border:1px solid ${ok ? "var(--accent-gold)" : "var(--border-color)"}; background:${ok ? "var(--accent-gold-soft)" : "var(--bg-elevated)"}; opacity:${ok ? 1 : 0.6};"><div style="font-weight:800; font-size:0.88rem;">${ico} ${name} ${ok ? "✓" : "🔒"}</div><div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">${desc}</div></div>`;
+            }).join("")}
+          </div>
+        `;
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearchModal(); return; }
+      if (e.key === "Escape") { if (typeof activeDragCleanup === "function") activeDragCleanup(); closeAllModals(); return; }
+      const modalOpen = !!document.querySelector(".modal-backdrop.open");
+      if (modalOpen || ["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName) || e.target.isContentEditable) return;
+      if (e.key >= "1" && e.key <= "8") { const n = NAV_ITEMS[Number(e.key) - 1]; if (n) navigateTo(n.id); }
+      else if (e.key.toLowerCase() === "d") toggleTheme();
+      else if (e.key === "?") openModal("shortcuts-modal");
+      else if (state.activeView === "flashcards") {
+        if (e.code === "Space") { e.preventDefault(); flipFC(); }
+        else if (e.key === "ArrowLeft") stepFC(1);
+        else if (e.key === "ArrowRight") stepFC(-1);
+      }
+    });
+
+    /* =========================================================================
+       14. BOOTSTRAP
+       ========================================================================= */
+    applyThemeAttr();
+    applyDeviceMode();
+    // Auto-resolve Study Hub back-link whether hosted at /history/v1.0/ or /history/
+    (function resolveHubBackLinks() {
+      const segs = window.location.pathname.split("/").filter(Boolean);
+      const lastDir = (segs[segs.length - 1] || "").includes(".") ? segs[segs.length - 2] : segs[segs.length - 1];
+      const inVersionSubfolder = /^(v?\d+(\.\d+)*([._-].*)?|alpha|beta|rc|draft|skeleton)/i.test(lastDir || "");
+      const up = inVersionSubfolder ? "../../" : "../";
+      const target = window.location.protocol === "file:" ? `${up}index.html` : up;
+      document.querySelectorAll("[data-hub-back]").forEach(a => a.setAttribute("href", target));
+    })();
+    renderNavs();
+    renderView();
+  </script>
+</body>
+</html>
