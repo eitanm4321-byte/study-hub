@@ -1,30 +1,3 @@
-<!--
-================================================================================
-  📂 מבנה התיקיות ל-GitHub Pages (Auto-Versioning Structure)
-================================================================================
-
-  your-repo-name/
-  ├── index.html                   <-- הקובץ הזה (פורטל הלימודים הראשי)
-  │
-  ├── history/                     <-- הפורטל מזהה אוטומטית כל תיקיית גרסה כאן!
-  │   ├── beta/
-  │   │   └── index.html
-  │   ├── v1.0/                    <-- פשוט העלה תיקייה חדשה (v1.1, v2.0...)
-  │   │   └── index.html               והפורטל יתעדכן לבד בלי לגעת בקובץ הזה!
-  │   └── v1.1/
-  │       └── index.html
-  │
-  ├── science/                     <-- עובד גם עם index.html ישיר וגם עם תיקיות גרסה
-  │   └── index.html
-  │
-  ├── arabic/
-  │   └── index.html
-  │
-  └── hebrew/                      <-- פעיל! מזהה אוטומטית תיקיות גרסה (beta, v1.0...)
-      └── index.html
-
-================================================================================
--->
 <!DOCTYPE html>
 <html lang="he" dir="rtl" data-theme="light" data-layout="pc">
 <head>
@@ -41,12 +14,13 @@
   <!-- Prevent theme flash before first paint -->
   <script>
     (function () {
-      var savedTheme = null;
       try {
-        savedTheme = localStorage.getItem("studyhub_theme");
-      } catch (e) {}
-      var prefersDark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+        const savedTheme = localStorage.getItem("studyhub_theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
     })();
   </script>
 
@@ -57,6 +31,7 @@
     :root {
       --font-sans: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
+      /* Light Palette */
       --bg-page: #f6f7fb;
       --bg-surface: #ffffff;
       --bg-surface-2: #f1f4f9;
@@ -443,7 +418,7 @@
 
     .spotlight-card {
       position: relative;
-      overflow: hidden;
+      overflow: visible;
       border-radius: var(--radius-lg);
       padding: 20px 22px;
       display: flex;
@@ -473,6 +448,8 @@
       inset-block-start: 0;
       inset-inline: 0;
       height: 4px;
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
       background: linear-gradient(90deg, var(--spot-from), var(--spot-to));
     }
 
@@ -652,57 +629,232 @@
       width: 100%;
     }
 
-    /* Auto-Version Picker Control */
+    /* Auto-Version Custom Dropdown Control */
     .version-picker {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 40px;
-      padding: 0 10px;
-      border-radius: 12px;
-      background: var(--bg-glass-strong);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-xs);
     }
 
     html[data-layout="phone"] .version-picker {
       width: 100%;
+    }
+
+    .version-trigger {
+      display: inline-flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 8px;
       height: 40px;
-    }
-
-    .version-picker-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .version-select {
-      border: none;
-      background: transparent;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--bg-glass-strong);
+      border: 1px solid var(--border-strong);
       color: var(--text-primary);
       font-size: 0.82rem;
-      font-weight: 800;
-      outline: none;
+      font-weight: 700;
       cursor: pointer;
-      padding: 3px 2px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    html[data-layout="phone"] .version-trigger {
+      width: 100%;
+    }
+
+    .version-trigger:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .version-trigger:active {
+      transform: scale(0.98);
+    }
+
+    .version-picker.open .version-trigger {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .version-trigger-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .version-trigger-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .version-trigger-val {
+      font-weight: 800;
+      color: var(--text-primary);
       direction: ltr;
     }
 
-    .version-select option {
+    .version-chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      transition: transform 0.22s var(--ease-out), color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .version-picker.open .version-chevron {
+      transform: rotate(180deg);
+      color: var(--accent-text);
+    }
+
+    .version-menu {
+      position: absolute;
+      top: calc(100% + 7px);
+      inset-inline-start: 0;
+      min-width: 215px;
+      max-width: 280px;
+      padding: 6px;
+      border-radius: 15px;
       background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px) scale(0.97);
+      transform-origin: top right;
+      transition: opacity 0.18s ease, transform 0.2s var(--ease-out), visibility 0.18s;
+    }
+
+    html[data-layout="phone"] .version-menu {
+      width: 100%;
+      max-width: none;
+    }
+
+    .version-picker.open .version-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .version-menu-header {
+      padding: 4px 9px 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .version-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
       color: var(--text-primary);
+      text-align: right;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .version-picker-sm {
+    .version-option:hover {
+      background: var(--bg-surface-2);
+    }
+
+    .version-option[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .version-opt-main {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
+    }
+
+    .version-opt-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .version-opt-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .version-option[aria-selected="true"] .version-opt-sub {
+      color: var(--accent-text);
+      opacity: 0.88;
+    }
+
+    .version-opt-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .version-tag-latest {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .version-tag-beta {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .version-check {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-text);
+      opacity: 0;
+    }
+
+    .version-option[aria-selected="true"] .version-check {
+      opacity: 1;
+    }
+
+    .version-picker-sm .version-trigger {
       height: 36px;
-      padding: 0 8px;
+      padding: 0 10px;
       border-radius: var(--radius-sm);
+      font-size: 0.78rem;
     }
 
-    .version-picker-sm .version-select {
-      font-size: 0.77rem;
+    .version-picker-sm .version-menu {
+      top: auto;
+      bottom: calc(100% + 7px);
+      transform-origin: bottom right;
+      transform: translateY(6px) scale(0.97);
+    }
+
+    .version-picker-sm.open .version-menu {
+      transform: translateY(0) scale(1);
     }
 
     /* Compact Countdown Panel */
@@ -911,9 +1063,14 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      overflow: hidden;
+      overflow: visible;
       box-shadow: var(--shadow-sm), var(--inner-highlight);
       transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.24s ease;
+    }
+
+    .subject-card.dropdown-open,
+    .spotlight-card.dropdown-open {
+      z-index: 35;
     }
 
     html[data-layout="pc"] .subject-card:not(.is-soon):hover {
@@ -925,6 +1082,8 @@
     .card-banner {
       position: relative;
       padding: 18px 18px 15px;
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
       background: linear-gradient(
         135deg,
         color-mix(in srgb, var(--card-from) 19%, var(--bg-surface)),
@@ -1319,7 +1478,7 @@
         accentSecondary: "#6366f1",
         status: "archive",
         folder: "science",
-        fallbackVersion: "v1.0",
+        fallbackVersion: "v1.1",
         description: "מבנה האטום, פרוטונים, נייטרונים ואלקטרונים, הטבלה המחזורית ויצירת יונים חיוביים ושליליים.",
         url: "./science/index.html",
         updatedAt: "המבחן הושלם",
@@ -1334,7 +1493,7 @@
         accentSecondary: "#0d9488",
         status: "archive",
         folder: "arabic",
-        fallbackVersion: "v1.0",
+        fallbackVersion: "v1.1",
         description: "כרטיסיות אוצר מילים, זיהוי אותיות וניקוד, פעלים שימושיים ומשפטים לתרגול.",
         url: "./arabic/index.html",
         updatedAt: "המבחן הושלם",
@@ -1454,6 +1613,14 @@
       return dirs;
     }
 
+    function buildVersionUrl(folder, dir) {
+      const cleanFolder = encodeURIComponent(folder);
+      const cleanDir = encodeURIComponent(dir);
+      return window.location.protocol === "file:"
+        ? `./${cleanFolder}/${cleanDir}/index.html`
+        : `./${cleanFolder}/${cleanDir}/`;
+    }
+
     /* =========================================================================
        🚀 לוגיקת הפורטל
        ========================================================================= */
@@ -1510,7 +1677,7 @@
       if (event && event.clientX && event.clientY) {
         x = event.clientX;
         y = event.clientY;
-      } else if (els.themeToggle) {
+      } else {
         const rect = els.themeToggle.getBoundingClientRect();
         x = rect.left + rect.width / 2;
         y = rect.top + rect.height / 2;
@@ -1521,8 +1688,8 @@
         Math.max(y, window.innerHeight - y)
       );
 
-      try {
-        const transition = document.startViewTransition(commitTheme);
+      const transition = document.startViewTransition(commitTheme);
+      if (transition && transition.ready) {
         transition.ready
           .then(() => {
             document.documentElement.animate(
@@ -1540,8 +1707,6 @@
             );
           })
           .catch(() => {});
-      } catch (e) {
-        commitTheme();
       }
     }
 
@@ -1560,7 +1725,6 @@
     function applyDeviceMode(mode) {
       state.deviceMode = mode;
       safeStorageSet("studyhub_device", mode);
-      safeStorageSet("studyhub_layout", mode);
 
       const resolved = mode === "auto" ? detectAutoDevice() : mode;
       document.documentElement.setAttribute("data-layout", resolved);
@@ -1585,9 +1749,42 @@
       if (state.deviceMode === "auto") applyDeviceMode("auto");
     });
 
-    /* --- 3. Apply Detected Versions to a Mounted Card --- */
-    function buildVersionUrl(folder, dir) {
-      return `./${encodeURIComponent(folder)}/${encodeURIComponent(dir)}/index.html`;
+    /* --- 3. Custom Version Picker Dropdown --- */
+    function closeAllVersionMenus(exceptPicker = null) {
+      document.querySelectorAll(".version-picker.open").forEach((picker) => {
+        if (picker === exceptPicker) return;
+        picker.classList.remove("open");
+        const trig = picker.querySelector("[data-version-trigger]");
+        if (trig) trig.setAttribute("aria-expanded", "false");
+        const card = picker.closest(".spotlight-card, .subject-card");
+        if (card) card.classList.remove("dropdown-open");
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".version-picker")) closeAllVersionMenus();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllVersionMenus();
+    });
+
+    function buildVersionPickerHTML(initialParsed, isSmall = false) {
+      const label = initialParsed ? escapeHTML(initialParsed.label) : "v1.0";
+      return `
+        <div class="version-picker${isSmall ? " version-picker-sm" : ""}" data-version-picker ${initialParsed ? "" : "hidden"}>
+          <button type="button" class="version-trigger" data-version-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="בחר גרסה">
+            <span class="version-trigger-left">
+              <span class="version-trigger-label">גרסה:</span>
+              <span class="version-trigger-val" data-version-current>${label}</span>
+            </span>
+            <svg class="version-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="version-menu" data-version-menu role="listbox" aria-label="רשימת גרסאות"></div>
+        </div>
+      `;
     }
 
     function applyVersionsToEntry(entry, versions) {
@@ -1597,13 +1794,50 @@
       const stagePill = el.querySelector("[data-stage-pill]");
       const betaNoteEl = el.querySelector("[data-beta-note]");
       const pickerWrap = el.querySelector("[data-version-picker]");
-      const selectEl = el.querySelector("[data-version-select]");
+      const triggerBtn = el.querySelector("[data-version-trigger]");
+      const currentValEl = el.querySelector("[data-version-current]");
+      const menuEl = el.querySelector("[data-version-menu]");
 
       entry.versions = versions;
+      let activeDir = versions[0].dir;
+
+      const renderMenuOptions = () => {
+        if (!menuEl) return;
+        const headerHTML = `<div class="version-menu-header"><span>גרסאות זמינות (${versions.length})</span><span>GitHub</span></div>`;
+        const optionsHTML = versions
+          .map((v, idx) => {
+            const isSelected = v.dir === activeDir;
+            const isLatest = idx === 0;
+            const subLabel = isLatest ? "הגרסה העדכנית ביותר" : v.isBeta ? "גרסת פיתוח מוקדמת" : "ארכיון גרסה";
+            const tagHTML = isLatest
+              ? `<span class="version-tag-latest">הכי חדש</span>`
+              : v.isBeta
+                ? `<span class="version-tag-beta">Beta</span>`
+                : "";
+            return `
+              <button type="button" class="version-option" role="option" data-dir="${escapeHTML(v.dir)}" aria-selected="${isSelected}">
+                <span class="version-opt-main">
+                  <span class="version-opt-title">${escapeHTML(v.label)}</span>
+                  <span class="version-opt-sub">${subLabel}</span>
+                </span>
+                <span class="version-opt-right">
+                  ${tagHTML}
+                  <svg class="version-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </button>
+            `;
+          })
+          .join("");
+        menuEl.innerHTML = headerHTML + optionsHTML;
+      };
 
       const setSelectedVersion = (ver) => {
         if (!ver) return;
+        activeDir = ver.dir;
         if (linkEl) linkEl.href = buildVersionUrl(project.folder, ver.dir);
+        if (currentValEl) currentValEl.textContent = ver.label;
         if (stagePill) {
           stagePill.innerHTML = `<span class="ltr">${escapeHTML(ver.label)}</span>`;
           stagePill.hidden = false;
@@ -1611,16 +1845,31 @@
         if (betaNoteEl) {
           betaNoteEl.hidden = !(ver.isBeta && project.betaNote);
         }
+        renderMenuOptions();
       };
 
-      if (selectEl) {
-        selectEl.innerHTML = versions
-          .map((v, idx) => `<option value="${escapeHTML(v.dir)}">${escapeHTML(v.label)}${idx === 0 ? " ★" : ""}</option>`)
-          .join("");
-        selectEl.onchange = () => {
-          const picked = versions.find((v) => v.dir === selectEl.value) || versions[0];
+      if (triggerBtn && pickerWrap && !triggerBtn.dataset.bound) {
+        triggerBtn.dataset.bound = "true";
+        triggerBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !pickerWrap.classList.contains("open");
+          closeAllVersionMenus(willOpen ? pickerWrap : null);
+          pickerWrap.classList.toggle("open", willOpen);
+          triggerBtn.setAttribute("aria-expanded", String(willOpen));
+          el.classList.toggle("dropdown-open", willOpen);
+        });
+      }
+
+      if (menuEl && !menuEl.dataset.bound) {
+        menuEl.dataset.bound = "true";
+        menuEl.addEventListener("click", (e) => {
+          const optBtn = e.target.closest(".version-option");
+          if (!optBtn) return;
+          e.stopPropagation();
+          const picked = (entry.versions || versions).find((v) => v.dir === optBtn.dataset.dir) || versions[0];
           setSelectedVersion(picked);
-        };
+          closeAllVersionMenus();
+        });
       }
 
       if (pickerWrap) {
@@ -1740,12 +1989,7 @@
                 <span>כניסה לאתר ההכנה</span>
                 <span aria-hidden="true">←</span>
               </a>
-              <label class="version-picker" data-version-picker ${initialParsed ? "" : "hidden"}>
-                <span class="version-picker-label">גרסה:</span>
-                <select class="version-select" data-version-select aria-label="בחר גרסה">
-                  ${initialParsed ? `<option value="${escapeHTML(initialParsed.dir)}">${escapeHTML(initialParsed.label)} ★</option>` : ""}
-                </select>
-              </label>
+              ${buildVersionPickerHTML(initialParsed, false)}
             </div>
           </div>
 
@@ -1786,12 +2030,7 @@
       const footerActionHTML = isSoon
         ? `<span class="soon-status-note"><span>⏳</span><span>יעלה לקראת המבחן</span></span>`
         : `<div class="card-footer-actions">
-             <label class="version-picker version-picker-sm" data-version-picker ${initialParsed ? "" : "hidden"}>
-               <span class="version-picker-label">גרסה:</span>
-               <select class="version-select" data-version-select aria-label="בחר גרסה">
-                 ${initialParsed ? `<option value="${escapeHTML(initialParsed.dir)}">${escapeHTML(initialParsed.label)} ★</option>` : ""}
-               </select>
-             </label>
+             ${buildVersionPickerHTML(initialParsed, true)}
              <a class="btn-launch" data-project-link href="${escapeHTML(initialUrl)}">
                <span>פתח אתר</span>
                <span aria-hidden="true">←</span>
