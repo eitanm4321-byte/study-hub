@@ -520,7 +520,7 @@ th{background:var(--sf2);font-weight:800;white-space:nowrap}
   <div class="wrap">
     <div class="hdr-in">
       <div class="brand">
-        <a id="hub-back-link" href="../../" class="hub-back">← <span dir="ltr">Study Hub</span></a>
+        <a id="hub-back-link" href="../../" onclick="return goBackToHub(event)" class="hub-back">← <span dir="ltr">Study Hub</span></a>
         <div class="logo" aria-hidden="true">
           <svg class="logo-spin" width="24" height="24" viewBox="0 0 36 36">
             <circle cx="18" cy="18" r="3.5" fill="#fff"/>
@@ -2285,25 +2285,35 @@ function resetPartC(){
   toast('דף העבודה והבנת הנקרא אופסו ועורבבו מחדש ↻ (ההתקדמות נשמרה)','#0369a1');
 }
 
+function getHubBackUrl(){
+  var path=window.location.pathname||'';
+  var m=path.match(/^(.*?)\/(?:history|science|arabic|hebrew)(?:\/.*)?$/i);
+  if(m){
+    var root=m[1]||'';
+    return window.location.protocol==='file:'?root+'/index.html':root+'/';
+  }
+  var segs=path.split('/').filter(Boolean);
+  var lastDir=(segs[segs.length-1]||'').indexOf('.')!==-1?segs[segs.length-2]:segs[segs.length-1];
+  var inVer=/^(v?\d+(\.\d+)*([._-].*)?|alpha|beta|rc|draft|skeleton)/i.test(lastDir||'');
+  var up=inVer?'../../':'../';
+  return window.location.protocol==='file:'?up+'index.html':up;
+}
+
+function goBackToHub(e){
+  if(window.location.protocol==='about:'||window.location.protocol==='blob:'||window.location.pathname==='srcdoc'){
+    if(e)e.preventDefault();
+    toast('באתר החי כפתור זה מחזיר ישירות ל-Study Hub!','#0369a1');
+    return false;
+  }
+  window.location.href=getHubBackUrl();
+  if(e)e.preventDefault();
+  return false;
+}
+
 /* ==================== BOOT & AUTO-RESTORE SAVED PROGRESS ==================== */
 document.addEventListener('DOMContentLoaded',function(){
-  (function(){
-    var path=window.location.pathname;
-    var m=path.match(/^(.*?)\/(?:history|science|arabic|hebrew)(?:\/.*)?$/i);
-    var target='../../';
-    if(m){
-      var root=m[1]||'';
-      target=window.location.protocol==='file:'?root+'/index.html':root+'/';
-    }else{
-      var segs=path.split('/').filter(Boolean);
-      var lastDir=(segs[segs.length-1]||'').indexOf('.')!==-1?segs[segs.length-2]:segs[segs.length-1];
-      var inVer=/^(v?\d+(\.\d+)*([._-].*)?|alpha|beta|rc|draft|skeleton)/i.test(lastDir||'');
-      var up=inVer?'../../':'../';
-      target=window.location.protocol==='file:'?up+'index.html':up;
-    }
-    var hb=document.getElementById('hub-back-link');
-    if(hb)hb.setAttribute('href',target);
-  })();
+  var hb=document.getElementById('hub-back-link');
+  if(hb)hb.setAttribute('href',getHubBackUrl());
   setTheme(gSt('sci_thm')==='light'?'light':'dark');
   var saved=gSt('sci_prog_v4')||gSt('sci_prog_v3')||gSt('sci_prog_v2')||gSt('sci_prog');
   if(saved){

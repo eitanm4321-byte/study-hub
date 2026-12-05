@@ -549,7 +549,7 @@
   <div class="app-shell">
     <!-- PC RIGHT SIDEBAR -->
     <aside class="sidebar" aria-label="תפריט ניווט">
-      <a href="../../" data-hub-back class="hub-back-link">← חזרה ל-<span class="ltr">Study Hub</span></a>
+      <a href="../../" data-hub-back onclick="return goBackToHub(event)" class="hub-back-link">← חזרה ל-<span class="ltr">Study Hub</span></a>
 
       <div class="brand-box">
         <div class="brand-emblem">📜</div>
@@ -583,7 +583,7 @@
     <div class="main-area">
       <header class="top-header">
         <div class="header-right">
-          <a href="../../" data-hub-back class="hub-back-link mobile-only">← <span class="ltr">Study Hub</span></a>
+          <a href="../../" data-hub-back onclick="return goBackToHub(event)" class="hub-back-link mobile-only">← <span class="ltr">Study Hub</span></a>
           <h1 class="header-page-title" id="header-page-title">לוח בקרה</h1>
           <span class="badge badge-gold ltr mobile-only">v1.0</span>
           <button class="mobile-xp-pill mobile-only" onclick="openModal('rank-modal')">
@@ -2926,25 +2926,34 @@
     /* =========================================================================
        14. BOOTSTRAP
        ========================================================================= */
-    applyThemeAttr();
-    applyDeviceMode();
-    // Auto-resolve Study Hub back-link from any folder depth or trailing slash
-    (function resolveHubBackLinks() {
-      const path = window.location.pathname;
+    function getHubBackUrl() {
+      const path = window.location.pathname || "";
       const m = path.match(/^(.*?)\/(?:history|science|arabic|hebrew)(?:\/.*)?$/i);
-      let target = "../../";
       if (m) {
         const root = m[1] || "";
-        target = window.location.protocol === "file:" ? `${root}/index.html` : `${root}/`;
-      } else {
-        const segs = path.split("/").filter(Boolean);
-        const lastDir = (segs[segs.length - 1] || "").includes(".") ? segs[segs.length - 2] : segs[segs.length - 1];
-        const inVersionSubfolder = /^(v?\d+(\.\d+)*([._-].*)?|alpha|beta|rc|draft|skeleton)/i.test(lastDir || "");
-        const up = inVersionSubfolder ? "../../" : "../";
-        target = window.location.protocol === "file:" ? `${up}index.html` : up;
+        return window.location.protocol === "file:" ? `${root}/index.html` : `${root}/`;
       }
-      document.querySelectorAll("[data-hub-back]").forEach(a => a.setAttribute("href", target));
-    })();
+      const segs = path.split("/").filter(Boolean);
+      const lastDir = (segs[segs.length - 1] || "").includes(".") ? segs[segs.length - 2] : segs[segs.length - 1];
+      const inVersionSubfolder = /^(v?\d+(\.\d+)*([._-].*)?|alpha|beta|rc|draft|skeleton)/i.test(lastDir || "");
+      const up = inVersionSubfolder ? "../../" : "../";
+      return window.location.protocol === "file:" ? `${up}index.html` : up;
+    }
+
+    function goBackToHub(e) {
+      if (window.location.protocol === "about:" || window.location.protocol === "blob:" || window.location.pathname === "srcdoc") {
+        if (e) e.preventDefault();
+        showToast("באתר החי כפתור זה מחזיר ישירות ל-Study Hub!");
+        return false;
+      }
+      window.location.href = getHubBackUrl();
+      if (e) e.preventDefault();
+      return false;
+    }
+
+    applyThemeAttr();
+    applyDeviceMode();
+    document.querySelectorAll("[data-hub-back]").forEach(a => a.setAttribute("href", getHubBackUrl()));
     renderNavs();
     renderView();
   </script>
