@@ -1,123 +1,145 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="light" data-layout="pc">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מיקוד למבחן בעברית – שכבת ח' | 14.12.26</title>
+  <meta name="color-scheme" content="light dark" />
+  <title>פורטל הלימודים שלי | Study Hub</title>
+
+  <!-- Google Font: Heebo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem("studyhub_theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
   <style>
-    /* =====================================================================
-       1. DESIGN TOKENS & THEME VARIABLES (ZERO EXTERNAL DEPENDENCIES)
-       ===================================================================== */
+    /* =========================================================================
+       1. Design Tokens (Light & Dark Themes)
+       ========================================================================= */
     :root {
-      --bg-page: #f4f6fb;
+      --font-sans: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      /* Light Palette */
+      --bg-page: #f6f7fb;
       --bg-surface: #ffffff;
-      --bg-subtle: #eef2f8;
-      --bg-accent-soft: #e0e7ff;
-      --bg-teal-soft: #ccfbf1;
-      --bg-emerald-soft: #dcfce7;
-      --bg-rose-soft: #ffe4e6;
-      --bg-amber-soft: #fef3c7;
+      --bg-surface-2: #f1f4f9;
+      --bg-glass: rgba(255, 255, 255, 0.76);
+      --bg-glass-strong: rgba(255, 255, 255, 0.88);
+      --glow-1: rgba(217, 119, 6, 0.14);
+      --glow-2: rgba(79, 70, 229, 0.12);
 
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-subtle: #64748b;
-      --text-accent: #3730a3;
-      --text-teal: #0f766e;
-      --text-emerald: #15803d;
-      --text-rose: #be123c;
-      --text-amber: #b45309;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
 
-      --border-subtle: #dbe2ee;
-      --border-strong: #cbd5e1;
-      --ring-accent: #4f46e5;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 
-      --hero-start: #3730a3;
-      --hero-mid: #2563eb;
-      --hero-end: #0d9488;
-      --hero-text: #ffffff;
-      --hero-panel: rgba(255, 255, 255, 0.14);
-      --hero-panel-border: rgba(255, 255, 255, 0.25);
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --accent-text: #4338ca;
 
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --shadow-dock: 0 -6px 24px rgba(15, 23, 42, 0.12);
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 14px -4px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 32px -10px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 26px 60px -16px rgba(15, 23, 42, 0.18);
 
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 20px;
-      --radius-pill: 999px;
+      --radius-sm: 11px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 28px;
+      --radius-full: 999px;
 
-      --theme-transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    html.dark {
-      --bg-page: #090d16;
+    html[data-theme="dark"] {
+      --bg-page: #080c15;
       --bg-surface: #111827;
-      --bg-subtle: #1b2436;
-      --bg-accent-soft: rgba(99, 102, 241, 0.2);
-      --bg-teal-soft: rgba(20, 184, 166, 0.18);
-      --bg-emerald-soft: rgba(34, 197, 94, 0.18);
-      --bg-rose-soft: rgba(244, 63, 94, 0.2);
-      --bg-amber-soft: rgba(245, 158, 11, 0.2);
+      --bg-surface-2: #182235;
+      --bg-glass: rgba(17, 24, 39, 0.76);
+      --bg-glass-strong: rgba(17, 24, 39, 0.88);
+      --glow-1: rgba(245, 158, 11, 0.18);
+      --glow-2: rgba(99, 102, 241, 0.2);
 
-      --text-main: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --text-subtle: #94a3b8;
-      --text-accent: #a5b4fc;
-      --text-teal: #5eead4;
-      --text-emerald: #86efac;
-      --text-rose: #fda4af;
-      --text-amber: #fcd34d;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
 
-      --border-subtle: #243046;
-      --border-strong: #334155;
-      --ring-accent: #818cf8;
+      --border-subtle: rgba(148, 163, 184, 0.13);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
-      --hero-start: #1e1b4b;
-      --hero-mid: #172554;
-      --hero-end: #134e4a;
-      --hero-text: #f8fafc;
-      --hero-panel: rgba(15, 23, 42, 0.55);
-      --hero-panel-border: rgba(148, 163, 184, 0.28);
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --accent-text: #a5b4fc;
 
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
-      --shadow-dock: 0 -8px 26px rgba(0, 0, 0, 0.55);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 18px 38px -12px rgba(0, 0, 0, 0.62);
+      --shadow-lg: 0 28px 65px -16px rgba(0, 0, 0, 0.75);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      :root, html.dark {
-        --theme-transition: none;
-      }
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+    /* =========================================================================
+       2. View Transitions Circular Ripple + CSS Fallback
+       ========================================================================= */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
     }
 
-    /* =====================================================================
-       2. RESET & BASE LAYOUT
-       ===================================================================== */
+    ::view-transition-old(root) { z-index: 1; }
+    ::view-transition-new(root) { z-index: 9999; }
+
+    html.theme-fallback,
+    html.theme-fallback *,
+    html.theme-fallback *::before,
+    html.theme-fallback *::after {
+      transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        color 0.25s ease,
+        box-shadow 0.35s ease !important;
+    }
+
+    /* =========================================================================
+       3. Reset & Base
+       ========================================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      padding: 0 0 104px 0; /* Generous bottom space so fixed tab bar never covers content */
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Hebrew", Arial, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.6;
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
       overflow-x: hidden;
-      transition: var(--theme-transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
     }
 
     a {
@@ -125,2451 +147,1999 @@
       text-decoration: none;
     }
 
-    button, input {
-      font-family: inherit;
-    }
-
-    :focus-visible {
-      outline: 2.5px solid var(--ring-accent);
-      outline-offset: 2px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 960px;
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 16px;
-      padding-right: 16px;
-      transition: var(--theme-transition);
-    }
-
-    .hidden {
+    [hidden] {
       display: none !important;
     }
 
-    /* =====================================================================
-       3. DEVICE LAYOUT MODES: AUTO, PC ("מחשב"), PHONE ("טלפון")
-       ===================================================================== */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
+    .ltr {
       direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
     }
 
-    @media (min-width: 768px) {
-      .container {
-        padding-left: 24px;
-        padding-right: 24px;
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .ambient-bg::before,
+    .ambient-bg::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+    }
+
+    .ambient-bg::before {
+      width: 560px;
+      height: 560px;
+      top: -220px;
+      inset-inline-start: -140px;
+      background: var(--glow-1);
+    }
+
+    .ambient-bg::after {
+      width: 500px;
+      height: 500px;
+      top: -160px;
+      inset-inline-end: -130px;
+      background: var(--glow-2);
+    }
+
+    /* =========================================================================
+       4. Responsive Shell (PC vs Phone Modes)
+       ========================================================================= */
+    .app-shell {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+      transition: max-width 0.35s var(--ease-out), padding 0.35s var(--ease-out);
+    }
+
+    html[data-layout="phone"] .app-shell {
+      max-width: 450px;
+      padding: 14px 14px 52px;
+    }
+
+    @media (min-width: 620px) {
+      html[data-layout="phone"] body {
+        padding-block: 18px;
       }
-      .cards-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+
+      html[data-layout="phone"] .app-shell {
+        background: var(--bg-page);
+        border: 1px solid var(--border-strong);
+        border-radius: 32px;
+        box-shadow: var(--shadow-lg);
+        min-height: calc(100vh - 36px);
       }
-      .hero-grid {
-        grid-template-columns: 1.35fr 1fr;
-        gap: 24px;
-      }
     }
 
-    /* Force PC ("מחשב") layout regardless of viewport width */
-    html.force-pc .container {
-      max-width: 1240px;
-      padding-left: 28px;
-      padding-right: 28px;
-    }
-
-    html.force-pc .cards-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    html.force-pc .hero-grid {
-      grid-template-columns: 1.4fr 1fr;
-      gap: 28px;
-    }
-
-    html.force-pc .bottom-tab-btn {
-      font-size: 0.98rem;
-      padding: 12px 16px;
-    }
-
-    /* Force Phone ("טלפון") compact single-column layout regardless of screen width */
-    html.force-phone .container {
-      max-width: 420px;
-      padding-left: 12px;
-      padding-right: 12px;
-    }
-
-    html.force-phone .cards-grid,
-    html.force-phone .hero-grid {
-      grid-template-columns: 1fr;
+    /* =========================================================================
+       5. Sleek Top Navigation Bar
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm), var(--inner-highlight);
     }
 
-    html.force-phone .hero-title {
-      font-size: 1.45rem;
-    }
-
-    html.force-phone .bottom-tab-btn {
-      font-size: 0.72rem;
-      padding: 8px 4px;
-      gap: 3px;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    /* =====================================================================
-       4. HEADER, CONTROLS, COUNTDOWN & PROGRESS
-       ===================================================================== */
-    .hero-header {
-      background: linear-gradient(135deg, var(--hero-start), var(--hero-mid) 55%, var(--hero-end));
-      color: var(--hero-text);
-      padding: 20px 0 26px;
-      box-shadow: var(--shadow-md);
-      transition: var(--theme-transition);
-    }
-
-    .topbar {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .topbar-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    @media (min-width: 700px) {
-      .topbar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .topbar-group {
-        justify-content: flex-start;
-      }
-    }
-
-    html.force-pc .topbar {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    html.force-phone .topbar {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    html.force-phone .topbar-group {
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    /* =====================================================================
-       4. HEADER, CONTROLS, COUNTDOWN & PROGRESS
-       ===================================================================== */
-    .hero-header {
-      background: linear-gradient(135deg, var(--hero-start), var(--hero-mid) 55%, var(--hero-end));
-      color: var(--hero-text);
-      padding: 20px 0 26px;
-      box-shadow: var(--shadow-md);
-      transition: var(--theme-transition);
-    }
-
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .topbar-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hub-back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
+    html[data-layout="phone"] .topbar {
+      top: 8px;
+      padding: 9px 10px;
+      margin-bottom: 16px;
       border-radius: var(--radius-md);
-      background: var(--hero-panel);
-      border: 1px solid var(--hero-panel-border);
-      color: var(--hero-text);
-      font-size: 0.875rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--theme-transition);
+      flex-wrap: wrap;
     }
 
-    .hub-back-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
     }
 
-    .exam-chip {
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #fff;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    html[data-layout="phone"] .topbar-controls {
+      width: 100%;
+      justify-content: space-between;
+      padding-top: 7px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .device-switcher {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--hero-panel);
-      border: 1px solid var(--hero-panel-border);
-      font-size: 0.8125rem;
-      font-weight: 600;
-    }
-
-    .device-segmented {
-      display: inline-flex;
-      align-items: center;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
       padding: 3px;
-      border-radius: var(--radius-md);
-      background: var(--hero-panel);
-      border: 1px solid var(--hero-panel-border);
       gap: 2px;
     }
 
     .device-btn {
-      border: none;
-      background: transparent;
-      color: var(--hero-text);
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--theme-transition);
-    }
-
-    .device-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .device-btn.is-active {
-      background: #ffffff;
-      color: #1e1b4b;
-      box-shadow: var(--shadow-sm);
-    }
-
-    html.dark .device-btn.is-active {
-      background: #e0e7ff;
-      color: #0f172a;
-    }
-
-    .action-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--hero-panel-border);
-      background: var(--hero-panel);
-      color: var(--hero-text);
-      font-size: 0.8125rem;
-      font-weight: 700;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: var(--radius-full);
+      font-size: 0.79rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: var(--theme-transition);
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .action-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
+    .device-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
     }
 
-    .reset-btn {
-      background: rgba(190, 18, 60, 0.35);
-      border-color: rgba(254, 205, 211, 0.45);
+    .device-btn:hover { color: var(--text-primary); }
+
+    .device-btn[aria-pressed="true"] {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-xs);
     }
 
-    .reset-btn:hover {
-      background: rgba(190, 18, 60, 0.55);
+    html[data-layout="phone"] .device-btn {
+      padding: 6px 9px;
+      font-size: 0.76rem;
     }
 
-    .confirm-inline {
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      transform: scale(1.05);
+    }
+
+    .theme-btn:active { transform: scale(0.94); }
+    .theme-btn svg { width: 19px; height: 19px; }
+
+    .theme-btn .icon-sun { display: none; }
+    .theme-btn .icon-moon { display: block; }
+    html[data-theme="dark"] .theme-btn .icon-sun { display: block; color: #fbbf24; }
+    html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+
+    /* =========================================================================
+       6. Initial Page Entrance Animation (Played Once Only)
+       ========================================================================= */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .enter-once {
+      animation: fadeSlideUp 0.5s var(--ease-out) both;
+    }
+
+    /* =========================================================================
+       7. Featured "Next Exam" Spotlight Hero Cards (Compact 2-Column Grid)
+       ========================================================================= */
+    .spotlight-section {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .spotlight-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    html[data-layout="phone"] .spotlight-section {
+      grid-template-columns: 1fr;
+      gap: 13px;
+      margin-bottom: 18px;
+    }
+
+    .spotlight-card {
+      position: relative;
+      overflow: visible;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--spot-from) 24%, transparent), transparent 58%),
+        radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--spot-to) 20%, transparent), transparent 60%),
+        var(--bg-surface);
+      border: 1px solid color-mix(in srgb, var(--spot-from) 32%, var(--border-subtle));
+      box-shadow: var(--shadow-md), var(--inner-highlight);
+    }
+
+    html[data-theme="dark"] .spotlight-card {
+      background:
+        radial-gradient(110% 130% at 0% 0%, color-mix(in srgb, var(--spot-from) 28%, transparent), transparent 55%),
+        radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--spot-to) 22%, transparent), transparent 58%),
+        var(--bg-surface);
+    }
+
+    html[data-layout="phone"] .spotlight-card {
+      padding: 18px 16px;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      height: 4px;
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
+      background: linear-gradient(90deg, var(--spot-from), var(--spot-to));
+    }
+
+    .spotlight-grid {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .spotlight-badges {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .live-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 4px 10px;
-      border-radius: var(--radius-md);
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid rgba(253, 164, 175, 0.6);
-      font-size: 0.78rem;
-      font-weight: 700;
-      box-shadow: var(--shadow-md);
-    }
-
-    .confirm-yes {
-      border: none;
-      background: #e11d48;
-      color: #ffffff;
-      padding: 4px 9px;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .confirm-no {
-      border: none;
-      background: #334155;
-      color: #f8fafc;
-      padding: 4px 9px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .exam-date-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #99f6e4;
-      margin-bottom: 6px;
-    }
-
-    .hero-title {
-      margin: 0 0 8px;
-      font-size: 1.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
       font-weight: 800;
-      line-height: 1.25;
+      background: color-mix(in srgb, var(--spot-from) 16%, var(--bg-surface));
+      color: var(--spot-from);
+      border: 1px solid color-mix(in srgb, var(--spot-from) 34%, transparent);
     }
 
-    @media (min-width: 640px) {
-      .hero-title {
-        font-size: 2.15rem;
-      }
+    html[data-theme="dark"] .live-pill {
+      color: #fbbf24;
     }
 
-    .hero-quote {
-      margin: 0;
-      padding-right: 14px;
-      border-right: 3px solid #5eead4;
-      font-size: 0.95rem;
-      font-style: italic;
-      color: rgba(255, 255, 255, 0.94);
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 0 currentColor;
+      animation: pulseDot 2s infinite;
     }
 
-    .countdown-box {
-      background: var(--hero-panel);
-      border: 1px solid var(--hero-panel-border);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      transition: var(--theme-transition);
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); }
+      70% { box-shadow: 0 0 0 7px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
     }
 
-    .countdown-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .cd-cell {
-      background: rgba(15, 23, 42, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-md);
-      padding: 8px 4px;
-      text-align: center;
-    }
-
-    .cd-num {
-      font-size: 1.35rem;
-      font-weight: 800;
-      line-height: 1.15;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .cd-unit {
-      font-size: 0.7rem;
-      color: rgba(255, 255, 255, 0.85);
-      margin-top: 2px;
-    }
-
-    .progress-card {
-      margin-top: 20px;
-      background: var(--hero-panel);
-      border: 1px solid var(--hero-panel-border);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      transition: var(--theme-transition);
-    }
-
-    .progress-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 0.875rem;
-      font-weight: 700;
-    }
-
-    .progress-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .save-pill {
+    .stage-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 2px 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(16, 185, 129, 0.24);
-      border: 1px solid rgba(110, 231, 183, 0.45);
-      color: #ecfdf5;
-      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.73rem;
       font-weight: 700;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 11px;
-      border-radius: var(--radius-pill);
-      background: rgba(15, 23, 42, 0.28);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(90deg, #2dd4bf, #4ade80);
-      transition: width 0.35s ease;
-    }
-
-    /* =====================================================================
-       5. MAIN CONTENT, DOMAIN HEADERS, CARDS & TABLES
-       ===================================================================== */
-    .main-area {
-      padding-top: 24px;
-      padding-bottom: 16px;
-    }
-
-    .section-block {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    .domain-group {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .domain-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .domain-num {
-      width: 38px;
-      height: 38px;
-      flex-shrink: 0;
-      border-radius: var(--radius-md);
-      background: var(--bg-accent-soft);
-      color: var(--text-accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1rem;
-      transition: var(--theme-transition);
-    }
-
-    .domain-num.teal {
-      background: var(--bg-teal-soft);
-      color: var(--text-teal);
-    }
-
-    .domain-num.amber {
-      background: var(--bg-amber-soft);
-      color: var(--text-amber);
-    }
-
-    .domain-title {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .domain-sub {
-      margin: 2px 0 0;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .toolbar-card,
-    .surface-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      transition: var(--theme-transition);
-    }
-
-    .toolbar-card {
-      padding: 14px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .toolbar-note {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .mini-btn {
+      background: var(--bg-glass-strong);
+      color: var(--text-primary);
       border: 1px solid var(--border-strong);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--theme-transition);
     }
 
-    .mini-btn:hover {
-      border-color: var(--ring-accent);
-    }
-
-    .topic-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-      align-self: start;
-      transition: var(--theme-transition);
-    }
-
-    .topic-head {
-      padding: 14px 16px;
+    .spotlight-heading {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      user-select: none;
-      transition: var(--theme-transition);
-    }
-
-    .topic-head:hover {
-      background: var(--bg-subtle);
-    }
-
-    .topic-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .topic-caret {
-      font-size: 0.75rem;
-      color: var(--text-subtle);
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .topic-caret.is-collapsed {
-      transform: rotate(90deg);
-    }
-
-    .topic-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 800;
-    }
-
-    .reviewed-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: var(--theme-transition);
-    }
-
-    .reviewed-label input {
-      width: 15px;
-      height: 15px;
-      accent-color: #16a34a;
-      cursor: pointer;
-    }
-
-    .topic-body {
-      padding: 14px 16px 18px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.9rem;
-      color: var(--text-main);
-    }
-
-    .topic-body p {
-      margin: 0 0 10px;
-    }
-
-    .topic-body p:last-child {
-      margin-bottom: 0;
-    }
-
-    .topic-body ul {
-      margin: 6px 0 10px;
-      padding-right: 18px;
-    }
-
-    .topic-body li {
-      margin-bottom: 5px;
-    }
-
-    .callout-box {
-      background: var(--bg-subtle);
-      border-right: 4px solid var(--ring-accent);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--text-main);
-    }
-
-    .callout-box.teal {
-      border-right-color: #0d9488;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      margin-top: 8px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: right;
-      font-size: 0.84rem;
-    }
-
-    th, td {
-      padding: 9px 11px;
-      border-bottom: 1px solid var(--border-subtle);
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--bg-subtle);
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .chart-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      margin-top: 10px;
-    }
-
-    .chart-title {
-      text-align: center;
-      font-size: 0.84rem;
-      font-weight: 800;
+      gap: 12px;
       margin-bottom: 8px;
     }
 
-    .chart-svg {
+    .spotlight-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--spot-from), var(--spot-to));
+      box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--spot-from) 50%, transparent);
+    }
+
+    html[data-layout="phone"] .spotlight-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      font-size: 1.35rem;
+    }
+
+    .spotlight-subject {
       display: block;
-      width: 100%;
-      max-width: 420px;
-      height: auto;
-      margin: 0 auto;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--spot-from);
+      margin-bottom: 1px;
     }
 
-    /* =====================================================================
-       6. TEXTBOOK CHECKLIST & QUIZ STYLES
-       ===================================================================== */
-    .panel-card {
-      padding: 20px;
+    html[data-theme="dark"] .spotlight-subject {
+      color: #fbbf24;
     }
 
-    .panel-head {
+    .spotlight-title {
+      font-size: clamp(1.24rem, 2vw, 1.5rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+
+    html[data-layout="phone"] .spotlight-title {
+      font-size: 1.32rem;
+    }
+
+    .spotlight-desc {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    html[data-layout="phone"] .spotlight-desc {
+      font-size: 0.86rem;
+    }
+
+    .stage-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .spotlight-cta-row {
       display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .btn-spotlight {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding-inline: 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--spot-from), var(--spot-to));
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--spot-from) 55%, transparent);
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-spotlight:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 24px -6px color-mix(in srgb, var(--spot-from) 65%, transparent);
+    }
+
+    .btn-spotlight:active {
+      transform: scale(0.98);
+    }
+
+    html[data-layout="phone"] .btn-spotlight {
+      flex: 1;
+      width: 100%;
+    }
+
+    /* Auto-Version Custom Dropdown Control */
+    .version-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    html[data-layout="phone"] .version-picker {
+      width: 100%;
+    }
+
+    .version-trigger {
+      display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 8px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--bg-glass-strong);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     }
 
-    .panel-title {
-      margin: 0;
-      font-size: 1.3rem;
-      font-weight: 800;
+    html[data-layout="phone"] .version-trigger {
+      width: 100%;
     }
 
-    .panel-desc {
-      margin: 3px 0 0;
-      font-size: 0.85rem;
+    .version-trigger:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .version-trigger:active {
+      transform: scale(0.98);
+    }
+
+    .version-picker.open .version-trigger {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .version-trigger-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .version-trigger-label {
+      font-size: 0.75rem;
+      font-weight: 600;
       color: var(--text-muted);
     }
 
-    .stat-box {
-      background: var(--bg-accent-soft);
-      color: var(--text-accent);
-      border-radius: var(--radius-md);
-      padding: 8px 14px;
-      text-align: center;
+    .version-trigger-val {
       font-weight: 800;
+      color: var(--text-primary);
+      direction: ltr;
     }
 
-    .stat-box.emerald {
-      background: var(--bg-emerald-soft);
-      color: var(--text-emerald);
+    .version-chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      transition: transform 0.22s var(--ease-out), color 0.2s ease;
+      flex-shrink: 0;
     }
 
-    .stat-label {
-      font-size: 0.72rem;
-      display: block;
+    .version-picker.open .version-chevron {
+      transform: rotate(180deg);
+      color: var(--accent-text);
     }
 
-    .stat-val {
-      font-size: 1.1rem;
-      font-variant-numeric: tabular-nums;
+    .version-menu {
+      position: absolute;
+      top: calc(100% + 7px);
+      inset-inline-start: 0;
+      min-width: 215px;
+      max-width: 280px;
+      padding: 6px;
+      border-radius: 15px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px) scale(0.97);
+      transform-origin: top right;
+      transition: opacity 0.18s ease, transform 0.2s var(--ease-out), visibility 0.18s;
     }
 
-    .tb-item {
+    html[data-layout="phone"] .version-menu {
+      width: 100%;
+      max-width: none;
+    }
+
+    .version-picker.open .version-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .version-menu-header {
+      padding: 4px 9px 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .version-option {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 13px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-subtle);
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-primary);
+      text-align: right;
       cursor: pointer;
-      transition: var(--theme-transition);
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .tb-item.is-done {
-      background: var(--bg-emerald-soft);
-      border-color: #22c55e;
+    .version-option:hover {
+      background: var(--bg-surface-2);
     }
 
-    .tb-left {
+    .version-option[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .version-opt-main {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
     }
 
-    .tb-left input {
-      width: 18px;
-      height: 18px;
-      accent-color: #16a34a;
-      cursor: pointer;
+    .version-opt-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .version-opt-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .version-option[aria-selected="true"] .version-opt-sub {
+      color: var(--accent-text);
+      opacity: 0.88;
+    }
+
+    .version-opt-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       flex-shrink: 0;
     }
 
-    .tb-name {
+    .version-tag-latest {
+      font-size: 0.67rem;
       font-weight: 800;
-      font-size: 0.92rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: var(--accent);
+      color: #ffffff;
     }
 
-    .tb-name.done-strike {
-      text-decoration: line-through;
-      opacity: 0.78;
+    .version-tag-beta {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
     }
 
-    .tb-pages {
+    .version-check {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-text);
+      opacity: 0;
+    }
+
+    .version-option[aria-selected="true"] .version-check {
+      opacity: 1;
+    }
+
+    .version-picker-sm .version-trigger {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+    }
+
+    .version-picker-sm .version-menu {
+      top: auto;
+      bottom: calc(100% + 7px);
+      transform-origin: bottom right;
+      transform: translateY(6px) scale(0.97);
+    }
+
+    .version-picker-sm.open .version-menu {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Compact Countdown Panel */
+    .countdown-box {
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-xs), var(--inner-highlight);
+      width: 100%;
+    }
+
+    html[data-layout="phone"] .countdown-box {
+      padding: 12px;
+    }
+
+    .countdown-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-size: 0.75rem;
+    }
+
+    .countdown-label {
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .countdown-date {
+      font-weight: 700;
+      color: var(--text-primary);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .countdown-units {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      direction: ltr;
+    }
+
+    .time-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 4px 6px;
+      text-align: center;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .time-num {
+      display: block;
+      font-size: 1.24rem;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    html[data-layout="phone"] .time-num {
+      font-size: 1.2rem;
+    }
+
+    .time-unit {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .countdown-done {
+      text-align: center;
+      padding: 10px 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--spot-from);
+    }
+
+    /* Quick Portal Summary Strip */
+    .hub-overview-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    html[data-layout="phone"] .hub-overview-bar {
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .overview-pill-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs), var(--inner-highlight);
+    }
+
+    .overview-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      flex-shrink: 0;
+    }
+
+    .overview-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .overview-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       8. Section Headers & Compact Archive / Upcoming Grids
+       ========================================================================= */
+    .catalog-section {
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-inline: 2px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .section-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .section-caption {
       font-size: 0.8rem;
       color: var(--text-muted);
     }
 
-    .tb-note {
-      font-size: 0.72rem;
-      color: var(--text-amber);
-      font-weight: 700;
+    html[data-layout="phone"] .section-caption {
+      display: none;
     }
 
-    .status-tag {
-      padding: 4px 9px;
-      border-radius: var(--radius-sm);
-      font-size: 0.75rem;
-      font-weight: 800;
-      background: var(--bg-surface);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
-      white-space: nowrap;
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 18px;
     }
 
-    .tb-item.is-done .status-tag {
-      background: #16a34a;
-      color: #ffffff;
-      border-color: #16a34a;
+    html[data-layout="phone"] .cards-grid {
+      grid-template-columns: 1fr;
+      gap: 13px;
     }
 
-    .filter-row {
+    /* =========================================================================
+       9. Subject Cards (Rich Tinted Headers + Subtle Glass Depth)
+       ========================================================================= */
+    .subject-card {
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: visible;
+      box-shadow: var(--shadow-sm), var(--inner-highlight);
+      transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.24s ease;
+    }
+
+    .subject-card.dropdown-open,
+    .spotlight-card.dropdown-open {
+      z-index: 35;
+    }
+
+    html[data-layout="pc"] .subject-card:not(.is-soon):hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: color-mix(in srgb, var(--card-from) 38%, var(--border-strong));
+    }
+
+    .card-banner {
+      position: relative;
+      padding: 18px 18px 15px;
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--card-from) 19%, var(--bg-surface)),
+        color-mix(in srgb, var(--card-to) 11%, var(--bg-surface))
+      );
+      border-bottom: 1px solid color-mix(in srgb, var(--card-from) 16%, var(--border-subtle));
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    html[data-theme="dark"] .card-banner {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--card-from) 24%, var(--bg-surface)),
+        color-mix(in srgb, var(--card-to) 14%, var(--bg-surface))
+      );
+    }
+
+    .card-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--card-from), var(--card-to));
+      box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--card-from) 55%, transparent);
+    }
+
+    .card-subject {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--card-from);
+      margin-bottom: 1px;
+    }
+
+    html[data-theme="dark"] .card-subject {
+      color: color-mix(in srgb, var(--card-from) 68%, #ffffff);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.24;
+      color: var(--text-primary);
+    }
+
+    .card-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--bg-glass-strong);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .card-body {
+      padding: 15px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+    }
+
+    .card-desc {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
       padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
     }
 
-    .cat-btn {
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      padding: 6px 12px;
-      border-radius: var(--radius-md);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--theme-transition);
-    }
-
-    .cat-btn.is-active {
-      background: #4f46e5;
-      color: #ffffff;
-      border-color: #4f46e5;
-    }
-
-    html.dark .cat-btn.is-active {
-      background: #6366f1;
-      border-color: #6366f1;
-    }
-
-    .q-card {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-self: start;
-    }
-
-    .q-meta {
-      display: flex;
+    .card-footer-actions {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-date {
       font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .q-badge {
-      padding: 3px 9px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-accent-soft);
-      color: var(--text-accent);
-    }
-
-    .q-index {
-      color: var(--text-subtle);
-    }
-
-    .q-text {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 800;
-      line-height: 1.45;
-    }
-
-    .q-options {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .q-opt {
-      width: 100%;
-      text-align: right;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      transition: var(--theme-transition);
-    }
-
-    .q-opt:hover:not(:disabled) {
-      border-color: var(--ring-accent);
-    }
-
-    .q-opt:disabled {
-      cursor: default;
-    }
-
-    .q-opt.correct {
-      background: var(--bg-emerald-soft);
-      border-color: #16a34a;
-      color: var(--text-emerald);
-      font-weight: 800;
-    }
-
-    .q-opt.wrong {
-      background: var(--bg-rose-soft);
-      border-color: #e11d48;
-      color: var(--text-rose);
-      font-weight: 800;
-    }
-
-    .q-opt.dimmed {
-      opacity: 0.6;
-    }
-
-    .q-feedback {
-      padding: 11px 12px;
-      border-radius: var(--radius-md);
-      font-size: 0.85rem;
-      border: 1px solid transparent;
-    }
-
-    .q-feedback.ok {
-      background: var(--bg-emerald-soft);
-      border-color: rgba(22, 163, 74, 0.45);
-      color: var(--text-emerald);
-    }
-
-    .q-feedback.bad {
-      background: var(--bg-rose-soft);
-      border-color: rgba(225, 29, 72, 0.45);
-      color: var(--text-rose);
-    }
-
-    /* =====================================================================
-       7. FIXED BOTTOM TAB PICKER & FOOTER
-       ===================================================================== */
-    .bottom-dock {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-dock);
-      padding: 8px 0 max(8px, env(safe-area-inset-bottom));
-      transition: var(--theme-transition);
-    }
-
-    .bottom-tabs-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .bottom-tab-btn {
-      border: 1px solid transparent;
-      background: var(--bg-subtle);
       color: var(--text-muted);
-      padding: 9px 6px;
-      border-radius: var(--radius-md);
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-weight: 500;
+    }
+
+    .btn-launch {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      min-width: 0;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: var(--theme-transition);
+      gap: 7px;
+      height: 38px;
+      padding-inline: 16px;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--card-from) 13%, var(--bg-surface-2));
+      border: 1px solid color-mix(in srgb, var(--card-from) 28%, transparent);
+      color: var(--card-from);
+      font-size: 0.85rem;
+      font-weight: 800;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
-    @media (min-width: 480px) {
-      .bottom-tabs-grid {
-        gap: 8px;
-      }
-      .bottom-tab-btn {
-        padding: 10px 10px;
-        font-size: 0.86rem;
-        gap: 6px;
-      }
+    html[data-theme="dark"] .btn-launch {
+      color: color-mix(in srgb, var(--card-from) 65%, #ffffff);
     }
 
-    @media (max-width: 420px) {
-      .bottom-tab-btn {
-        flex-direction: column;
-        padding: 7px 4px;
-        font-size: 0.7rem;
-        gap: 2px;
-        line-height: 1.15;
-      }
-    }
-
-    .bottom-tab-btn:hover {
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
-
-    .bottom-tab-btn.is-active {
-      background: #4f46e5;
-      color: #ffffff;
-      border-color: #4f46e5;
-      box-shadow: var(--shadow-sm);
-    }
-
-    html.dark .bottom-tab-btn.is-active {
-      background: #6366f1;
-      border-color: #6366f1;
+    .btn-launch:hover {
+      background: linear-gradient(135deg, var(--card-from), var(--card-to));
+      border-color: transparent;
       color: #ffffff;
     }
 
-    .site-footer {
-      text-align: center;
+    .btn-launch:active { transform: scale(0.97); }
+
+    html[data-layout="phone"] .card-footer {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    html[data-layout="phone"] .card-footer-actions {
+      width: 100%;
+    }
+
+    html[data-layout="phone"] .btn-launch {
+      height: 44px;
+      flex: 1;
+      width: 100%;
+    }
+
+    .subject-card.is-soon {
+      background: color-mix(in srgb, var(--bg-surface) 62%, transparent);
+      border: 1px dashed var(--border-strong);
+      box-shadow: none;
+    }
+
+    .subject-card.is-soon .card-banner {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--card-from) 8%, transparent),
+        transparent
+      );
+      border-bottom: 1px dashed var(--border-subtle);
+      padding: 15px 18px 13px;
+    }
+
+    .subject-card.is-soon .card-icon {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      box-shadow: none;
+      filter: saturate(0.75);
+    }
+
+    .subject-card.is-soon .card-subject,
+    .subject-card.is-soon .card-title {
+      color: var(--text-secondary);
+    }
+
+    .subject-card.is-soon .card-desc {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .soon-status-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.8rem;
-      color: var(--text-subtle);
-      padding: 18px 0 8px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       10. Footer
+       ========================================================================= */
+    .site-footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    html[data-layout="phone"] .site-footer {
+      flex-direction: column;
+      text-align: center;
+      gap: 5px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true"></div>
 
-  <!-- ==================== TOP HEADER & CONTROLS ==================== -->
-  <header class="hero-header">
-    <div class="container">
-      <div class="topbar">
-        <div class="topbar-group">
-          <a id="backToHubLink" href="../../" onclick="return goBackToHub(event);" dir="ltr" class="hub-back-btn">
-            <span>← Study Hub</span>
-          </a>
-          <span class="exam-chip">
-            <span>📚</span>
-            <span>עברית – שכבת ח'</span>
-          </span>
-        </div>
-
-        <div class="topbar-group">
-          <!-- Device Layout Switcher: auto, pc ("מחשב"), phone ("טלפון") -->
-          <div class="device-segmented" role="group" aria-label="בחירת מצב תצוגה">
-            <button type="button" class="device-btn" data-device="auto">אוטומטי</button>
-            <button type="button" class="device-btn" data-device="pc">מחשב</button>
-            <button type="button" class="device-btn" data-device="phone">טלפון</button>
-          </div>
-
-          <!-- Theme Toggle: studyhub_theme ("light" / "dark") -->
-          <button id="themeToggleBtn" type="button" class="action-btn" aria-label="החלף מצב בהיר או כהה">
-            <span id="themeIcon">🌙</span>
-            <span id="themeText">מצב כהה</span>
-          </button>
-
-          <!-- Clear Progress + Two-Step Inline Confirmation -->
-          <button id="clearProgressBtn" type="button" class="action-btn reset-btn">
-            <span>🗑️</span>
-            <span>איפוס התקדמות</span>
-          </button>
-          <div id="clearConfirmBox" class="confirm-inline hidden" role="group" aria-label="אישור איפוס התקדמות">
-            <span>לאפס הכל?</span>
-            <button id="confirmClearBtn" type="button" class="confirm-yes">אישור איפוס</button>
-            <button id="cancelClearBtn" type="button" class="confirm-no">ביטול</button>
-          </div>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">⚡</div>
+        <div class="brand-copy">
+          <span class="brand-title" id="siteTitle">פורטל הלימודים שלי</span>
+          <span class="brand-sub" id="siteSubtitle">אתרי סיכום ותרגול למבחנים</span>
         </div>
       </div>
 
-      <div class="hero-grid">
+      <div class="topbar-controls">
+        <!-- Auto / PC / Phone Switcher -->
+        <div class="device-switcher" role="group" aria-label="מצב תצוגה">
+          <button type="button" class="device-btn" data-device="auto" aria-pressed="true" title="זיהוי אוטומטי">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+            <span>אוטומטי</span>
+          </button>
+          <button type="button" class="device-btn" data-device="pc" aria-pressed="false" title="תצוגת מחשב">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+            <span>מחשב</span>
+          </button>
+          <button type="button" class="device-btn" data-device="phone" aria-pressed="false" title="תצוגת נייד">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <path d="M12 18h.01"/>
+            </svg>
+            <span>נייד</span>
+          </button>
+        </div>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="החלף מצב בהיר וכהה" title="מצב בהיר / כהה">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. Featured Next Exam Spotlight -->
+    <section class="spotlight-section enter-once" id="spotlightSection" aria-label="המבחן הקרוב"></section>
+
+    <!-- 2. Portal Overview Strip -->
+    <section class="hub-overview-bar enter-once" style="animation-delay: 50ms;" aria-label="סקירת פורטל">
+      <div class="overview-pill-card">
+        <div class="overview-ico" aria-hidden="true">🎯</div>
         <div>
-          <div class="exam-date-badge">
-            <span>🗓️</span>
-            <span>מועד המבחן: 14.12.26 בשעה 10:50</span>
-          </div>
-          <h1 class="hero-title">מיקוד למבחן בעברית – שכבת ח'</h1>
-          <blockquote class="hero-quote">
-            "תאמין שאתה יכול – וכבר עברת חצי מהדרך" (תאודור רוזוולט)
-          </blockquote>
-        </div>
-
-        <div class="countdown-box">
-          <div class="countdown-meta">
-            <span>⏳ ספירה לאחור למבחן</span>
-            <span>14/12/2026 • 10:50</span>
-          </div>
-          <div id="countdownGrid" class="countdown-grid">
-            <div class="cd-cell">
-              <div id="cdDays" class="cd-num">00</div>
-              <div class="cd-unit">ימים</div>
-            </div>
-            <div class="cd-cell">
-              <div id="cdHours" class="cd-num">00</div>
-              <div class="cd-unit">שעות</div>
-            </div>
-            <div class="cd-cell">
-              <div id="cdMinutes" class="cd-num">00</div>
-              <div class="cd-unit">דקות</div>
-            </div>
-            <div class="cd-cell">
-              <div id="cdSeconds" class="cd-num">00</div>
-              <div class="cd-unit">שניות</div>
-            </div>
-          </div>
-          <div id="countdownExpired" class="hidden" style="text-align:center;font-weight:800;padding:8px;color:#99f6e4;">
-            🎉 הגיע זמן המבחן! בהצלחה רבה!
-          </div>
+          <div class="overview-val" id="statActiveExams">2 מבחנים פעילים</div>
+          <div class="overview-lbl">עברית (14.12) והיסטוריה (17.12)</div>
         </div>
       </div>
+      <div class="overview-pill-card">
+        <div class="overview-ico" aria-hidden="true">📚</div>
+        <div>
+          <div class="overview-val" id="statTotalSubjects">4 מקצועות בפורטל</div>
+          <div class="overview-lbl">סיכומים, כרטיסיות ומבחני תרגול</div>
+        </div>
+      </div>
+      <div class="overview-pill-card">
+        <div class="overview-ico" aria-hidden="true">🔄</div>
+        <div>
+          <div class="overview-val">ניהול גרסאות אוטומטי</div>
+          <div class="overview-lbl">זיהוי חי של גרסאות מ-GitHub</div>
+        </div>
+      </div>
+    </section>
 
-      <!-- Overall Progress Bar & Save Indicator -->
-      <div class="progress-card">
-        <div class="progress-top">
-          <div class="progress-left">
-            <span>🎯 התקדמות כללית</span>
-            <span class="save-pill">
-              <span>●</span>
-              <span id="saveIndicatorText">נשמר אוטומטית</span>
+    <!-- 3. Archive Section (Completed Exams) -->
+    <section class="catalog-section enter-once" id="archiveSection" style="animation-delay: 80ms;" aria-label="ארכיון מבחנים">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title">ארכיון לימודים</h2>
+          <span class="section-count" id="archiveCount">0</span>
+        </div>
+        <span class="section-caption">מבחנים שכבר עברו – זמינים תמיד לחזרה</span>
+      </div>
+      <div class="cards-grid" id="archiveGrid"></div>
+    </section>
+
+    <!-- 4. Upcoming / Coming Soon Section -->
+    <section class="catalog-section enter-once" id="soonSection" style="animation-delay: 130ms;" aria-label="פרויקטים בקרוב">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-title">בקרוב</h2>
+          <span class="section-count" id="soonCount">0</span>
+        </div>
+        <span class="section-caption">אתרים שיעלו בהמשך השנה</span>
+      </div>
+      <div class="cards-grid" id="soonGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span>פורטל לימודים אישי • מזהה גרסאות אוטומטית</span>
+      <span id="layoutIndicator">תצוגה פעילה: אוטומטי</span>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       ⚙️ הגדרות הפורטל והפרויקטים — הגדר פעם אחת ויותר לא צריך לגעת!
+       ========================================================================= */
+    const SITE_CONFIG = {
+      brandTitle: "פורטל הלימודים שלי",
+      brandSubtitle: "סיכומים, תרגולים והכנה למבחנים",
+      githubRepo: ""
+    };
+
+    const PROJECTS = [
+      {
+        id: "hebrew-study",
+        title: "הכנה למבחן בעברית",
+        subject: "עברית",
+        icon: "✍️",
+        accent: "#7c3aed",
+        accentSecondary: "#a855f7",
+        status: "active",
+        examDate: "2026-12-14T10:50:00",
+        examDateLabel: "14.12.26 • 10:50",
+        folder: "hebrew",
+        fallbackVersion: "beta",
+        betaNote: "אתה צופה בגרסת Beta — בחר בגרסה החדשה ביותר לחומר המלא",
+        description: "לשון, הבנת הנקרא, תחביר וכללי כתיבה — סיכומים ותרגולים לקראת המבחן בעברית.",
+        url: "./hebrew/index.html",
+        updatedAt: "דצמבר 2026",
+        tags: ["עברית", "לשון", "תחביר", "הבנת הנקרא"]
+      },
+      {
+        id: "history-american-revolution",
+        title: "המהפכה האמריקאית",
+        subject: "היסטוריה",
+        icon: "🏛️",
+        accent: "#d97706",
+        accentSecondary: "#e11d48",
+        status: "active",
+        examDate: "2026-12-17T08:30:00",
+        examDateLabel: "17.12.26 • 08:30",
+        folder: "history",
+        fallbackVersion: "v1.0",
+        betaNote: "אתה צופה בגרסת Beta — בחר בגרסה החדשה ביותר לחומר המלא",
+        description: "הגורמים למהפכה, ציר זמן של האירועים המרכזיים, הכרזת העצמאות וחידון תרגול למבחן.",
+        url: "./history/index.html",
+        updatedAt: "דצמבר 2026",
+        tags: ["היסטוריה", "מבחן", "אמריקה", "מהפכה", "עצמאות", "עמודים 35-48"]
+      },
+      {
+        id: "science-atoms-ions",
+        title: "אטומים ויונים",
+        subject: "מדעים",
+        icon: "⚛️",
+        accent: "#0284c7",
+        accentSecondary: "#6366f1",
+        status: "archive",
+        folder: "science",
+        fallbackVersion: "v1.1",
+        description: "מבנה האטום, פרוטונים, נייטרונים ואלקטרונים, הטבלה המחזורית ויצירת יונים חיוביים ושליליים.",
+        url: "./science/index.html",
+        updatedAt: "המבחן הושלם",
+        tags: ["מדעים", "כימיה", "אטומים", "יונים", "טבלה מחזורית", "אלקטרונים"]
+      },
+      {
+        id: "arabic-study",
+        title: "אוצר מילים ודקדוק",
+        subject: "ערבית",
+        icon: "🌙",
+        accent: "#059669",
+        accentSecondary: "#0d9488",
+        status: "archive",
+        folder: "arabic",
+        fallbackVersion: "v1.1",
+        description: "כרטיסיות אוצר מילים, זיהוי אותיות וניקוד, פעלים שימושיים ומשפטים לתרגול.",
+        url: "./arabic/index.html",
+        updatedAt: "המבחן הושלם",
+        tags: ["ערבית", "אוצר מילים", "כרטיסיות", "דקדוק", "שפה"]
+      }
+    ];
+
+    /* =========================================================================
+       🔍 מנוע זיהוי ומיון גרסאות אוטומטי מתת-תיקיות ב-GitHub
+       ========================================================================= */
+    const IGNORED_DIRS = new Set(["assets", "images", "img", "css", "js", "fonts", "media", "data", "docs", "src"]);
+    const VERSION_CACHE_TTL_MS = 60 * 1000;
+
+    function safeStorageGet(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) {}
+    }
+
+    function detectGitHubRepo() {
+      if (SITE_CONFIG.githubRepo && SITE_CONFIG.githubRepo.includes("/")) {
+        const [owner, repo] = SITE_CONFIG.githubRepo.trim().split("/");
+        return { owner, repo };
+      }
+      const host = window.location.hostname;
+      if (host.endsWith(".github.io")) {
+        const owner = host.slice(0, -".github.io".length);
+        const segs = window.location.pathname.split("/").filter(Boolean);
+        const first = segs[0];
+        const isRootSite = !first || first.includes(".");
+        return { owner, repo: isRootSite ? host : first };
+      }
+      return null;
+    }
+
+    function parseVersionDir(dirName) {
+      const clean = String(dirName || "").trim();
+      const lower = clean.toLowerCase();
+      if (!clean || clean.startsWith(".") || IGNORED_DIRS.has(lower)) return null;
+
+      const numMatch = lower.match(/^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:[._-]?(alpha|beta|rc|pre|dev|final|release)?[._-]?(\d*))?$/);
+      if (numMatch) {
+        const major = Number(numMatch[1] || 0);
+        const minor = Number(numMatch[2] || 0);
+        const patch = Number(numMatch[3] || 0);
+        const tag = numMatch[4] || "";
+        const preNum = Number(numMatch[5] || 0);
+        const tagRankMap = { dev: 0, alpha: 1, pre: 1, beta: 2, rc: 3, "": 4, final: 4, release: 4 };
+        const preRank = tagRankMap[tag] ?? 4;
+        const isBeta = preRank < 4;
+        const label = /^v/i.test(clean) ? clean : `v${clean}`;
+        return { dir: clean, label, major, minor, patch, preRank, preNum, isBeta };
+      }
+
+      const namedMatch = lower.match(/^(draft|skeleton|dev|alpha|beta|rc)[._-]?(\d*)$/);
+      if (namedMatch) {
+        const tag = namedMatch[1];
+        const preNum = Number(namedMatch[2] || 0);
+        const rankMap = { draft: -4, skeleton: -3, dev: -2, alpha: -1, beta: 0, rc: 1 };
+        const niceName = tag === "rc" ? "RC" : tag.charAt(0).toUpperCase() + tag.slice(1);
+        const label = preNum ? `${niceName} ${preNum}` : niceName;
+        return { dir: clean, label, major: -1, minor: 0, patch: 0, preRank: rankMap[tag] ?? 0, preNum, isBeta: true };
+      }
+
+      return null;
+    }
+
+    function compareVersionsDesc(a, b) {
+      if (b.major !== a.major) return b.major - a.major;
+      if (b.minor !== a.minor) return b.minor - a.minor;
+      if (b.patch !== a.patch) return b.patch - a.patch;
+      if (b.preRank !== a.preRank) return b.preRank - a.preRank;
+      if (b.preNum !== a.preNum) return b.preNum - a.preNum;
+      return b.dir.localeCompare(a.dir);
+    }
+
+    function getVersionCacheKey(repoInfo, folder) {
+      return `studyhub_vers_v1_${repoInfo.owner}_${repoInfo.repo}_${folder}`;
+    }
+
+    function readCachedVersions(repoInfo, folder) {
+      try {
+        const raw = safeStorageGet(getVersionCacheKey(repoInfo, folder));
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.dirs)) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    function writeCachedVersions(repoInfo, folder, dirs) {
+      try {
+        safeStorageSet(getVersionCacheKey(repoInfo, folder), JSON.stringify({ ts: Date.now(), dirs }));
+      } catch (e) {}
+    }
+
+    async function fetchFolderVersionsFromGitHub(repoInfo, folder) {
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(repoInfo.owner)}/${encodeURIComponent(repoInfo.repo)}/contents/${encodeURIComponent(folder)}`;
+      const res = await fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } });
+      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      const items = await res.json();
+      if (!Array.isArray(items)) return [];
+      const dirs = items
+        .filter((it) => it && it.type === "dir")
+        .map((it) => parseVersionDir(it.name))
+        .filter(Boolean)
+        .sort(compareVersionsDesc);
+      writeCachedVersions(repoInfo, folder, dirs);
+      return dirs;
+    }
+
+    function buildVersionUrl(folder, dir) {
+      const cleanFolder = encodeURIComponent(folder);
+      const cleanDir = encodeURIComponent(dir);
+      return window.location.protocol === "file:"
+        ? `./${cleanFolder}/${cleanDir}/index.html`
+        : `./${cleanFolder}/${cleanDir}/`;
+    }
+
+    /* =========================================================================
+       🚀 לוגיקת הפורטל
+       ========================================================================= */
+    const state = {
+      deviceMode: safeStorageGet("studyhub_device") || "auto"
+    };
+
+    const els = {
+      siteTitle: document.getElementById("siteTitle"),
+      siteSubtitle: document.getElementById("siteSubtitle"),
+      spotlightSection: document.getElementById("spotlightSection"),
+      archiveSection: document.getElementById("archiveSection"),
+      archiveGrid: document.getElementById("archiveGrid"),
+      archiveCount: document.getElementById("archiveCount"),
+      soonSection: document.getElementById("soonSection"),
+      soonGrid: document.getElementById("soonGrid"),
+      soonCount: document.getElementById("soonCount"),
+      layoutIndicator: document.getElementById("layoutIndicator"),
+      themeToggle: document.getElementById("themeToggle"),
+      deviceButtons: document.querySelectorAll(".device-btn")
+    };
+
+    const projectCards = [];
+    const activeCountdowns = [];
+
+    function escapeHTML(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* --- 1. Theme Toggle --- */
+    function applyTheme(nextTheme, event) {
+      const root = document.documentElement;
+      const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+      const commitTheme = () => {
+        root.setAttribute("data-theme", nextTheme);
+        safeStorageSet("studyhub_theme", nextTheme);
+      };
+
+      if (!document.startViewTransition || reducedMotion) {
+        root.classList.add("theme-fallback");
+        commitTheme();
+        window.setTimeout(() => root.classList.remove("theme-fallback"), 380);
+        return;
+      }
+
+      let x = window.innerWidth / 2;
+      let y = 40;
+      if (event && event.clientX && event.clientY) {
+        x = event.clientX;
+        y = event.clientY;
+      } else {
+        const rect = els.themeToggle.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = document.startViewTransition(commitTheme);
+      if (transition && transition.ready) {
+        transition.ready
+          .then(() => {
+            document.documentElement.animate(
+              {
+                clipPath: [
+                  `circle(0px at ${x}px ${y}px)`,
+                  `circle(${endRadius}px at ${x}px ${y}px)`
+                ]
+              },
+              {
+                duration: 520,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                pseudoElement: "::view-transition-new(root)"
+              }
+            );
+          })
+          .catch(() => {});
+      }
+    }
+
+    els.themeToggle.addEventListener("click", (e) => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark", e);
+    });
+
+    /* --- 2. Auto / PC / Phone Switcher --- */
+    function detectAutoDevice() {
+      const isNarrow = window.innerWidth <= 768;
+      const isCoarseSmall = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) && window.innerWidth <= 920;
+      return isNarrow || isCoarseSmall ? "phone" : "pc";
+    }
+
+    function applyDeviceMode(mode) {
+      state.deviceMode = mode;
+      safeStorageSet("studyhub_device", mode);
+
+      const resolved = mode === "auto" ? detectAutoDevice() : mode;
+      document.documentElement.setAttribute("data-layout", resolved);
+
+      els.deviceButtons.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.device === mode));
+      });
+
+      const modeText = {
+        auto: `אוטומטי (זוהה: ${resolved === "phone" ? "נייד" : "מחשב"})`,
+        pc: "מחשב (ידני)",
+        phone: "נייד (ידני)"
+      };
+      els.layoutIndicator.textContent = `תצוגה פעילה: ${modeText[mode]}`;
+    }
+
+    els.deviceButtons.forEach((btn) => {
+      btn.addEventListener("click", () => applyDeviceMode(btn.dataset.device));
+    });
+
+    window.addEventListener("resize", () => {
+      if (state.deviceMode === "auto") applyDeviceMode("auto");
+    });
+
+    /* --- 3. Custom Version Picker Dropdown --- */
+    function closeAllVersionMenus(exceptPicker = null) {
+      document.querySelectorAll(".version-picker.open").forEach((picker) => {
+        if (picker === exceptPicker) return;
+        picker.classList.remove("open");
+        const trig = picker.querySelector("[data-version-trigger]");
+        if (trig) trig.setAttribute("aria-expanded", "false");
+        const card = picker.closest(".spotlight-card, .subject-card");
+        if (card) card.classList.remove("dropdown-open");
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".version-picker")) closeAllVersionMenus();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllVersionMenus();
+    });
+
+    function buildVersionPickerHTML(initialParsed, isSmall = false) {
+      const label = initialParsed ? escapeHTML(initialParsed.label) : "v1.0";
+      return `
+        <div class="version-picker${isSmall ? " version-picker-sm" : ""}" data-version-picker ${initialParsed ? "" : "hidden"}>
+          <button type="button" class="version-trigger" data-version-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="בחר גרסה">
+            <span class="version-trigger-left">
+              <span class="version-trigger-label">גרסה:</span>
+              <span class="version-trigger-val" data-version-current>${label}</span>
             </span>
-          </div>
-          <div>
-            <span id="overallProgressSummary">0 / 0 הושלמו</span>
-            <strong id="overallProgressPct" style="margin-right:8px;color:#99f6e4;">0%</strong>
-          </div>
+            <svg class="version-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="version-menu" data-version-menu role="listbox" aria-label="רשימת גרסאות"></div>
         </div>
-        <div class="progress-track">
-          <div id="overallProgressFill" class="progress-fill"></div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="container main-area">
-
-    <!-- TAB 1: סיכום ונושאים -->
-    <section id="tab-summary" class="tab-panel section-block" aria-label="סיכום ונושאים">
-
-      <div class="toolbar-card">
-        <p class="toolbar-note">
-          פתחו או סגרו כרטיסיות וסמנו <strong>"נלמד"</strong> לכל נושא שסיימתם לעבור עליו.
-        </p>
-        <div class="topbar-group">
-          <button id="expandAllTopicsBtn" type="button" class="mini-btn">פתח הכל</button>
-          <button id="collapseAllTopicsBtn" type="button" class="mini-btn">סגור הכל</button>
-        </div>
-      </div>
-
-      <!-- תחום 1: הבנת הנקרא -->
-      <div class="domain-group">
-        <div class="domain-header">
-          <span class="domain-num">1</span>
-          <div>
-            <h2 class="domain-title">הבנת הנקרא</h2>
-            <p class="domain-sub">דיאלוג עם הטקסט, רעיון מרכזי, כותרות ועמדת הכותב, פרטים, משתמע והסקת מסקנות</p>
-          </div>
-        </div>
-
-        <div class="cards-grid">
-          <article class="topic-card" data-topic-id="reading-main-idea">
-            <div class="topic-head" data-accordion-trigger>
-              <div class="topic-title-wrap">
-                <span class="topic-caret">▼</span>
-                <h3 class="topic-title">דיאלוג עם הטקסט וזיהוי רעיון מרכזי</h3>
-              </div>
-              <label class="reviewed-label" onclick="event.stopPropagation()">
-                <input type="checkbox" class="topic-reviewed-cb" data-topic-id="reading-main-idea">
-                <span>נלמד</span>
-              </label>
-            </div>
-            <div class="topic-body">
-              <p><strong>דיאלוג עם הטקסט</strong> הוא קריאה פעילה: שואלים תוך כדי קריאה מה הנושא, מה הכותב מנסה להראות ומה תפקיד כל פסקה.</p>
-              <p><strong>רעיון מרכזי</strong> הוא המסר המרכזי והכולל של הטקסט או הפסקה, בעוד <strong>פרטים תומכים</strong> (דוגמאות, עובדות, נתונים) נועדו להוכיח ולהמחיש אותו.</p>
-            </div>
-          </article>
-
-          <article class="topic-card" data-topic-id="reading-titles-inference">
-            <div class="topic-head" data-accordion-trigger>
-              <div class="topic-title-wrap">
-                <span class="topic-caret">▼</span>
-                <h3 class="topic-title">כותרות, עמדת הכותב, פרטים, משתמע ומסקנות</h3>
-              </div>
-              <label class="reviewed-label" onclick="event.stopPropagation()">
-                <input type="checkbox" class="topic-reviewed-cb" data-topic-id="reading-titles-inference">
-                <span>נלמד</span>
-              </label>
-            </div>
-            <div class="topic-body">
-              <ul>
-                <li><strong>כותרת ראשית וכותרת משנית:</strong> הכותרת הראשית מציגה את הנושא המרכזי, והמשנית מוסיפה פירוט או זווית ראייה. מילים בעלות מטען רגשי/ערכי (בעד/נגד) מסייעות לזהות את <strong>עמדת הכותב</strong>.</li>
-                <li><strong>איתור פרטים:</strong> מידע מפורש המופיע בטקסט.</li>
-                <li><strong>הבנת המשתמע והסקת מסקנות:</strong> הבנה שנובעת מצירוף רמזים, ניסוחים ונתונים בטקסט גם אם לא נאמרה במילים ישירות.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- תחום 2: הבעה -->
-      <div class="domain-group">
-        <div class="domain-header">
-          <span class="domain-num teal">2</span>
-          <div>
-            <h2 class="domain-title">הבעה</h2>
-            <p class="domain-sub">הבעת עמדה קצרה וקריאת גרף / ניסוח משפט השוואה מתוך אמצעי גרפי</p>
-          </div>
-        </div>
-
-        <div class="cards-grid">
-          <article class="topic-card" data-topic-id="writing-stance">
-            <div class="topic-head" data-accordion-trigger>
-              <div class="topic-title-wrap">
-                <span class="topic-caret">▼</span>
-                <h3 class="topic-title">הבעת עמדה קצרה</h3>
-              </div>
-              <label class="reviewed-label" onclick="event.stopPropagation()">
-                <input type="checkbox" class="topic-reviewed-cb" data-topic-id="writing-stance">
-                <span>נלמד</span>
-              </label>
-            </div>
-            <div class="topic-body">
-              <ul>
-                <li><strong>ניסוח עמדה:</strong> מציגים עמדה ברורה (למשל: <em>"לדעתי, יש לעודד..."</em>).</li>
-                <li><strong>כתיבת נימוק:</strong> מסבירים מדוע מחזיקים בעמדה זו בעזרת מילות סיבה (<em>מפני ש-, כי, משום ש-</em>) ודוגמה.</li>
-                <li><strong>תקינות ופיסוק:</strong> כותבים במשפטים שלמים, בעברית תקנית, עם פסיקים ונקודה בסיום.</li>
-              </ul>
-              <div class="callout-box teal">
-                <strong>משפט לדוגמה:</strong> לדעתי, כדאי לקיים הפסקות פעילות בחצר, מפני שהן משחררות מתחים ומשפרות את הריכוז בשיעור הבא.
-              </div>
-            </div>
-          </article>
-
-          <article class="topic-card" data-topic-id="writing-graph">
-            <div class="topic-head" data-accordion-trigger>
-              <div class="topic-title-wrap">
-                <span class="topic-caret">▼</span>
-                <h3 class="topic-title">קריאת גרף וניסוח משפט השוואה</h3>
-              </div>
-              <label class="reviewed-label" onclick="event.stopPropagation()">
-                <input type="checkbox" class="topic-reviewed-cb" data-topic-id="writing-graph">
-                <span>נלמד</span>
-              </label>
-            </div>
-            <div class="topic-body">
-              <p>קוראים את כותרת הגרף, הצירים ויחידות המדידה (כמו אחוזים), ומנסחים השוואה באמצעות מילות קישור מתאימות: <strong>לעומת</strong>, <strong>בהשוואה ל-</strong>, <strong>בעוד ש-</strong>.</p>
-              <div class="chart-box">
-                <div class="chart-title">📊 אמצעי תחבורה להגעה לבית הספר – שכבת ח' (באחוזים)</div>
-                <svg class="chart-svg" viewBox="0 0 360 175" role="img" aria-label="גרף עמודות אמצעי תחבורה להגעה לבית הספר">
-                  <line x1="40" y1="22" x2="340" y2="22" stroke="var(--border-strong)" stroke-dasharray="3,3" />
-                  <line x1="40" y1="60" x2="340" y2="60" stroke="var(--border-strong)" stroke-dasharray="3,3" />
-                  <line x1="40" y1="98" x2="340" y2="98" stroke="var(--border-strong)" stroke-dasharray="3,3" />
-                  <line x1="40" y1="136" x2="340" y2="136" stroke="var(--text-subtle)" stroke-width="1.5" />
-
-                  <text x="33" y="26" text-anchor="end" fill="var(--text-muted)" font-size="10">60%</text>
-                  <text x="33" y="64" text-anchor="end" fill="var(--text-muted)" font-size="10">40%</text>
-                  <text x="33" y="102" text-anchor="end" fill="var(--text-muted)" font-size="10">20%</text>
-                  <text x="33" y="140" text-anchor="end" fill="var(--text-muted)" font-size="10">0%</text>
-
-                  <rect x="65" y="41" width="48" height="95" rx="6" fill="#4f46e5" />
-                  <text x="89" y="35" text-anchor="middle" fill="var(--text-accent)" font-size="11" font-weight="800">50%</text>
-                  <text x="89" y="154" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700">הליכה</text>
-
-                  <rect x="156" y="79" width="48" height="57" rx="6" fill="#0d9488" />
-                  <text x="180" y="73" text-anchor="middle" fill="var(--text-teal)" font-size="11" font-weight="800">30%</text>
-                  <text x="180" y="154" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700">אופניים</text>
-
-                  <rect x="247" y="98" width="48" height="38" rx="6" fill="#d97706" />
-                  <text x="271" y="92" text-anchor="middle" fill="var(--text-amber)" font-size="11" font-weight="800">20%</text>
-                  <text x="271" y="154" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700">אוטובוס</text>
-                </svg>
-                <div class="callout-box" style="margin-top:8px;">
-                  <strong>משפט השוואה לדוגמה:</strong> אחוז התלמידים המגיעים לבית הספר בהליכה (50%) גבוה יותר מאחוז המגיעים באופניים (30%), לעומת 20% הנוסעים באוטובוס.
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- תחום 3: לשון ואמצעי לשון -->
-      <div class="domain-group">
-        <div class="domain-header">
-          <span class="domain-num amber">3</span>
-          <div>
-            <h2 class="domain-title">לשון ואמצעי לשון</h2>
-            <p class="domain-sub">קשרים לוגיים, אמצעים לשוניים, חלקי הדיבור, צירופים שמניים וצורות הבינוני</p>
-          </div>
-        </div>
-
-        <div class="cards-grid">
-          <article class="topic-card" data-topic-id="lang-connectors">
-            <div class="topic-head" data-accordion-trigger>
-              <div class="topic-title-wrap">
-                <span class="topic-caret">▼</span>
-                <h3 class="topic-title">קשרים לוגיים וחיבור משפטים</h3>
-              </div>
-              <label class="reviewed-label" onclick="event.stopPropagation()">
-                <input type="checkbox" class="topic-reviewed-cb" data-topic-id="lang-connectors">
-                <span>נלמד</span>
-              </label>
-            </div>
-            <div class="topic-body">
-              <p>מזהים את הקשר הלוגי ומחברים משפטים במילת קישור מתאימה למבנה התחבירי:</p>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>קשר לוגי</th>
-                      <th>מילות קישור</th>
-                      <th>דוגמה לחיבור משפטים</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>הוספה</strong></td>
-                      <td>גם, נוסף על כך, יתר על כן, ו-</td>
-                      <td>הקריאה מעשירה את הדמיון, <strong>ונוסף על כך</strong> משפרת את הכתיבה.</td>
-                    </tr>
-                    <tr>
-                      <td><strong>תכלית</strong></td>
-                      <td>כדי, על מנת, למען, בשביל</td>
-                      <td>סיכמנו את החומר <strong>כדי</strong> להתכונן היטב למבחן.</td>
-                    </tr>
-                    <tr>
-                      <td><strong>השוואה</strong></td>
-                      <td>לעומת, בהשוואה ל-, בעוד ש-</td>
-                      <td>בחורף מחשיך מוקדם, <strong>לעומת</strong> הקיץ שבו האור נשאר עד מאוחר.</td>
-                    </tr>
-                    <tr>
-                      <td><strong>ויתור</strong></td>
-                      <td>למרות, אף על פי ש-, על אף</td>
-                      <td><strong>למרות</strong> העייפות, סיימנו לתרגל את כל השאלות.</td>
-                    </tr>
-                    <tr>
-                      <td><strong>סיבה ותוצאה</strong></td>
-                      <td>בגלל, מפני ש-, כי / לכן, לפיכך</td>
-                      <td>ירד גשם שוטף, <strong>לכן</strong> ביטלנו את המשחק בחוץ.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </article>
-
-          <article class="topic-card" data-topic-id="lang-devices">
-            <div class="topic-head" data-accordion-trigger>
-              <div class="topic-title-wrap">
-                <span class="topic-caret">▼</span>
-                <h3 class="topic-title">ניתוח אמצעים לשוניים בטקסט</h3>
-              </div>
-              <label class="reviewed-label" onclick="event.stopPropagation()">
-                <input type="checkbox" class="topic-reviewed-cb" data-topic-id="lang-devices">
-                <span>נלמד</span>
-              </label>
-            </div>
-            <div class="topic-body">
-              <ul>
-                <li><strong>שפה ציורית:</strong> דימוי או מטאפורה (למשל: <em>"הזמן טס"</em>, <em>"כמו ספוג"</em>) להמחשה וליצירת השפעה רגשית.</li>
-                <li><strong>שאלה רטורית:</strong> שאלה שהתשובה עליה ברורה מאליה, להדגשה ולשכנוע (למשל: <em>"האם נסכים לוותר על איכות הסביבה?"</em>).</li>
-                <li><strong>פנייה לנמען:</strong> פנייה ישירה לקורא (<em>"אתם", "תחשבו", "נסו"</em>) ליצירת קרבה ומעורבות.</li>
-                <li><strong>שפה יומיומית:</strong> ביטויים מדוברים ולא רשמיים שנועדו לקרב את הקוראים.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="topic-card" data-topic-id="lang-pos">
-            <div class="topic-head" data-accordion-trigger>
-              <div class="topic-title-wrap">
-                <span class="topic-caret">▼</span>
-                <h3 class="topic-title">חלקי הדיבור</h3>
-              </div>
-              <label class="reviewed-label" onclick="event.stopPropagation()">
-                <input type="checkbox" class="topic-reviewed-cb" data-topic-id="lang-pos">
-                <span>נלמד</span>
-              </label>
-            </div>
-            <div class="topic-body">
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>חלק דיבור</th>
-                      <th>מאפיין</th>
-                      <th>דוגמאות</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td><strong>שם עצם</strong></td><td>מציין עצם/אדם/מקום/מושג</td><td>מחברת, עיר, שמחה, חופש</td></tr>
-                    <tr><td><strong>תואר</strong></td><td>מתאר שם עצם ומתאים לו במין, מספר ויידוע</td><td>חדש, מעניינת, גבוהים</td></tr>
-                    <tr><td><strong>פועל</strong></td><td>בעל זמן (עבר/הווה/עתיד/ציווי) וגוף</td><td>כתבתי, לומדים, נצליח</td></tr>
-                    <tr><td><strong>שם פועל</strong></td><td>מתחיל ב-<strong>ל'</strong> ללא זמן וללא גוף</td><td>ללמוד, לכתוב, להבין</td></tr>
-                    <tr><td><strong>מילות יחס</strong></td><td>מציינות יחס/מקום/זמן (עליי, איתו)</td><td>על, בתוך, עם, אל, ליד, ב-, ל-, מ-</td></tr>
-                    <tr><td><strong>מילות קישור</strong></td><td>מחברות משפטים ומציינות קשר לוגי</td><td>לכן, למרות, כדי, לעומת, גם</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </article>
-
-          <article class="topic-card" data-topic-id="lang-phrases">
-            <div class="topic-head" data-accordion-trigger>
-              <div class="topic-title-wrap">
-                <span class="topic-caret">▼</span>
-                <h3 class="topic-title">צירופים שמניים ויידוע הצירוף</h3>
-              </div>
-              <label class="reviewed-label" onclick="event.stopPropagation()">
-                <input type="checkbox" class="topic-reviewed-cb" data-topic-id="lang-phrases">
-                <span>נלמד</span>
-              </label>
-            </div>
-            <div class="topic-body">
-              <p><strong>צירוף סמיכות</strong> (שם עצם + שם עצם): מיידעים ב-ה' הידיעה <strong>רק את המילה השנייה (הסומך)</strong> – למשל: <em>בית <strong>ה</strong>ספר</em>, <em>חדר <strong>ה</strong>מורים</em>.</p>
-              <p><strong>צירוף שם עצם ותוארו</strong> (שם עצם + שם תואר): מיידעים ב-ה' הידיעה <strong>את שתי המילים</strong> – למשל: <em><strong>ה</strong>ספר <strong>ה</strong>חדש</em>, <em><strong>ה</strong>מבחן <strong>ה</strong>קל</em>.</p>
-            </div>
-          </article>
-
-          <article class="topic-card" data-topic-id="lang-beinoni">
-            <div class="topic-head" data-accordion-trigger>
-              <div class="topic-title-wrap">
-                <span class="topic-caret">▼</span>
-                <h3 class="topic-title">צורות הבינוני ותפקידיהן במשפט</h3>
-              </div>
-              <label class="reviewed-label" onclick="event.stopPropagation()">
-                <input type="checkbox" class="topic-reviewed-cb" data-topic-id="lang-beinoni">
-                <span>נלמד</span>
-              </label>
-            </div>
-            <div class="topic-body">
-              <p>צורת הבינוני יכולה לשמש במשפט כ<strong>פועל בהווה</strong>, כ<strong>שם עצם</strong> או כ<strong>תואר</strong>:</p>
-              <ul>
-                <li><strong>פועל בהווה:</strong> התלמיד <strong>כותב</strong> חיבור קצר.</li>
-                <li><strong>שם עצם:</strong> <strong>הכותב</strong> פונה לקוראים בגוף שני.</li>
-                <li><strong>תואר:</strong> מצאנו עט <strong>כותב</strong> בקלמר.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- TAB 2: תרגול בספר -->
-    <section id="tab-textbook" class="tab-panel hidden" aria-label="תרגול בספר">
-      <div class="surface-card panel-card">
-        <div class="panel-head">
-          <div>
-            <h2 class="panel-title">📝 מעקב תרגול בספר</h2>
-            <p class="panel-desc">רשימת עמודי התרגול מתוך דף המיקוד לכיתה ח'</p>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">הושלמו בספר</span>
-            <span id="textbookProgressText" class="stat-val">0 / 6</span>
-          </div>
-        </div>
-
-        <div class="progress-track" style="margin-bottom:16px;background:var(--bg-subtle);">
-          <div id="textbookProgressFill" class="progress-fill"></div>
-        </div>
-
-        <div id="textbookChecklist" class="cards-grid"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: תרגול אינטראקטיבי -->
-    <section id="tab-quiz" class="tab-panel section-block hidden" aria-label="תרגול אינטראקטיבי">
-      <div class="surface-card panel-card">
-        <div class="panel-head">
-          <div>
-            <h2 class="panel-title">🧠 תרגול אינטראקטיבי</h2>
-            <p class="panel-desc">בחרו תשובה וקבלו משוב מיידי והסבר לכל שאלה</p>
-          </div>
-          <div class="stat-box emerald">
-            <span class="stat-label">ניקוד בחידון</span>
-            <span id="quizScoreText" class="stat-val">0 / 0</span>
-          </div>
-        </div>
-
-        <div id="quizFilterBar" class="filter-row" role="group" aria-label="סינון שאלות לפי נושא">
-          <button type="button" class="cat-btn is-active" data-category="all">הכל</button>
-          <button type="button" class="cat-btn" data-category="connectors">קשרים לוגיים</button>
-          <button type="button" class="cat-btn" data-category="devices">אמצעים לשוניים</button>
-          <button type="button" class="cat-btn" data-category="grammar">חלקי הדיבור וצירופים</button>
-          <button type="button" class="cat-btn" data-category="beinoni">צורות הבינוני</button>
-        </div>
-      </div>
-
-      <div id="quizList" class="cards-grid"></div>
-    </section>
-
-  </main>
-
-  <!-- ==================== FIXED BOTTOM TAB PICKER ==================== -->
-  <nav class="bottom-dock" aria-label="בחירת לשונית">
-    <div class="container">
-      <div class="bottom-tabs-grid" role="tablist">
-        <button type="button" role="tab" class="bottom-tab-btn is-active" data-tab="summary" aria-selected="true">
-          <span>📖</span>
-          <span>סיכום ונושאים</span>
-        </button>
-        <button type="button" role="tab" class="bottom-tab-btn" data-tab="textbook" aria-selected="false">
-          <span>📝</span>
-          <span>תרגול בספר</span>
-        </button>
-        <button type="button" role="tab" class="bottom-tab-btn" data-tab="quiz" aria-selected="false">
-          <span>🧠</span>
-          <span>תרגול אינטראקטיבי</span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <footer class="container site-footer">
-    פורטל למידה למבחן בעברית – שכבת ח' • 14.12.26 (10:50)
-  </footer>
-
-  <!-- ==================== STUDY HUB NAVIGATION RESOLVER ==================== -->
-  <script>
-    function getHubBackUrl() {
-      const path = window.location.pathname || "";
-      const m = path.match(/^(.*?)\/(?:history|science|arabic|hebrew)(?:\/.*)?$/i);
-      if (m) {
-        const root = m[1] || "";
-        return window.location.protocol === "file:" ? `${root}/index.html` : `${root}/`;
-      }
-      const segs = path.split("/").filter(Boolean);
-      const lastDir = (segs[segs.length - 1] || "").includes(".") ? segs[segs.length - 2] : segs[segs.length - 1];
-      const inVer = /^(v?\d+(\.\d+)*([._-].*)?|alpha|beta|rc|draft|skeleton)/i.test(lastDir || "");
-      const up = inVer ? "../../" : "../";
-      return window.location.protocol === "file:" ? `${up}index.html` : up;
+      `;
     }
 
-    function goBackToHub(e) {
-      if (window.location.protocol === "about:" || window.location.protocol === "blob:" || window.location.pathname === "srcdoc") {
-        if (e) e.preventDefault();
-        return false;
+    function applyVersionsToEntry(entry, versions) {
+      if (!entry || !versions || !versions.length) return;
+      const { project, el } = entry;
+      const linkEl = el.querySelector("[data-project-link]");
+      const stagePill = el.querySelector("[data-stage-pill]");
+      const betaNoteEl = el.querySelector("[data-beta-note]");
+      const pickerWrap = el.querySelector("[data-version-picker]");
+      const triggerBtn = el.querySelector("[data-version-trigger]");
+      const currentValEl = el.querySelector("[data-version-current]");
+      const menuEl = el.querySelector("[data-version-menu]");
+
+      entry.versions = versions;
+      let activeDir = versions[0].dir;
+
+      const renderMenuOptions = () => {
+        if (!menuEl) return;
+        const headerHTML = `<div class="version-menu-header"><span>גרסאות זמינות (${versions.length})</span><span>GitHub</span></div>`;
+        const optionsHTML = versions
+          .map((v, idx) => {
+            const isSelected = v.dir === activeDir;
+            const isLatest = idx === 0;
+            const subLabel = isLatest ? "הגרסה העדכנית ביותר" : v.isBeta ? "גרסת פיתוח מוקדמת" : "ארכיון גרסה";
+            const tagHTML = isLatest
+              ? `<span class="version-tag-latest">הכי חדש</span>`
+              : v.isBeta
+                ? `<span class="version-tag-beta">Beta</span>`
+                : "";
+            return `
+              <button type="button" class="version-option" role="option" data-dir="${escapeHTML(v.dir)}" aria-selected="${isSelected}">
+                <span class="version-opt-main">
+                  <span class="version-opt-title">${escapeHTML(v.label)}</span>
+                  <span class="version-opt-sub">${subLabel}</span>
+                </span>
+                <span class="version-opt-right">
+                  ${tagHTML}
+                  <svg class="version-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+              </button>
+            `;
+          })
+          .join("");
+        menuEl.innerHTML = headerHTML + optionsHTML;
+      };
+
+      const setSelectedVersion = (ver) => {
+        if (!ver) return;
+        activeDir = ver.dir;
+        if (linkEl) linkEl.href = buildVersionUrl(project.folder, ver.dir);
+        if (currentValEl) currentValEl.textContent = ver.label;
+        if (stagePill) {
+          stagePill.innerHTML = `<span class="ltr">${escapeHTML(ver.label)}</span>`;
+          stagePill.hidden = false;
+        }
+        if (betaNoteEl) {
+          betaNoteEl.hidden = !(ver.isBeta && project.betaNote);
+        }
+        renderMenuOptions();
+      };
+
+      if (triggerBtn && pickerWrap && !triggerBtn.dataset.bound) {
+        triggerBtn.dataset.bound = "true";
+        triggerBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !pickerWrap.classList.contains("open");
+          closeAllVersionMenus(willOpen ? pickerWrap : null);
+          pickerWrap.classList.toggle("open", willOpen);
+          triggerBtn.setAttribute("aria-expanded", String(willOpen));
+          el.classList.toggle("dropdown-open", willOpen);
+        });
       }
-      window.location.href = getHubBackUrl();
-      if (e) e.preventDefault();
-      return false;
+
+      if (menuEl && !menuEl.dataset.bound) {
+        menuEl.dataset.bound = "true";
+        menuEl.addEventListener("click", (e) => {
+          const optBtn = e.target.closest(".version-option");
+          if (!optBtn) return;
+          e.stopPropagation();
+          const picked = (entry.versions || versions).find((v) => v.dir === optBtn.dataset.dir) || versions[0];
+          setSelectedVersion(picked);
+          closeAllVersionMenus();
+        });
+      }
+
+      if (pickerWrap) {
+        pickerWrap.hidden = versions.length < 1;
+      }
+
+      setSelectedVersion(versions[0]);
     }
-  </script>
 
-  <!-- ==================== VANILLA JS APPLICATION LOGIC ==================== -->
-  <script>
-    (function () {
-      'use strict';
+    async function hydrateAllVersions() {
+      const repoInfo = detectGitHubRepo();
+      const entriesWithFolder = projectCards.filter((e) => e.project.folder && e.project.status !== "soon");
 
-      var THEME_KEY = 'studyhub_theme';
-      var DEVICE_KEY = 'studyhub_device';
-      var PROGRESS_KEY = 'hebrew_exam_2026_12_14_progress_v1';
-      var EXAM_TARGET_MS = new Date('2026-12-14T10:50:00').getTime();
+      for (const entry of entriesWithFolder) {
+        const { project } = entry;
+        let cached = null;
 
-      var TEXTBOOK_RANGES = [
-        {
-          id: 'tb-reading-160-165',
-          title: 'הבנת הנקרא',
-          pages: 'עמודים 160-165',
-          note: ''
-        },
-        {
-          id: 'tb-reading-166-171',
-          title: 'הבנת הנקרא',
-          pages: 'עמודים 166-171',
-          note: ''
-        },
-        {
-          id: 'tb-connectors-37-45',
-          title: 'קשרים לוגיים',
-          pages: 'עמודים 37-45',
-          note: ''
-        },
-        {
-          id: 'tb-pos-220-230',
-          title: 'חלקי הדיבור',
-          pages: 'עמודים 220-230',
-          note: ''
-        },
-        {
-          id: 'tb-prep-233-237',
-          title: 'מילות יחס ומילות קישור',
-          pages: 'עמודים 233-237',
-          note: ''
-        },
-        {
-          id: 'tb-phrases-238-244',
-          title: 'צירופים שמניים',
-          pages: 'עמודים 238-244',
-          note: 'הערה: בדף המיקוד מופיעה גם שגיאת הקלדה 2238-244'
-        }
-      ];
-
-      var QUIZ_BANK = [
-        {
-          id: 'q-conn-1',
-          cat: 'connectors',
-          catLabel: 'קשרים לוגיים',
-          q: 'מהו הקשר הלוגי במשפט: "התאמנו על קריאת גרפים על מנת לנסח משפט השוואה מדויק"?',
-          opts: ['סיבה ותוצאה', 'תכלית (מטרה)', 'ויתור', 'השוואה'],
-          ans: 1,
-          exp: 'מילת הקישור "על מנת" מציגה תכלית – המטרה שלשמה בוצעה הפעולה.'
-        },
-        {
-          id: 'q-conn-2',
-          cat: 'connectors',
-          catLabel: 'קשרים לוגיים',
-          q: 'איזו מילת קישור מתאימה לחיבור המשפטים לקשר של ויתור: "הייתה רוח חזקה. יצאנו לטיול."?',
-          opts: ['לכן', 'כדי', 'למרות', 'בנוסף'],
-          ans: 2,
-          exp: 'קשר של ויתור מציין שהפעולה התרחשה למרות תנאי מנוגד ("למרות הרוח החזקה, יצאנו לטיול").'
-        },
-        {
-          id: 'q-conn-3',
-          cat: 'connectors',
-          catLabel: 'קשרים לוגיים',
-          q: 'איזה משפט מבטא קשר לוגי של סיבה ותוצאה?',
-          opts: [
-            'קראתי את הכותרת המשנית, ולכן הבנתי את הרעיון המרכזי.',
-            'הוא דובר עברית, לעומת חברו שדובר צרפתית.',
-            'בנוסף לכך, הכנו סיכום קצר.',
-            'כדי להגיע בזמן, יצאנו מוקדם.'
-          ],
-          ans: 0,
-          exp: '"ולכן" מציגה את התוצאה של הקריאה והבנת הרעיון.'
-        },
-        {
-          id: 'q-dev-1',
-          cat: 'devices',
-          catLabel: 'אמצעים לשוניים',
-          q: 'איזה אמצעי לשוני מופיע במשפט: "האם נרצה שהעיר שלנו תאבד את הריאות הירוקות שלה?"',
-          opts: ['שפה יומיומית', 'שאלה רטורית', 'צירוף סמיכות', 'שם פועל'],
-          ans: 1,
-          exp: 'זו שאלה רטורית – התשובה עליה ברורה והיא נועדה להדגיש את המסר ולשכנע.'
-        },
-        {
-          id: 'q-dev-2',
-          cat: 'devices',
-          catLabel: 'אמצעים לשוניים',
-          q: 'במשפט: "תחשבו רגע: כמה זמן אתם מבלים מול המסך ביום?", מהו האמצעי הלשוני הבולט?',
-          opts: ['פנייה לנמען', 'שפה ציורית', 'קשר השוואה', 'שם תואר'],
-          ans: 0,
-          exp: 'הכותב פונה ישירות לקוראים בגוף שני רבים ("תחשבו", "אתם").'
-        },
-        {
-          id: 'q-dev-3',
-          cat: 'devices',
-          catLabel: 'אמצעים לשוניים',
-          q: 'איזה ביטוי מדגים שפה ציורית?',
-          opts: [
-            'הנתונים מופיעים בטבלה.',
-            'המחשבות התרוצצו בראשו כמו סופה.',
-            'לדעתי, יש לקצר את הטקסט.',
-            'ביום שני יתקיים המבחן.'
-          ],
-          ans: 1,
-          exp: '"כמו סופה" הוא דימוי ציורי הממחיש עוצמה ומהירות.'
-        },
-        {
-          id: 'q-gram-1',
-          cat: 'grammar',
-          catLabel: 'חלקי הדיבור וצירופים',
-          q: 'איזה צירוף הוא "צירוף סמיכות" המיודע נכון?',
-          opts: ['הבית ספר', 'בית הספר', 'הספר החדש', 'החדר מורים'],
-          ans: 1,
-          exp: 'בצירוף סמיכות ה\' הידיעה נוספת רק למילה השנייה (הסומך): "בית הספר". "הספר החדש" הוא שם עצם ותוארו.'
-        },
-        {
-          id: 'q-gram-2',
-          cat: 'grammar',
-          catLabel: 'חלקי הדיבור וצירופים',
-          q: 'מהו חלק הדיבור של המילה המודגשת במשפט: "חשוב **ללמוד** את הכללים לפני המבחן"?',
-          opts: ['פועל', 'שם פועל', 'שם תואר', 'מילת יחס'],
-          ans: 1,
-          exp: '"ללמוד" מתחיל באות ל\' וללא זמן או גוף – זהו שם פועל.'
-        },
-        {
-          id: 'q-gram-3',
-          cat: 'grammar',
-          catLabel: 'חלקי הדיבור וצירופים',
-          q: 'כיצד מיידעים צירוף של שם עצם ותוארו ("תלמיד חרוץ")?',
-          opts: [
-            'תלמיד החרוץ',
-            'התלמיד חרוץ',
-            'התלמיד החרוץ',
-            'התלמיד של חרוץ'
-          ],
-          ans: 2,
-          exp: 'בצירוף של שם עצם ותוארו, התואר מתאים לשם העצם ביידוע ולכן ה\' הידיעה מופיעה על שתי המילים: "התלמיד החרוץ".'
-        },
-        {
-          id: 'q-bein-1',
-          cat: 'beinoni',
-          catLabel: 'צורות הבינוני',
-          q: 'מהו תפקיד צורת הבינוני **הלומד** במשפט: "הלומד המצטיין סיכם את כל הפרקים"?',
-          opts: ['פועל בהווה', 'שם עצם', 'שם תואר', 'מילת קישור'],
-          ans: 1,
-          exp: 'כאן "הלומד" מציין אדם/דמות (מתואר על ידי "המצטיין"), ולכן מתפקד כשם עצם.'
-        },
-        {
-          id: 'q-bein-2',
-          cat: 'beinoni',
-          catLabel: 'צורות הבינוני',
-          q: 'באיזה משפט המילה **כותב** מתפקדת כפועל בהווה?',
-          opts: [
-            'הכותב פנה אל הקהל בפתיחה.',
-            'העט הכותב מונח על השולחן.',
-            'התלמיד כותב תשובה מלאה במחברת.',
-            'מצאנו כותב מוכשר לעיתון.'
-          ],
-          ans: 2,
-          exp: 'במשפט "התלמיד כותב תשובה מלאה", המילה מציינת פעולה בזמן הווה (ניתן להמיר ל"כתב" או "יכתוב").'
-        },
-        {
-          id: 'q-bein-3',
-          cat: 'beinoni',
-          catLabel: 'צורות הבינוני',
-          q: 'באיזה משפט צורת הבינוני מתפקדת כתואר?',
-          opts: [
-            'השעון העובד הראה את השעה הנכונה.',
-            'העובד הגיע מוקדם לפתיחת החנות.',
-            'היא עובדת על הפרויקט בכל ערב.',
-            'העובדים קיבלו הודעה.'
-          ],
-          ans: 0,
-          exp: '"העובד" מתאר את השעון ("השעון העובד") ומתאים לו במין, מספר ויידוע – ולכן משמש כתואר.'
-        }
-      ];
-
-      /* =====================================================================
-         SAFE STORAGE LAYER (localStorage + IN-MEMORY FALLBACK)
-         ===================================================================== */
-      var memoryStore = {};
-      var usingFallback = false;
-
-      function readStorage(key) {
-        try {
-          if (window.localStorage) {
-            return window.localStorage.getItem(key);
+        if (repoInfo) {
+          cached = readCachedVersions(repoInfo, project.folder);
+          if (cached && cached.dirs.length) {
+            applyVersionsToEntry(entry, cached.dirs);
           }
-        } catch (err) {
-          usingFallback = true;
         }
-        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+
+        if ((!cached || !cached.dirs.length) && project.fallbackVersion) {
+          const fb = parseVersionDir(project.fallbackVersion);
+          if (fb) applyVersionsToEntry(entry, [fb]);
+        }
+
+        if (repoInfo) {
+          const isFresh = cached && Date.now() - cached.ts < VERSION_CACHE_TTL_MS;
+          if (!isFresh) {
+            fetchFolderVersionsFromGitHub(repoInfo, project.folder)
+              .then((dirs) => {
+                if (dirs.length) applyVersionsToEntry(entry, dirs);
+              })
+              .catch(() => {});
+          }
+        }
+      }
+    }
+
+    /* --- 4. Build Spotlight Card (Mounted Once) --- */
+    function createSpotlightElement(project) {
+      const article = document.createElement("article");
+      article.className = "spotlight-card";
+      article.style.setProperty("--spot-from", project.accent || "#d97706");
+      article.style.setProperty("--spot-to", project.accentSecondary || project.accent || "#e11d48");
+
+      const initialParsed = project.fallbackVersion ? parseVersionDir(project.fallbackVersion) : null;
+      const initialUrl = initialParsed && project.folder
+        ? buildVersionUrl(project.folder, initialParsed.dir)
+        : project.url;
+
+      const stageBadgeHTML = initialParsed
+        ? `<span class="stage-pill" data-stage-pill><span class="ltr">${escapeHTML(initialParsed.label)}</span></span>`
+        : `<span class="stage-pill" data-stage-pill hidden></span>`;
+
+      const betaNoteHTML = project.betaNote
+        ? `<div class="stage-note" data-beta-note ${initialParsed && initialParsed.isBeta ? "" : "hidden"}><span>🛠️</span><span>${escapeHTML(project.betaNote)}</span></div>`
+        : "";
+
+      const countdownHTML = project.examDate
+        ? `
+          <div class="countdown-box" data-countdown-wrap>
+            <div class="countdown-head">
+              <span class="countdown-label">ספירה לאחור למבחן</span>
+              <span class="countdown-date">${escapeHTML(project.examDateLabel || "")}</span>
+            </div>
+            <div class="countdown-units" data-countdown-units>
+              <div class="time-tile">
+                <span class="time-num" data-unit="days">--</span>
+                <span class="time-unit">ימים</span>
+              </div>
+              <div class="time-tile">
+                <span class="time-num" data-unit="hours">--</span>
+                <span class="time-unit">שעות</span>
+              </div>
+              <div class="time-tile">
+                <span class="time-num" data-unit="minutes">--</span>
+                <span class="time-unit">דקות</span>
+              </div>
+              <div class="time-tile">
+                <span class="time-num" data-unit="seconds">--</span>
+                <span class="time-unit">שניות</span>
+              </div>
+            </div>
+            <div class="countdown-done" data-countdown-done hidden>המבחן התחיל! בהצלחה 💪</div>
+          </div>
+        `
+        : "";
+
+      article.innerHTML = `
+        <div class="spotlight-grid">
+          <div class="spotlight-main">
+            <div class="spotlight-badges">
+              <span class="live-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>המבחן הקרוב</span>
+              </span>
+              ${stageBadgeHTML}
+            </div>
+
+            <div class="spotlight-heading">
+              <div class="spotlight-icon" aria-hidden="true">${escapeHTML(project.icon || "📘")}</div>
+              <div>
+                <span class="spotlight-subject">${escapeHTML(project.subject)}</span>
+                <h1 class="spotlight-title">${escapeHTML(project.title)}</h1>
+              </div>
+            </div>
+
+            <p class="spotlight-desc">${escapeHTML(project.description)}</p>
+            ${betaNoteHTML}
+
+            <div class="spotlight-cta-row">
+              <a class="btn-spotlight" data-project-link href="${escapeHTML(initialUrl)}">
+                <span>כניסה לאתר ההכנה</span>
+                <span aria-hidden="true">←</span>
+              </a>
+              ${buildVersionPickerHTML(initialParsed, false)}
+            </div>
+          </div>
+
+          ${countdownHTML}
+        </div>
+      `;
+
+      if (project.examDate) {
+        activeCountdowns.push({
+          targetMs: new Date(project.examDate).getTime(),
+          unitsEl: article.querySelector("[data-countdown-units]"),
+          doneEl: article.querySelector("[data-countdown-done]"),
+          daysEl: article.querySelector('[data-unit="days"]'),
+          hoursEl: article.querySelector('[data-unit="hours"]'),
+          minutesEl: article.querySelector('[data-unit="minutes"]'),
+          secondsEl: article.querySelector('[data-unit="seconds"]')
+        });
       }
 
-      function writeStorage(key, val) {
-        var str = String(val);
-        memoryStore[key] = str;
-        try {
-          if (window.localStorage) {
-            window.localStorage.setItem(key, str);
-            return true;
-          }
-        } catch (err) {
-          usingFallback = true;
-        }
-        return false;
-      }
+      return article;
+    }
 
-      function removeStorage(key) {
-        delete memoryStore[key];
-        try {
-          if (window.localStorage) {
-            window.localStorage.removeItem(key);
-            return true;
-          }
-        } catch (err) {
-          usingFallback = true;
-        }
-        return false;
-      }
+    /* --- 5. Build Compact Archive / Upcoming Card (Mounted Once) --- */
+    function createSubjectCard(project) {
+      const isSoon = project.status === "soon" || (!project.url && !project.folder);
+      const article = document.createElement("article");
+      article.className = `subject-card${isSoon ? " is-soon" : ""}`;
+      article.style.setProperty("--card-from", project.accent || "#4f46e5");
+      article.style.setProperty("--card-to", project.accentSecondary || project.accent || "#0ea5e9");
 
-      function updateSaveBadge(msg) {
-        var el = document.getElementById('saveIndicatorText');
-        if (!el) return;
-        if (msg) {
-          el.textContent = msg;
+      const initialParsed = !isSoon && project.fallbackVersion ? parseVersionDir(project.fallbackVersion) : null;
+      const initialUrl = initialParsed && project.folder
+        ? buildVersionUrl(project.folder, initialParsed.dir)
+        : project.url;
+
+      const statusText = isSoon ? "בקרוב" : initialParsed ? initialParsed.label : "ארכיון";
+
+      const footerActionHTML = isSoon
+        ? `<span class="soon-status-note"><span>⏳</span><span>יעלה לקראת המבחן</span></span>`
+        : `<div class="card-footer-actions">
+             ${buildVersionPickerHTML(initialParsed, true)}
+             <a class="btn-launch" data-project-link href="${escapeHTML(initialUrl)}">
+               <span>פתח אתר</span>
+               <span aria-hidden="true">←</span>
+             </a>
+           </div>`;
+
+      article.innerHTML = `
+        <div class="card-banner">
+          <div class="card-identity">
+            <div class="card-icon" aria-hidden="true">${escapeHTML(project.icon || "📘")}</div>
+            <div>
+              <span class="card-subject">${escapeHTML(project.subject)}</span>
+              <h3 class="card-title">${escapeHTML(project.title)}</h3>
+            </div>
+          </div>
+          <span class="card-pill" data-stage-pill><span class="ltr">${escapeHTML(statusText)}</span></span>
+        </div>
+
+        <div class="card-body">
+          <p class="card-desc">${escapeHTML(project.description)}</p>
+          <div class="card-footer">
+            <span class="card-date">${escapeHTML(project.updatedAt || "")}</span>
+            ${footerActionHTML}
+          </div>
+        </div>
+      `;
+
+      return article;
+    }
+
+    /* --- 6. Mount All Projects Once --- */
+    function mountProjects() {
+      const spotlightFrag = document.createDocumentFragment();
+      const archiveFrag = document.createDocumentFragment();
+      const soonFrag = document.createDocumentFragment();
+      let activeCount = 0;
+      let archiveCount = 0;
+      let soonCount = 0;
+
+      PROJECTS.forEach((project) => {
+        if (project.status === "active") {
+          const el = createSpotlightElement(project);
+          spotlightFrag.appendChild(el);
+          projectCards.push({ project, el, group: "active" });
+          activeCount++;
+        } else if (project.status === "soon") {
+          const el = createSubjectCard(project);
+          soonFrag.appendChild(el);
+          projectCards.push({ project, el, group: "soon" });
+          soonCount++;
         } else {
-          el.textContent = usingFallback ? 'נשמר בזיכרון' : 'נשמר אוטומטית';
+          const el = createSubjectCard(project);
+          archiveFrag.appendChild(el);
+          projectCards.push({ project, el, group: "archive" });
+          archiveCount++;
         }
-      }
+      });
 
-      /* =====================================================================
-         STATE MODEL & PERSISTENCE
-         ===================================================================== */
-      function getDefaultState() {
-        return {
-          version: 1,
-          activeTab: 'summary',
-          topics: {
-            'reading-main-idea': { open: true, reviewed: false },
-            'reading-titles-inference': { open: true, reviewed: false },
-            'writing-stance': { open: true, reviewed: false },
-            'writing-graph': { open: true, reviewed: false },
-            'lang-connectors': { open: true, reviewed: false },
-            'lang-devices': { open: true, reviewed: false },
-            'lang-pos': { open: true, reviewed: false },
-            'lang-phrases': { open: true, reviewed: false },
-            'lang-beinoni': { open: true, reviewed: false }
-          },
-          textbook: {},
-          quiz: {
-            category: 'all',
-            answers: {}
-          }
-        };
-      }
+      els.spotlightSection.appendChild(spotlightFrag);
+      els.archiveGrid.appendChild(archiveFrag);
+      els.soonGrid.appendChild(soonFrag);
 
-      var state = getDefaultState();
+      els.spotlightSection.hidden = activeCount === 0;
+      els.archiveSection.hidden = archiveCount === 0;
+      els.soonSection.hidden = soonCount === 0;
 
-      function loadState() {
-        var fresh = getDefaultState();
-        var raw = readStorage(PROGRESS_KEY);
-        if (!raw) {
-          state = fresh;
+      els.archiveCount.textContent = String(archiveCount);
+      els.soonCount.textContent = String(soonCount);
+    }
+
+    /* --- 7. Live Countdown Ticker --- */
+    function tickCountdowns() {
+      const now = Date.now();
+      const pad = (n) => String(n).padStart(2, "0");
+
+      activeCountdowns.forEach((cd) => {
+        const diff = cd.targetMs - now;
+        if (Number.isNaN(diff) || diff <= 0) {
+          cd.unitsEl.hidden = true;
+          cd.doneEl.hidden = false;
           return;
         }
-        try {
-          var parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== 'object') {
-            state = fresh;
-            return;
-          }
-          if (parsed.activeTab === 'summary' || parsed.activeTab === 'textbook' || parsed.activeTab === 'quiz') {
-            fresh.activeTab = parsed.activeTab;
-          }
-          if (parsed.topics && typeof parsed.topics === 'object') {
-            Object.keys(fresh.topics).forEach(function (tId) {
-              if (parsed.topics[tId] && typeof parsed.topics[tId] === 'object') {
-                if (typeof parsed.topics[tId].open === 'boolean') {
-                  fresh.topics[tId].open = parsed.topics[tId].open;
-                }
-                if (typeof parsed.topics[tId].reviewed === 'boolean') {
-                  fresh.topics[tId].reviewed = parsed.topics[tId].reviewed;
-                }
-              }
-            });
-          }
-          if (parsed.textbook && typeof parsed.textbook === 'object') {
-            TEXTBOOK_RANGES.forEach(function (item) {
-              fresh.textbook[item.id] = Boolean(parsed.textbook[item.id]);
-            });
-          }
-          if (parsed.quiz && typeof parsed.quiz === 'object') {
-            var validCats = ['all', 'connectors', 'devices', 'grammar', 'beinoni'];
-            if (validCats.indexOf(parsed.quiz.category) !== -1) {
-              fresh.quiz.category = parsed.quiz.category;
-            }
-            if (parsed.quiz.answers && typeof parsed.quiz.answers === 'object') {
-              Object.keys(parsed.quiz.answers).forEach(function (qId) {
-                var val = Number(parsed.quiz.answers[qId]);
-                if (!Number.isNaN(val)) {
-                  fresh.quiz.answers[qId] = val;
-                }
-              });
-            }
-          }
-          state = fresh;
-        } catch (err) {
-          state = fresh;
-        }
-      }
 
-      function saveState(customBadgeText) {
-        writeStorage(PROGRESS_KEY, JSON.stringify(state));
-        updateSaveBadge(customBadgeText || null);
-      }
-
-      /* =====================================================================
-         THEME SYNC ("studyhub_theme") & DEVICE LAYOUT SYNC ("studyhub_device")
-         ===================================================================== */
-      function getThemePref() {
-        var v = readStorage(THEME_KEY);
-        if (v === 'dark' || v === 'light') return v;
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          return 'dark';
-        }
-        return 'light';
-      }
-
-      function applyThemePref(mode, persist) {
-        var resolved = mode === 'dark' ? 'dark' : 'light';
-        var isDark = resolved === 'dark';
-        document.documentElement.classList.toggle('dark', isDark);
-        if (document.body) {
-          document.body.classList.toggle('dark', isDark);
-        }
-        var iconEl = document.getElementById('themeIcon');
-        var textEl = document.getElementById('themeText');
-        if (iconEl) iconEl.textContent = isDark ? '☀️' : '🌙';
-        if (textEl) textEl.textContent = isDark ? 'מצב בהיר' : 'מצב כהה';
-
-        if (persist !== false) {
-          writeStorage(THEME_KEY, resolved);
-        }
-      }
-
-      function getDevicePref() {
-        var v = readStorage(DEVICE_KEY);
-        if (v === 'auto' || v === 'pc' || v === 'phone') return v;
-        return 'auto';
-      }
-
-      function applyDevicePref(mode, persist) {
-        var resolved = (mode === 'auto' || mode === 'pc' || mode === 'phone') ? mode : 'auto';
-        var html = document.documentElement;
-        var body = document.body;
-
-        html.classList.remove('force-pc', 'force-phone', 'device-auto');
-        if (body) {
-          body.classList.remove('force-pc', 'force-phone', 'device-auto');
-        }
-
-        if (resolved === 'pc') {
-          html.classList.add('force-pc');
-          if (body) body.classList.add('force-pc');
-        } else if (resolved === 'phone') {
-          html.classList.add('force-phone');
-          if (body) body.classList.add('force-phone');
-        } else {
-          html.classList.add('device-auto');
-          if (body) body.classList.add('device-auto');
-        }
-
-        document.querySelectorAll('.device-btn').forEach(function (btn) {
-          var active = btn.getAttribute('data-device') === resolved;
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-
-        if (persist !== false) {
-          writeStorage(DEVICE_KEY, resolved);
-        }
-      }
-
-      function initThemeAndDeviceControls() {
-        applyThemePref(getThemePref(), true);
-        applyDevicePref(getDevicePref(), true);
-
-        var themeBtn = document.getElementById('themeToggleBtn');
-        if (themeBtn) {
-          themeBtn.addEventListener('click', function () {
-            var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-            applyThemePref(next, true);
-          });
-        }
-
-        document.querySelectorAll('.device-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            applyDevicePref(btn.getAttribute('data-device'), true);
-          });
-        });
-
-        window.addEventListener('storage', function (e) {
-          if (!e) return;
-          if (e.key === THEME_KEY) {
-            applyThemePref(getThemePref(), false);
-          } else if (e.key === DEVICE_KEY) {
-            applyDevicePref(getDevicePref(), false);
-          } else if (e.key === PROGRESS_KEY) {
-            loadState();
-            syncAllUI(false);
-            updateSaveBadge('סונכרן מכרטיסייה אחרת');
-          }
-        });
-      }
-
-      /* =====================================================================
-         LIVE COUNTDOWN TO 14.12.26 AT 10:50
-         ===================================================================== */
-      function initCountdown() {
-        var gridEl = document.getElementById('countdownGrid');
-        var expEl = document.getElementById('countdownExpired');
-        var dEl = document.getElementById('cdDays');
-        var hEl = document.getElementById('cdHours');
-        var mEl = document.getElementById('cdMinutes');
-        var sEl = document.getElementById('cdSeconds');
-
-        function tick() {
-          var diff = EXAM_TARGET_MS - Date.now();
-          if (diff <= 0) {
-            if (gridEl) gridEl.classList.add('hidden');
-            if (expEl) expEl.classList.remove('hidden');
-            return;
-          }
-          if (gridEl) gridEl.classList.remove('hidden');
-          if (expEl) expEl.classList.add('hidden');
-
-          var days = Math.floor(diff / 86400000);
-          var hours = Math.floor((diff / 3600000) % 24);
-          var mins = Math.floor((diff / 60000) % 60);
-          var secs = Math.floor((diff / 1000) % 60);
-
-          if (dEl) dEl.textContent = String(days).padStart(2, '0');
-          if (hEl) hEl.textContent = String(hours).padStart(2, '0');
-          if (mEl) mEl.textContent = String(mins).padStart(2, '0');
-          if (sEl) sEl.textContent = String(secs).padStart(2, '0');
-        }
-
-        tick();
-        setInterval(tick, 1000);
-      }
-
-      /* =====================================================================
-         FIXED BOTTOM TAB PICKER
-         ===================================================================== */
-      function setActiveTab(tabId, shouldPersist, shouldScroll) {
-        var valid = (tabId === 'summary' || tabId === 'textbook' || tabId === 'quiz') ? tabId : 'summary';
-        state.activeTab = valid;
-
-        document.querySelectorAll('.bottom-tab-btn').forEach(function (btn) {
-          var isCurrent = btn.getAttribute('data-tab') === valid;
-          btn.classList.toggle('is-active', isCurrent);
-          btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
-        });
-
-        document.querySelectorAll('.tab-panel').forEach(function (panel) {
-          panel.classList.toggle('hidden', panel.id !== 'tab-' + valid);
-        });
-
-        if (shouldScroll) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-        if (shouldPersist !== false) {
-          saveState('נשמר אוטומטית');
-        }
-      }
-
-      function initBottomTabs() {
-        document.querySelectorAll('.bottom-tab-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            setActiveTab(btn.getAttribute('data-tab'), true, true);
-          });
-        });
-      }
-
-      /* =====================================================================
-         TOPICS ACCORDION & "נלמד" (REVIEWED) TOGGLES
-         ===================================================================== */
-      function applyTopicCardVisuals(card) {
-        var tId = card.getAttribute('data-topic-id');
-        if (!tId || !state.topics[tId]) return;
-        var info = state.topics[tId];
-        var body = card.querySelector('.topic-body');
-        var caret = card.querySelector('.topic-caret');
-        var cb = card.querySelector('.topic-reviewed-cb');
-
-        if (body) body.classList.toggle('hidden', !info.open);
-        if (caret) caret.classList.toggle('is-collapsed', !info.open);
-        if (cb) cb.checked = Boolean(info.reviewed);
-      }
-
-      function initTopics() {
-        document.querySelectorAll('.topic-card').forEach(function (card) {
-          var tId = card.getAttribute('data-topic-id');
-          var head = card.querySelector('[data-accordion-trigger]');
-          var cb = card.querySelector('.topic-reviewed-cb');
-
-          if (head) {
-            head.addEventListener('click', function () {
-              if (!tId || !state.topics[tId]) return;
-              state.topics[tId].open = !state.topics[tId].open;
-              applyTopicCardVisuals(card);
-              saveState('נשמר אוטומטית');
-            });
-          }
-
-          if (cb) {
-            cb.addEventListener('change', function (e) {
-              if (!tId || !state.topics[tId]) return;
-              state.topics[tId].reviewed = Boolean(e.target.checked);
-              saveState('נשמר אוטומטית');
-              updateProgressUI();
-            });
-          }
-        });
-
-        var expandBtn = document.getElementById('expandAllTopicsBtn');
-        var collapseBtn = document.getElementById('collapseAllTopicsBtn');
-
-        if (expandBtn) {
-          expandBtn.addEventListener('click', function () {
-            Object.keys(state.topics).forEach(function (k) {
-              state.topics[k].open = true;
-            });
-            document.querySelectorAll('.topic-card').forEach(applyTopicCardVisuals);
-            saveState('נשמר אוטומטית');
-          });
-        }
-
-        if (collapseBtn) {
-          collapseBtn.addEventListener('click', function () {
-            Object.keys(state.topics).forEach(function (k) {
-              state.topics[k].open = false;
-            });
-            document.querySelectorAll('.topic-card').forEach(applyTopicCardVisuals);
-            saveState('נשמר אוטומטית');
-          });
-        }
-      }
-
-      /* =====================================================================
-         TEXTBOOK CHECKLIST RENDERING
-         ===================================================================== */
-      function renderTextbookChecklist() {
-        var container = document.getElementById('textbookChecklist');
-        if (!container) return;
-        container.innerHTML = '';
-
-        TEXTBOOK_RANGES.forEach(function (item) {
-          var done = Boolean(state.textbook[item.id]);
-          var label = document.createElement('label');
-          label.className = 'tb-item' + (done ? ' is-done' : '');
-
-          var left = document.createElement('div');
-          left.className = 'tb-left';
-
-          var input = document.createElement('input');
-          input.type = 'checkbox';
-          input.checked = done;
-          input.addEventListener('change', function (e) {
-            state.textbook[item.id] = Boolean(e.target.checked);
-            saveState('נשמר אוטומטית');
-            renderTextbookChecklist();
-            updateProgressUI();
-          });
-
-          var textWrap = document.createElement('div');
-          var titleDiv = document.createElement('div');
-          titleDiv.className = 'tb-name' + (done ? ' done-strike' : '');
-          titleDiv.textContent = item.title;
-
-          var pagesDiv = document.createElement('div');
-          pagesDiv.className = 'tb-pages';
-          pagesDiv.textContent = item.pages;
-
-          textWrap.appendChild(titleDiv);
-          textWrap.appendChild(pagesDiv);
-
-          if (item.note) {
-            var noteDiv = document.createElement('div');
-            noteDiv.className = 'tb-note';
-            noteDiv.textContent = item.note;
-            textWrap.appendChild(noteDiv);
-          }
-
-          left.appendChild(input);
-          left.appendChild(textWrap);
-
-          var tag = document.createElement('span');
-          tag.className = 'status-tag';
-          tag.textContent = done ? '✓ הושלם' : 'לתרגול';
-
-          label.appendChild(left);
-          label.appendChild(tag);
-          container.appendChild(label);
-        });
-      }
-
-      /* =====================================================================
-         INTERACTIVE QUIZ RENDERING & FILTERING
-         ===================================================================== */
-      function initQuizFilters() {
-        document.querySelectorAll('.cat-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.quiz.category = btn.getAttribute('data-category') || 'all';
-            saveState('נשמר אוטומטית');
-            syncCategoryButtons();
-            renderQuiz();
-          });
-        });
-      }
-
-      function syncCategoryButtons() {
-        var currentCat = state.quiz.category || 'all';
-        document.querySelectorAll('.cat-btn').forEach(function (btn) {
-          var active = btn.getAttribute('data-category') === currentCat;
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-      }
-
-      function getQuizStats() {
-        var total = QUIZ_BANK.length;
-        var answered = 0;
-        var correct = 0;
-        QUIZ_BANK.forEach(function (q) {
-          var sel = state.quiz.answers[q.id];
-          if (typeof sel === 'number' && !Number.isNaN(sel)) {
-            answered += 1;
-            if (sel === q.ans) correct += 1;
-          }
-        });
-        return { total: total, answered: answered, correct: correct };
-      }
-
-      function renderQuiz() {
-        var listEl = document.getElementById('quizList');
-        var scoreEl = document.getElementById('quizScoreText');
-        if (!listEl) return;
-
-        var stats = getQuizStats();
-        if (scoreEl) {
-          scoreEl.textContent = stats.correct + ' / ' + stats.answered;
-        }
-
-        var cat = state.quiz.category || 'all';
-        var items = cat === 'all'
-          ? QUIZ_BANK
-          : QUIZ_BANK.filter(function (q) { return q.cat === cat; });
-
-        listEl.innerHTML = '';
-
-        items.forEach(function (q, idx) {
-          var chosen = state.quiz.answers[q.id];
-          var isAnswered = typeof chosen === 'number' && !Number.isNaN(chosen);
-          var isRight = isAnswered && chosen === q.ans;
-
-          var card = document.createElement('div');
-          card.className = 'surface-card q-card';
-
-          var meta = document.createElement('div');
-          meta.className = 'q-meta';
-
-          var badge = document.createElement('span');
-          badge.className = 'q-badge';
-          badge.textContent = q.catLabel;
-
-          var indexSpan = document.createElement('span');
-          indexSpan.className = 'q-index';
-          indexSpan.textContent = 'שאלה ' + (idx + 1) + ' מתוך ' + items.length;
-
-          meta.appendChild(badge);
-          meta.appendChild(indexSpan);
-
-          var qTitle = document.createElement('h3');
-          qTitle.className = 'q-text';
-          qTitle.textContent = q.q;
-
-          var optsWrap = document.createElement('div');
-          optsWrap.className = 'q-options';
-
-          q.opts.forEach(function (optText, optIdx) {
-            var optBtn = document.createElement('button');
-            optBtn.type = 'button';
-            optBtn.className = 'q-opt';
-            optBtn.disabled = isAnswered;
-
-            if (isAnswered) {
-              if (optIdx === q.ans) {
-                optBtn.classList.add('correct');
-              } else if (optIdx === chosen) {
-                optBtn.classList.add('wrong');
-              } else {
-                optBtn.classList.add('dimmed');
-              }
-            }
-
-            var txtSpan = document.createElement('span');
-            txtSpan.textContent = optText;
-
-            var markSpan = document.createElement('span');
-            if (isAnswered) {
-              if (optIdx === q.ans) markSpan.textContent = '✓';
-              else if (optIdx === chosen) markSpan.textContent = '✕';
-            }
-
-            optBtn.appendChild(txtSpan);
-            optBtn.appendChild(markSpan);
-
-            optBtn.addEventListener('click', function () {
-              if (typeof state.quiz.answers[q.id] === 'number') return;
-              state.quiz.answers[q.id] = optIdx;
-              saveState('נשמר אוטומטית');
-              renderQuiz();
-              updateProgressUI();
-            });
-
-            optsWrap.appendChild(optBtn);
-          });
-
-          card.appendChild(meta);
-          card.appendChild(qTitle);
-          card.appendChild(optsWrap);
-
-          if (isAnswered) {
-            var fb = document.createElement('div');
-            fb.className = 'q-feedback ' + (isRight ? 'ok' : 'bad');
-
-            var fbHead = document.createElement('div');
-            fbHead.style.fontWeight = '800';
-            fbHead.style.marginBottom = '3px';
-            fbHead.textContent = isRight ? '✓ תשובה נכונה!' : '✕ לא בדיוק – הנה ההסבר:';
-
-            var fbBody = document.createElement('div');
-            fbBody.textContent = q.exp;
-
-            fb.appendChild(fbHead);
-            fb.appendChild(fbBody);
-            card.appendChild(fb);
-          }
-
-          listEl.appendChild(card);
-        });
-      }
-
-      /* =====================================================================
-         PROGRESS BAR & TWO-STEP CLEAR PROGRESS CONFIRMATION
-         ===================================================================== */
-      function updateProgressUI() {
-        var topicKeys = Object.keys(state.topics);
-        var totalTopics = topicKeys.length;
-        var reviewedTopics = 0;
-        topicKeys.forEach(function (k) {
-          if (state.topics[k] && state.topics[k].reviewed) reviewedTopics += 1;
-        });
-
-        var totalTb = TEXTBOOK_RANGES.length;
-        var doneTb = 0;
-        TEXTBOOK_RANGES.forEach(function (item) {
-          if (state.textbook[item.id]) doneTb += 1;
-        });
-
-        var qStats = getQuizStats();
-
-        var totalSteps = totalTopics + totalTb + qStats.total;
-        var completedSteps = reviewedTopics + doneTb + qStats.answered;
-        var pct = totalSteps > 0 ? Math.round((completedSteps / totalSteps) * 100) : 0;
-
-        var sumEl = document.getElementById('overallProgressSummary');
-        var pctEl = document.getElementById('overallProgressPct');
-        var fillEl = document.getElementById('overallProgressFill');
-
-        if (sumEl) sumEl.textContent = completedSteps + ' / ' + totalSteps + ' הושלמו';
-        if (pctEl) pctEl.textContent = pct + '%';
-        if (fillEl) fillEl.style.width = pct + '%';
-
-        var tbTextEl = document.getElementById('textbookProgressText');
-        var tbFillEl = document.getElementById('textbookProgressFill');
-        var tbPct = totalTb > 0 ? Math.round((doneTb / totalTb) * 100) : 0;
-
-        if (tbTextEl) tbTextEl.textContent = doneTb + ' / ' + totalTb;
-        if (tbFillEl) tbFillEl.style.width = tbPct + '%';
-      }
-
-      function initClearProgress() {
-        var openBtn = document.getElementById('clearProgressBtn');
-        var confirmBox = document.getElementById('clearConfirmBox');
-        var yesBtn = document.getElementById('confirmClearBtn');
-        var noBtn = document.getElementById('cancelClearBtn');
-
-        if (openBtn && confirmBox) {
-          openBtn.addEventListener('click', function () {
-            confirmBox.classList.remove('hidden');
-          });
-        }
-
-        if (noBtn && confirmBox) {
-          noBtn.addEventListener('click', function () {
-            confirmBox.classList.add('hidden');
-          });
-        }
-
-        if (yesBtn) {
-          yesBtn.addEventListener('click', function () {
-            var currentTab = state.activeTab;
-            state = getDefaultState();
-            state.activeTab = currentTab;
-            removeStorage(PROGRESS_KEY);
-            saveState('ההתקדמות אופסה');
-            syncAllUI(false);
-            if (confirmBox) confirmBox.classList.add('hidden');
-          });
-        }
-      }
-
-      function syncAllUI(shouldScroll) {
-        setActiveTab(state.activeTab, false, Boolean(shouldScroll));
-        document.querySelectorAll('.topic-card').forEach(applyTopicCardVisuals);
-        renderTextbookChecklist();
-        syncCategoryButtons();
-        renderQuiz();
-        updateProgressUI();
-      }
-
-      /* =====================================================================
-         BOOTSTRAP
-         ===================================================================== */
-      document.addEventListener('DOMContentLoaded', function () {
-        var hubLink = document.getElementById('backToHubLink');
-        if (hubLink) {
-          hubLink.setAttribute('href', getHubBackUrl());
-        }
-
-        loadState();
-        initThemeAndDeviceControls();
-        initCountdown();
-        initTopics();
-        initBottomTabs();
-        initQuizFilters();
-        initClearProgress();
-        syncAllUI(false);
-        saveState('נשמר אוטומטית');
-
-        window.addEventListener('pagehide', function () {
-          saveState('נשמר אוטומטית');
-        });
-        window.addEventListener('beforeunload', function () {
-          saveState('נשמר אוטומטית');
-        });
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        cd.daysEl.textContent = String(days);
+        cd.hoursEl.textContent = pad(hours);
+        cd.minutesEl.textContent = pad(minutes);
+        cd.secondsEl.textContent = pad(seconds);
       });
-    })();
+    }
+
+    /* --- Boot --- */
+    document.title = `${SITE_CONFIG.brandTitle} | Study Hub`;
+    els.siteTitle.textContent = SITE_CONFIG.brandTitle;
+    els.siteSubtitle.textContent = SITE_CONFIG.brandSubtitle;
+
+    applyDeviceMode(state.deviceMode);
+    mountProjects();
+    hydrateAllVersions();
+
+    if (activeCountdowns.length > 0) {
+      tickCountdowns();
+      window.setInterval(tickCountdowns, 1000);
+    }
   </script>
 </body>
 </html>
