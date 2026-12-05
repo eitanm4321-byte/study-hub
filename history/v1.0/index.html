@@ -2928,13 +2928,21 @@
        ========================================================================= */
     applyThemeAttr();
     applyDeviceMode();
-    // Auto-resolve Study Hub back-link whether hosted at /history/v1.0/ or /history/
+    // Auto-resolve Study Hub back-link from any folder depth or trailing slash
     (function resolveHubBackLinks() {
-      const segs = window.location.pathname.split("/").filter(Boolean);
-      const lastDir = (segs[segs.length - 1] || "").includes(".") ? segs[segs.length - 2] : segs[segs.length - 1];
-      const inVersionSubfolder = /^(v?\d+(\.\d+)*([._-].*)?|alpha|beta|rc|draft|skeleton)/i.test(lastDir || "");
-      const up = inVersionSubfolder ? "../../" : "../";
-      const target = window.location.protocol === "file:" ? `${up}index.html` : up;
+      const path = window.location.pathname;
+      const m = path.match(/^(.*?)\/(?:history|science|arabic|hebrew)(?:\/.*)?$/i);
+      let target = "../../";
+      if (m) {
+        const root = m[1] || "";
+        target = window.location.protocol === "file:" ? `${root}/index.html` : `${root}/`;
+      } else {
+        const segs = path.split("/").filter(Boolean);
+        const lastDir = (segs[segs.length - 1] || "").includes(".") ? segs[segs.length - 2] : segs[segs.length - 1];
+        const inVersionSubfolder = /^(v?\d+(\.\d+)*([._-].*)?|alpha|beta|rc|draft|skeleton)/i.test(lastDir || "");
+        const up = inVersionSubfolder ? "../../" : "../";
+        target = window.location.protocol === "file:" ? `${up}index.html` : up;
+      }
       document.querySelectorAll("[data-hub-back]").forEach(a => a.setAttribute("href", target));
     })();
     renderNavs();
