@@ -1443,30 +1443,215 @@
       color: var(--text-primary);
     }
 
-    .bug-select,
+    /* Upgraded Custom Location Picker inside Bug Modal */
+    .bug-picker {
+      position: relative;
+      width: 100%;
+    }
+
+    .bug-picker-trigger {
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: right;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .bug-picker-trigger:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bug-picker-trigger:active {
+      transform: scale(0.99);
+    }
+
+    .bug-picker.open .bug-picker-trigger {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .bug-picker-selected {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .bug-picker-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 0.98rem;
+      flex-shrink: 0;
+      background: color-mix(in srgb, var(--opt-accent, var(--accent)) 16%, var(--bg-surface));
+      border: 1px solid color-mix(in srgb, var(--opt-accent, var(--accent)) 28%, transparent);
+    }
+
+    .bug-picker-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .bug-picker-val {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bug-picker-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .bug-picker-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease-out), color 0.2s ease;
+    }
+
+    .bug-picker.open .bug-picker-chevron {
+      transform: rotate(180deg);
+      color: var(--accent-text);
+    }
+
+    .bug-picker-menu {
+      position: absolute;
+      top: calc(100% + 7px);
+      inset-inline: 0;
+      padding: 6px;
+      border-radius: 15px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg), var(--inner-highlight);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px) scale(0.98);
+      transform-origin: top center;
+      transition: opacity 0.18s ease, transform 0.2s var(--ease-out), visibility 0.18s;
+    }
+
+    .bug-picker.open .bug-picker-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .bug-picker-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--text-primary);
+      text-align: right;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bug-picker-option:hover {
+      background: var(--bg-surface-2);
+    }
+
+    .bug-picker-option[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .bug-opt-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .bug-opt-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .bug-opt-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .bug-opt-desc {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .bug-picker-option[aria-selected="true"] .bug-opt-desc {
+      color: var(--accent-text);
+      opacity: 0.85;
+    }
+
+    .bug-opt-check {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-text);
+      opacity: 0;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .bug-picker-option[aria-selected="true"] .bug-opt-check {
+      opacity: 1;
+    }
+
     .bug-textarea {
       width: 100%;
-      border-radius: var(--radius-sm);
+      border-radius: 13px;
       border: 1px solid var(--border-strong);
       background: var(--bg-surface-2);
       color: var(--text-primary);
       font-size: 0.88rem;
       padding: 10px 12px;
       outline: none;
+      min-height: 105px;
+      resize: vertical;
+      line-height: 1.5;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .bug-select:focus,
     .bug-textarea:focus {
       border-color: var(--accent);
       background: var(--bg-surface);
       box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .bug-textarea {
-      min-height: 105px;
-      resize: vertical;
-      line-height: 1.5;
     }
 
     .bug-status {
@@ -1688,14 +1873,95 @@
 
       <form id="bugReportForm" class="bug-field" style="gap: 12px;">
         <div class="bug-field">
-          <label class="bug-label" for="bugLocation">איפה הבעיה או ההצעה?</label>
-          <select class="bug-select" id="bugLocation" name="location" required>
-            <option value="Study Hub (העמוד הראשי)">Study Hub (העמוד הראשי)</option>
-            <option value="היסטוריה">היסטוריה</option>
-            <option value="עברית">עברית</option>
-            <option value="מדעים">מדעים</option>
-            <option value="ערבית">ערבית</option>
-          </select>
+          <label class="bug-label" id="bugLocationLabel">איפה הבעיה או ההצעה?</label>
+          <input type="hidden" id="bugLocation" name="location" value="Study Hub (העמוד הראשי)" />
+
+          <div class="bug-picker" id="bugLocationPicker">
+            <button type="button" class="bug-picker-trigger" id="bugPickerTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="bugLocationLabel bugPickerCurrentTitle">
+              <span class="bug-picker-selected">
+                <span class="bug-picker-badge" id="bugPickerCurrentBadge" style="--opt-accent: #4f46e5;" aria-hidden="true">⚡</span>
+                <span class="bug-picker-text">
+                  <span class="bug-picker-val" id="bugPickerCurrentTitle">Study Hub (העמוד הראשי)</span>
+                  <span class="bug-picker-sub" id="bugPickerCurrentSub">פורטל הלימודים הראשי</span>
+                </span>
+              </span>
+              <svg class="bug-picker-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+
+            <div class="bug-picker-menu" id="bugPickerMenu" role="listbox" aria-labelledby="bugLocationLabel">
+              <button type="button" class="bug-picker-option" role="option" aria-selected="true"
+                      data-value="Study Hub (העמוד הראשי)" data-icon="⚡" data-sub="פורטל הלימודים הראשי" data-accent="#4f46e5">
+                <span class="bug-opt-left">
+                  <span class="bug-picker-badge" style="--opt-accent: #4f46e5;" aria-hidden="true">⚡</span>
+                  <span class="bug-opt-info">
+                    <span class="bug-opt-title">Study Hub (העמוד הראשי)</span>
+                    <span class="bug-opt-desc">פורטל הלימודים הראשי</span>
+                  </span>
+                </span>
+                <svg class="bug-opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </button>
+
+              <button type="button" class="bug-picker-option" role="option" aria-selected="false"
+                      data-value="היסטוריה" data-icon="🏛️" data-sub="המהפכה האמריקאית" data-accent="#d97706">
+                <span class="bug-opt-left">
+                  <span class="bug-picker-badge" style="--opt-accent: #d97706;" aria-hidden="true">🏛️</span>
+                  <span class="bug-opt-info">
+                    <span class="bug-opt-title">היסטוריה</span>
+                    <span class="bug-opt-desc">המהפכה האמריקאית</span>
+                  </span>
+                </span>
+                <svg class="bug-opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </button>
+
+              <button type="button" class="bug-picker-option" role="option" aria-selected="false"
+                      data-value="עברית" data-icon="✍️" data-sub="לשון, הבנת הנקרא ותחביר" data-accent="#7c3aed">
+                <span class="bug-opt-left">
+                  <span class="bug-picker-badge" style="--opt-accent: #7c3aed;" aria-hidden="true">✍️</span>
+                  <span class="bug-opt-info">
+                    <span class="bug-opt-title">עברית</span>
+                    <span class="bug-opt-desc">לשון, הבנת הנקרא ותחביר</span>
+                  </span>
+                </span>
+                <svg class="bug-opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </button>
+
+              <button type="button" class="bug-picker-option" role="option" aria-selected="false"
+                      data-value="מדעים" data-icon="⚛️" data-sub="אטומים ויונים" data-accent="#0284c7">
+                <span class="bug-opt-left">
+                  <span class="bug-picker-badge" style="--opt-accent: #0284c7;" aria-hidden="true">⚛️</span>
+                  <span class="bug-opt-info">
+                    <span class="bug-opt-title">מדעים</span>
+                    <span class="bug-opt-desc">אטומים ויונים</span>
+                  </span>
+                </span>
+                <svg class="bug-opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </button>
+
+              <button type="button" class="bug-picker-option" role="option" aria-selected="false"
+                      data-value="ערבית" data-icon="🌙" data-sub="אוצר מילים ודקדוק" data-accent="#059669">
+                <span class="bug-opt-left">
+                  <span class="bug-picker-badge" style="--opt-accent: #059669;" aria-hidden="true">🌙</span>
+                  <span class="bug-opt-info">
+                    <span class="bug-opt-title">ערבית</span>
+                    <span class="bug-opt-desc">אוצר מילים ודקדוק</span>
+                  </span>
+                </span>
+                <svg class="bug-opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="bug-field">
@@ -2424,19 +2690,64 @@
     const bugCloseBtn = document.getElementById("bugModalClose");
     const bugForm = document.getElementById("bugReportForm");
     const bugLocationEl = document.getElementById("bugLocation");
+    const bugPickerEl = document.getElementById("bugLocationPicker");
+    const bugPickerTrigger = document.getElementById("bugPickerTrigger");
+    const bugPickerBadge = document.getElementById("bugPickerCurrentBadge");
+    const bugPickerTitle = document.getElementById("bugPickerCurrentTitle");
+    const bugPickerSub = document.getElementById("bugPickerCurrentSub");
+    const bugPickerOptions = document.querySelectorAll(".bug-picker-option");
     const bugDescEl = document.getElementById("bugDescription");
     const bugStatusEl = document.getElementById("bugStatusMsg");
     const bugSubmitBtn = document.getElementById("bugSubmitBtn");
     const bugCopyBtn = document.getElementById("bugCopyBtn");
 
+    function setBugPickerOpen(isOpen) {
+      bugPickerEl.classList.toggle("open", isOpen);
+      bugPickerTrigger.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function selectBugOption(optionBtn) {
+      if (!optionBtn) return;
+      const val = optionBtn.dataset.value || "";
+      const icon = optionBtn.dataset.icon || "⚡";
+      const sub = optionBtn.dataset.sub || "";
+      const accent = optionBtn.dataset.accent || "#4f46e5";
+
+      bugLocationEl.value = val;
+      bugPickerTitle.textContent = val;
+      bugPickerSub.textContent = sub;
+      bugPickerBadge.textContent = icon;
+      bugPickerBadge.style.setProperty("--opt-accent", accent);
+
+      bugPickerOptions.forEach((opt) => {
+        opt.setAttribute("aria-selected", String(opt === optionBtn));
+      });
+    }
+
+    bugPickerTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setBugPickerOpen(!bugPickerEl.classList.contains("open"));
+    });
+
+    bugPickerOptions.forEach((opt) => {
+      opt.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectBugOption(opt);
+        setBugPickerOpen(false);
+        bugPickerTrigger.focus();
+      });
+    });
+
     function openBugModal() {
       bugStatusEl.hidden = true;
       bugStatusEl.classList.remove("is-error");
+      setBugPickerOpen(false);
       bugBackdrop.hidden = false;
       window.setTimeout(() => bugDescEl.focus(), 40);
     }
 
     function closeBugModal() {
+      setBugPickerOpen(false);
       bugBackdrop.hidden = true;
     }
 
@@ -2447,11 +2758,21 @@
     bugCloseBtn.addEventListener("click", closeBugModal);
 
     bugBackdrop.addEventListener("click", (e) => {
+      if (!e.target.closest("#bugLocationPicker")) {
+        setBugPickerOpen(false);
+      }
       if (e.target === bugBackdrop) closeBugModal();
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !bugBackdrop.hidden) closeBugModal();
+      if (e.key === "Escape" && !bugBackdrop.hidden) {
+        if (bugPickerEl.classList.contains("open")) {
+          setBugPickerOpen(false);
+          bugPickerTrigger.focus();
+        } else {
+          closeBugModal();
+        }
+      }
     });
 
     bugCopyBtn.addEventListener("click", async () => {
