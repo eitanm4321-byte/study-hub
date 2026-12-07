@@ -304,6 +304,10 @@
     html[data-layout="phone"] .topbar-controls {
       width: 100%;
       justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      min-width: 0;
       padding-top: 7px;
       border-top: 1px solid var(--border-subtle);
     }
@@ -316,6 +320,12 @@
       border-radius: var(--radius-full);
       padding: 3px;
       gap: 2px;
+      min-width: 0;
+    }
+
+    html[data-layout="phone"] .device-switcher {
+      padding: 2px;
+      gap: 1px;
     }
 
     .device-btn {
@@ -330,6 +340,7 @@
       font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -348,8 +359,25 @@
     }
 
     html[data-layout="phone"] .device-btn {
-      padding: 6px 9px;
-      font-size: 0.76rem;
+      padding: 5px 7px;
+      gap: 3px;
+      font-size: 0.72rem;
+    }
+
+    html[data-layout="phone"] .device-btn svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Hide tiny icons inside device switcher on narrow mobile screens so all controls stay on one crisp row */
+    @media (max-width: 415px) {
+      html[data-layout="phone"] .device-btn svg {
+        display: none;
+      }
+
+      html[data-layout="phone"] .device-btn {
+        padding: 5px 8px;
+      }
     }
 
     .theme-btn {
@@ -361,8 +389,14 @@
       color: var(--text-primary);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
       cursor: pointer;
       transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
+    }
+
+    html[data-layout="phone"] .theme-btn {
+      width: 32px;
+      height: 32px;
     }
 
     .theme-btn:hover {
@@ -372,6 +406,11 @@
 
     .theme-btn:active { transform: scale(0.94); }
     .theme-btn svg { width: 19px; height: 19px; }
+
+    html[data-layout="phone"] .theme-btn svg {
+      width: 16px;
+      height: 16px;
+    }
 
     .theme-btn .icon-sun { display: none; }
     .theme-btn .icon-moon { display: block; }
@@ -1306,7 +1345,7 @@
     }
 
     /* =========================================================================
-       11. Bug Report Buttons & In-Page Modal
+       11. Bug Report Buttons, Custom Location Picker & In-Page Modal
        ========================================================================= */
     .bug-trigger-btn {
       display: inline-flex;
@@ -1322,6 +1361,7 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
@@ -1336,8 +1376,10 @@
     }
 
     html[data-layout="phone"] .bug-trigger-btn {
-      padding: 0 9px;
-      font-size: 0.74rem;
+      height: 32px;
+      padding: 0 8px;
+      gap: 4px;
+      font-size: 0.72rem;
     }
 
     .footer-bug-btn {
@@ -1443,7 +1485,7 @@
       color: var(--text-primary);
     }
 
-    /* Upgraded Custom Location Picker inside Bug Modal */
+    /* Custom Bug Location Picker */
     .bug-picker {
       position: relative;
       width: 100%;
@@ -1451,33 +1493,28 @@
 
     .bug-picker-trigger {
       width: 100%;
-      min-height: 46px;
-      padding: 8px 12px;
-      border-radius: 13px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface-2);
-      color: var(--text-primary);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      cursor: pointer;
+      padding: 9px 11px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
       text-align: right;
-      box-shadow: var(--shadow-xs);
-      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .bug-picker-trigger:hover {
       border-color: var(--accent);
       background: var(--bg-surface);
-      box-shadow: var(--shadow-sm);
     }
 
-    .bug-picker-trigger:active {
-      transform: scale(0.99);
-    }
-
-    .bug-picker.open .bug-picker-trigger {
+    .bug-picker.open .bug-picker-trigger,
+    .bug-picker-trigger:focus-visible {
+      outline: none;
       border-color: var(--accent);
       background: var(--bg-surface);
       box-shadow: 0 0 0 3px var(--accent-soft);
@@ -1491,15 +1528,15 @@
     }
 
     .bug-picker-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       display: grid;
       place-items: center;
-      font-size: 0.98rem;
+      font-size: 1.05rem;
       flex-shrink: 0;
-      background: color-mix(in srgb, var(--opt-accent, var(--accent)) 16%, var(--bg-surface));
-      border: 1px solid color-mix(in srgb, var(--opt-accent, var(--accent)) 28%, transparent);
+      background: color-mix(in srgb, var(--opt-accent, #4f46e5) 16%, var(--bg-surface));
+      border: 1px solid color-mix(in srgb, var(--opt-accent, #4f46e5) 30%, transparent);
     }
 
     .bug-picker-text {
@@ -1520,9 +1557,12 @@
 
     .bug-picker-sub {
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--text-muted);
-      line-height: 1.2;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .bug-picker-chevron {
@@ -1546,11 +1586,13 @@
       border-radius: 15px;
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-lg), var(--inner-highlight);
+      box-shadow: var(--shadow-lg);
       z-index: 30;
       display: flex;
       flex-direction: column;
       gap: 3px;
+      max-height: 270px;
+      overflow-y: auto;
       opacity: 0;
       visibility: hidden;
       transform: translateY(-6px) scale(0.98);
@@ -1570,7 +1612,7 @@
       justify-content: space-between;
       gap: 10px;
       width: 100%;
-      padding: 8px 10px;
+      padding: 8px 9px;
       border: none;
       border-radius: 11px;
       background: transparent;
@@ -1609,10 +1651,9 @@
     }
 
     .bug-opt-desc {
-      font-size: 0.71rem;
-      font-weight: 600;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      line-height: 1.2;
+      font-weight: 500;
     }
 
     .bug-picker-option[aria-selected="true"] .bug-opt-desc {
@@ -1624,8 +1665,8 @@
       width: 16px;
       height: 16px;
       color: var(--accent-text);
-      opacity: 0;
       flex-shrink: 0;
+      opacity: 0;
       transition: opacity 0.15s ease;
     }
 
@@ -1635,16 +1676,16 @@
 
     .bug-textarea {
       width: 100%;
-      border-radius: 13px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--bg-surface-2);
       color: var(--text-primary);
       font-size: 0.88rem;
       padding: 10px 12px;
-      outline: none;
       min-height: 105px;
       resize: vertical;
       line-height: 1.5;
+      outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
@@ -1786,7 +1827,8 @@
 
         <!-- Bug Report Button -->
         <button type="button" class="bug-trigger-btn" data-open-bug-modal aria-label="דווח על באג" title="דווח על באג">
-          <span>🐞 דווח על באג</span>
+          <span aria-hidden="true">🐞</span>
+          <span class="bug-trigger-label">דווח על באג</span>
         </button>
 
         <!-- Light / Dark Theme Toggle -->
@@ -2775,12 +2817,33 @@
       }
     });
 
+    function copyTextFallback(text) {
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      tempArea.setAttribute("readonly", "");
+      tempArea.style.position = "fixed";
+      tempArea.style.opacity = "0";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      const copied = document.execCommand("copy");
+      document.body.removeChild(tempArea);
+      if (!copied) throw new Error("Copy failed");
+    }
+
     bugCopyBtn.addEventListener("click", async () => {
       const locationVal = bugLocationEl.value;
       const descVal = bugDescEl.value.trim() || "(ללא תיאור)";
       const formattedText = `🐞 דיווח על באג / הצעה — Study Hub\nמקום: ${locationVal}\nתיאור: ${descVal}`;
       try {
-        await navigator.clipboard.writeText(formattedText);
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(formattedText);
+          } catch (clipErr) {
+            copyTextFallback(formattedText);
+          }
+        } else {
+          copyTextFallback(formattedText);
+        }
         const origLabel = bugCopyBtn.textContent;
         bugCopyBtn.textContent = "✅ הועתק!";
         window.setTimeout(() => {
