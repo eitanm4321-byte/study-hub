@@ -445,6 +445,10 @@
       margin-bottom: 22px;
     }
 
+    .spotlight-section.is-single {
+      grid-template-columns: 1fr;
+    }
+
     @media (max-width: 860px) {
       .spotlight-section {
         grid-template-columns: 1fr;
@@ -483,15 +487,14 @@
       padding: 18px 16px;
     }
 
+    /* Clip the 4px top accent gradient cleanly inside the rounded card corners */
     .spotlight-card::before {
       content: "";
       position: absolute;
-      inset-block-start: 0;
-      inset-inline: 0;
-      height: 4px;
-      border-top-left-radius: var(--radius-lg);
-      border-top-right-radius: var(--radius-lg);
-      background: linear-gradient(90deg, var(--spot-from), var(--spot-to));
+      inset: 0;
+      border-radius: calc(var(--radius-lg) - 1px);
+      pointer-events: none;
+      background: linear-gradient(90deg, var(--spot-from), var(--spot-to)) top / 100% 4px no-repeat;
     }
 
     .spotlight-grid {
@@ -502,6 +505,25 @@
       justify-content: space-between;
       gap: 14px;
       flex: 1;
+    }
+
+    .spotlight-main {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    @media (min-width: 780px) {
+      html[data-layout="pc"] .spotlight-section.is-single .spotlight-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.9fr);
+        align-items: center;
+        gap: 24px;
+      }
+
+      html[data-layout="pc"] .spotlight-section.is-single .spotlight-cta-row {
+        margin-top: 4px;
+      }
     }
 
     .spotlight-badges {
@@ -526,7 +548,7 @@
     }
 
     html[data-theme="dark"] .live-pill {
-      color: #fbbf24;
+      color: color-mix(in srgb, var(--spot-from) 68%, #ffffff);
     }
 
     .live-dot {
@@ -592,7 +614,7 @@
     }
 
     html[data-theme="dark"] .spotlight-subject {
-      color: #fbbf24;
+      color: color-mix(in srgb, var(--spot-from) 68%, #ffffff);
     }
 
     .spotlight-title {
@@ -635,6 +657,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      margin-top: auto;
     }
 
     .btn-spotlight {
@@ -882,9 +905,10 @@
 
     .version-picker-sm .version-trigger {
       height: 36px;
-      padding: 0 10px;
+      padding: 0 9px;
+      gap: 5px;
       border-radius: var(--radius-sm);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
     .version-picker-sm .version-menu {
@@ -985,12 +1009,22 @@
       color: var(--spot-from);
     }
 
+    html[data-theme="dark"] .countdown-done {
+      color: color-mix(in srgb, var(--spot-from) 68%, #ffffff);
+    }
+
     /* Quick Portal Summary Strip */
     .hub-overview-bar {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 22px;
+    }
+
+    @media (max-width: 780px) {
+      .hub-overview-bar {
+        grid-template-columns: 1fr;
+      }
     }
 
     html[data-layout="phone"] .hub-overview-bar {
@@ -1123,8 +1157,8 @@
     .card-banner {
       position: relative;
       padding: 18px 18px 15px;
-      border-top-left-radius: var(--radius-lg);
-      border-top-right-radius: var(--radius-lg);
+      border-top-left-radius: calc(var(--radius-lg) - 1px);
+      border-top-right-radius: calc(var(--radius-lg) - 1px);
       background: linear-gradient(
         135deg,
         color-mix(in srgb, var(--card-from) 19%, var(--bg-surface)),
@@ -1217,7 +1251,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
@@ -1226,29 +1260,31 @@
     .card-footer-actions {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .card-date {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .btn-launch {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      height: 38px;
-      padding-inline: 16px;
+      gap: 6px;
+      height: 36px;
+      padding-inline: 12px;
       border-radius: var(--radius-sm);
       background: color-mix(in srgb, var(--card-from) 13%, var(--bg-surface-2));
       border: 1px solid color-mix(in srgb, var(--card-from) 28%, transparent);
       color: var(--card-from);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
+      white-space: nowrap;
       transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
@@ -1852,8 +1888,8 @@
       <div class="overview-pill-card">
         <div class="overview-ico" aria-hidden="true">🎯</div>
         <div>
-          <div class="overview-val" id="statActiveExams">2 מבחנים פעילים</div>
-          <div class="overview-lbl">עברית (14.12) והיסטוריה (17.12)</div>
+          <div class="overview-val" id="statActiveExams">טוען מבחנים...</div>
+          <div class="overview-lbl" id="statActiveExamsSub">בודק תאריכי מבחנים</div>
         </div>
       </div>
       <div class="overview-pill-card">
@@ -2237,13 +2273,18 @@
       soonSection: document.getElementById("soonSection"),
       soonGrid: document.getElementById("soonGrid"),
       soonCount: document.getElementById("soonCount"),
+      statActiveExams: document.getElementById("statActiveExams"),
+      statActiveExamsSub: document.getElementById("statActiveExamsSub"),
+      statTotalSubjects: document.getElementById("statTotalSubjects"),
       layoutIndicator: document.getElementById("layoutIndicator"),
       themeToggle: document.getElementById("themeToggle"),
       deviceButtons: document.querySelectorAll(".device-btn")
     };
 
+    const DEFAULT_EXAM_DURATION_MINUTES = 90;
     const projectCards = [];
     const activeCountdowns = [];
+    let countdownTimerId = null;
 
     function escapeHTML(str = "") {
       return String(str)
@@ -2511,6 +2552,78 @@
       }
     }
 
+    /* --- Exam Lifecycle Helpers (Auto-Archive Finished Exams) --- */
+    function getExamEndMs(project) {
+      if (project.examEndDate) {
+        const endMs = new Date(project.examEndDate).getTime();
+        if (!Number.isNaN(endMs)) return endMs;
+      }
+      if (project.examDate) {
+        const startMs = new Date(project.examDate).getTime();
+        if (!Number.isNaN(startMs)) {
+          const durationMin = Number.isFinite(project.examDurationMinutes)
+            ? project.examDurationMinutes
+            : DEFAULT_EXAM_DURATION_MINUTES;
+          return startMs + durationMin * 60 * 1000;
+        }
+      }
+      return null;
+    }
+
+    function isExamEnded(project, nowMs = Date.now()) {
+      if (project.status !== "active" || !project.examDate) return false;
+      const endMs = getExamEndMs(project);
+      return endMs !== null && nowMs >= endMs;
+    }
+
+    function formatShortExamDate(project) {
+      if (project.examDate) {
+        const d = new Date(project.examDate);
+        if (!Number.isNaN(d.getTime())) {
+          return `${d.getDate()}.${d.getMonth() + 1}`;
+        }
+      }
+      return "";
+    }
+
+    function updatePortalLayoutAndStats() {
+      const activeEntries = projectCards.filter((e) => e.group === "active");
+      const archiveEntries = projectCards.filter((e) => e.group === "archive");
+      const soonEntries = projectCards.filter((e) => e.group === "soon");
+
+      els.spotlightSection.hidden = activeEntries.length === 0;
+      els.spotlightSection.classList.toggle("is-single", activeEntries.length === 1);
+      els.archiveSection.hidden = archiveEntries.length === 0;
+      els.soonSection.hidden = soonEntries.length === 0;
+
+      els.archiveCount.textContent = String(archiveEntries.length);
+      els.soonCount.textContent = String(soonEntries.length);
+
+      if (els.statTotalSubjects) {
+        els.statTotalSubjects.textContent = `${PROJECTS.length} מקצועות בפורטל`;
+      }
+
+      if (els.statActiveExams && els.statActiveExamsSub) {
+        if (activeEntries.length === 0) {
+          els.statActiveExams.textContent = "אין מבחנים קרובים כרגע";
+          els.statActiveExamsSub.textContent = "כל המבחנים זמינים בארכיון לחזרה";
+        } else if (activeEntries.length === 1) {
+          const p = activeEntries[0].project;
+          const shortDate = formatShortExamDate(p);
+          els.statActiveExams.textContent = "מבחן פעיל אחד";
+          els.statActiveExamsSub.textContent = shortDate ? `${p.subject} (${shortDate})` : p.subject;
+        } else {
+          const parts = activeEntries.map(({ project: p }) => {
+            const shortDate = formatShortExamDate(p);
+            return shortDate ? `${p.subject} (${shortDate})` : p.subject;
+          });
+          const last = parts.pop();
+          els.statActiveExams.textContent = `${activeEntries.length} מבחנים פעילים`;
+          els.statActiveExamsSub.textContent = `${parts.join(", ")} ו${last}`;
+        }
+      }
+    }
+
     /* --- 4. Build Spotlight Card (Mounted Once) --- */
     function createSpotlightElement(project) {
       const article = document.createElement("article");
@@ -2598,7 +2711,9 @@
 
       if (project.examDate) {
         activeCountdowns.push({
+          project,
           targetMs: new Date(project.examDate).getTime(),
+          endMs: getExamEndMs(project),
           unitsEl: article.querySelector("[data-countdown-units]"),
           doneEl: article.querySelector("[data-countdown-done]"),
           daysEl: article.querySelector('[data-unit="days"]'),
@@ -2612,7 +2727,7 @@
     }
 
     /* --- 5. Build Compact Archive / Upcoming Card (Mounted Once) --- */
-    function createSubjectCard(project) {
+    function createSubjectCard(project, options = {}) {
       const isSoon = project.status === "soon" || (!project.url && !project.folder);
       const article = document.createElement("article");
       article.className = `subject-card${isSoon ? " is-soon" : ""}`;
@@ -2625,6 +2740,7 @@
         : project.url;
 
       const statusText = isSoon ? "בקרוב" : initialParsed ? initialParsed.label : "ארכיון";
+      const footerDateText = options.completed ? "המבחן הושלם" : (project.updatedAt || "");
 
       const footerActionHTML = isSoon
         ? `<span class="soon-status-note"><span>⏳</span><span>יעלה לקראת המבחן</span></span>`
@@ -2651,7 +2767,7 @@
         <div class="card-body">
           <p class="card-desc">${escapeHTML(project.description)}</p>
           <div class="card-footer">
-            <span class="card-date">${escapeHTML(project.updatedAt || "")}</span>
+            <span class="card-date">${escapeHTML(footerDateText)}</span>
             ${footerActionHTML}
           </div>
         </div>
@@ -2660,44 +2776,87 @@
       return article;
     }
 
+    function moveExamEntryToArchive(entry) {
+      if (!entry || entry.group !== "active") return;
+      const archivedEl = createSubjectCard(entry.project, { completed: true });
+      archivedEl.classList.add("enter-once");
+      if (entry.el && entry.el.parentNode) {
+        entry.el.parentNode.removeChild(entry.el);
+      }
+      els.archiveGrid.prepend(archivedEl);
+      entry.el = archivedEl;
+      entry.group = "archive";
+      if (entry.versions && entry.versions.length) {
+        applyVersionsToEntry(entry, entry.versions);
+      }
+      updatePortalLayoutAndStats();
+    }
+
     /* --- 6. Mount All Projects Once --- */
     function mountProjects() {
+      const nowMs = Date.now();
       const spotlightFrag = document.createDocumentFragment();
       const archiveFrag = document.createDocumentFragment();
       const soonFrag = document.createDocumentFragment();
-      let activeCount = 0;
-      let archiveCount = 0;
-      let soonCount = 0;
+
+      const activeList = [];
+      const recentlyEndedList = [];
+      const archiveList = [];
+      const soonList = [];
 
       PROJECTS.forEach((project) => {
         if (project.status === "active") {
-          const el = createSpotlightElement(project);
-          spotlightFrag.appendChild(el);
-          projectCards.push({ project, el, group: "active" });
-          activeCount++;
+          if (isExamEnded(project, nowMs)) {
+            recentlyEndedList.push(project);
+          } else {
+            activeList.push(project);
+          }
         } else if (project.status === "soon") {
-          const el = createSubjectCard(project);
-          soonFrag.appendChild(el);
-          projectCards.push({ project, el, group: "soon" });
-          soonCount++;
+          soonList.push(project);
         } else {
-          const el = createSubjectCard(project);
-          archiveFrag.appendChild(el);
-          projectCards.push({ project, el, group: "archive" });
-          archiveCount++;
+          archiveList.push(project);
         }
+      });
+
+      // Keep soonest upcoming exam first in the spotlight section
+      activeList.sort((a, b) => {
+        const aMs = a.examDate ? new Date(a.examDate).getTime() : Infinity;
+        const bMs = b.examDate ? new Date(b.examDate).getTime() : Infinity;
+        return aMs - bMs;
+      });
+
+      // Put most recently finished exams at the top of the archive
+      recentlyEndedList.sort((a, b) => (getExamEndMs(b) || 0) - (getExamEndMs(a) || 0));
+
+      activeList.forEach((project) => {
+        const el = createSpotlightElement(project);
+        spotlightFrag.appendChild(el);
+        projectCards.push({ project, el, group: "active" });
+      });
+
+      recentlyEndedList.forEach((project) => {
+        const el = createSubjectCard(project, { completed: true });
+        archiveFrag.appendChild(el);
+        projectCards.push({ project, el, group: "archive" });
+      });
+
+      archiveList.forEach((project) => {
+        const el = createSubjectCard(project);
+        archiveFrag.appendChild(el);
+        projectCards.push({ project, el, group: "archive" });
+      });
+
+      soonList.forEach((project) => {
+        const el = createSubjectCard(project);
+        soonFrag.appendChild(el);
+        projectCards.push({ project, el, group: "soon" });
       });
 
       els.spotlightSection.appendChild(spotlightFrag);
       els.archiveGrid.appendChild(archiveFrag);
       els.soonGrid.appendChild(soonFrag);
 
-      els.spotlightSection.hidden = activeCount === 0;
-      els.archiveSection.hidden = archiveCount === 0;
-      els.soonSection.hidden = soonCount === 0;
-
-      els.archiveCount.textContent = String(archiveCount);
-      els.soonCount.textContent = String(soonCount);
+      updatePortalLayoutAndStats();
     }
 
     /* --- 7. Live Countdown Ticker --- */
@@ -2705,12 +2864,22 @@
       const now = Date.now();
       const pad = (n) => String(n).padStart(2, "0");
 
-      activeCountdowns.forEach((cd) => {
+      for (let i = activeCountdowns.length - 1; i >= 0; i--) {
+        const cd = activeCountdowns[i];
+
+        // Automatically move exam down to Archive once its duration has ended
+        if (cd.endMs !== null && now >= cd.endMs) {
+          const entry = projectCards.find((e) => e.project === cd.project);
+          activeCountdowns.splice(i, 1);
+          moveExamEntryToArchive(entry);
+          continue;
+        }
+
         const diff = cd.targetMs - now;
         if (Number.isNaN(diff) || diff <= 0) {
           cd.unitsEl.hidden = true;
           cd.doneEl.hidden = false;
-          return;
+          continue;
         }
 
         const totalSeconds = Math.floor(diff / 1000);
@@ -2723,7 +2892,12 @@
         cd.hoursEl.textContent = pad(hours);
         cd.minutesEl.textContent = pad(minutes);
         cd.secondsEl.textContent = pad(seconds);
-      });
+      }
+
+      if (activeCountdowns.length === 0 && countdownTimerId !== null) {
+        window.clearInterval(countdownTimerId);
+        countdownTimerId = null;
+      }
     }
 
     /* --- 8. In-Page Bug Report Modal --- */
@@ -2915,7 +3089,7 @@
 
     if (activeCountdowns.length > 0) {
       tickCountdowns();
-      window.setInterval(tickCountdowns, 1000);
+      countdownTimerId = window.setInterval(tickCountdowns, 1000);
     }
   </script>
 </body>
