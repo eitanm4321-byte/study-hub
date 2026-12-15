@@ -432,7 +432,12 @@
     }
 
     .enter-once {
-      animation: fadeSlideUp 0.5s var(--ease-out) both;
+      animation: fadeSlideUp 0.5s var(--ease-out) backwards;
+    }
+
+    .section-dropdown-open {
+      position: relative;
+      z-index: 39;
     }
 
     /* =========================================================================
@@ -776,8 +781,8 @@
       position: absolute;
       top: calc(100% + 7px);
       inset-inline-start: 0;
-      min-width: 215px;
-      max-width: 280px;
+      min-width: 245px;
+      max-width: 290px;
       padding: 6px;
       border-radius: 15px;
       background: var(--bg-surface);
@@ -2398,6 +2403,8 @@
         if (trig) trig.setAttribute("aria-expanded", "false");
         const card = picker.closest(".spotlight-card, .subject-card");
         if (card) card.classList.remove("dropdown-open");
+        const section = picker.closest("section");
+        if (section) section.classList.remove("section-dropdown-open");
       });
     }
 
@@ -2497,6 +2504,8 @@
           pickerWrap.classList.toggle("open", willOpen);
           triggerBtn.setAttribute("aria-expanded", String(willOpen));
           el.classList.toggle("dropdown-open", willOpen);
+          const parentSection = el.closest("section");
+          if (parentSection) parentSection.classList.toggle("section-dropdown-open", willOpen);
         });
       }
 
